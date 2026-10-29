@@ -103,26 +103,48 @@ A subset of image posts carry explicit flair labels (e.g. "Pulls", n=121,072; "C
 | Image posts with ≥1 comment (`is_self=0`) | ~390,000 | title + top 5 comments |
 | Image posts, no comments (`is_self=0`) | ~71,000 | title only → likely noise |
 
-### Pipeline
+### How BERTopic works (plain language)
 
-1. **Filter** — `is_clean = 1` posts only
-2. **Preprocess** — lowercase; remove URLs, `r/...`/`u/...` mentions, non-ASCII; collapse whitespace; exclude documents under 5 tokens after cleaning. Punctuation and capitalisation are preserved for text posts (sentiment signal); this matters less for topic modelling but avoids separate preprocessing paths.
-3. **Embed** — `sentence-transformers/all-MiniLM-L6-v2`; embeddings cached to `bertopic_embeddings.npy` after first run
-4. **Reduce dimensions** — UMAP (n_neighbors=15, n_components=5, min_dist=0.0, metric=cosine)
-5. **Cluster** — HDBSCAN (min_cluster_size=50, min_samples=10); posts that do not fit any cluster → topic -1 (noise)
-6. **Represent** — c-TF-IDF extracts keywords per cluster
-7. **Reduce topics** — post-hoc merging of similar topics to a target count (default 50) via `reduce_topics()`; target chosen by coherence scoring
+BERTopic runs four steps in sequence:
+
+1. **Embed** — each post is converted into 384 numbers that represent its meaning. Posts about similar things end up with similar numbers. This is done by a pretrained language model (`all-MiniLM-L6-v2`).
+
+2. **UMAP (dimension reduction)** — 384 numbers per post is too many to cluster meaningfully. UMAP compresses them down to 5 numbers per post, while keeping similar posts close together and different posts far apart. Think of it like flattening a globe onto a map — you lose some detail but the overall shape is preserved.
+
+3. **HDBSCAN (clustering)** — once posts are in 5-dimensional space, HDBSCAN finds dense clouds of nearby posts and calls each cloud a topic. Posts too spread out to belong to any cloud are labelled noise (topic -1). Unlike LDA or k-means, HDBSCAN does not need to be told how many topics to find.
+
+4. **c-TF-IDF (keyword extraction)** — for each cluster, this finds the words that appear often in that topic but rarely across all others. These become the topic keywords (e.g. "grading, PSA, grade, worth" for a grading topic).
+
+### Pipeline steps
+
+1. **Filter** — `is_clean = 1` AND `is_self = 1` posts only → `posts_bertopic_text` (n=131,944)
+2. **Preprocess** — lowercase; remove URLs, `r/...`/`u/...` mentions, non-ASCII; collapse whitespace; exclude documents under 5 tokens
+3. **Embed** — `sentence-transformers/all-MiniLM-L6-v2`; embeddings cached to `bertopic_embeddings.npy` after first run to avoid re-computing
+4. **UMAP** — n_neighbors=15, n_components=5, min_dist=0.0, metric=cosine
+5. **HDBSCAN** — min_cluster_size=50, min_samples=10; posts with no cluster → topic -1 (noise)
+6. **c-TF-IDF** — extracts top keywords per cluster
+7. **Reduce topics** — similar topics are merged down to a target count chosen by coherence scoring (see Validation below)
 8. **Transform image posts** — `model.transform()` assigns image posts to nearest topic using comment-enriched pseudo-documents
-9. **Inspect and label** — manually read top keywords and sample documents per topic; assign human-readable labels
-10. **Evaluate** — coherence score (c_v), topic diversity, noise proportion, flair-based validation
+9. **Inspect and label** — manually read top keywords and ~20 representative posts per topic; assign human-readable labels (collector / player / shared)
 
 **Scripts:**
-- `preprocess_bertopic.py` — builds documents and populates `posts_bertopic`
+- `preprocess_bertopic.py` — filters is_self=1, populates `posts_bertopic_text`
 - `run_bertopic.py` — fits BERTopic on text posts, saves model and embeddings
 - `reduce_topics.py` — merges topics to target count, updates DB
 - `transform_image_posts.py` — to be built; assigns image posts via transform()
 
-**Manual inspection is required.** The model produces word lists; the researcher assigns meaning. This qualitative validation step is expected in academic work.
+### Validation
+
+Three layers of validation are used:
+
+**1. Coherence score (c_v) — quantitative**
+Coherence measures how semantically similar the top keywords within each topic are. A score closer to 1 means the words genuinely belong together; a low score means the topic is incoherent. BERTopic is run and topics are reduced to several candidate counts (20, 30, 40, 50). The count with the highest coherence — or the "elbow" where coherence stops improving — is selected. This provides a data-driven justification for the number of topics reported.
+
+**2. Manual inspection — qualitative**
+For each topic, the top keywords and ~20 representative posts are read and a human-readable label is assigned. This is a required step in topic modelling: the model produces mathematical clusters; the researcher determines whether they are meaningful. Topics that are incoherent or redundant are merged or discarded at this stage. Labels are also classified as *collecting*, *playing*, or *shared* for RQ3.
+
+**3. Flair-based check — external**
+A subset of image posts carry explicit community flair labels (e.g. "Pulls", n=121,072; "Competitive", n=1,319). After transform() assignment, these flaired posts are checked: if "Pulls" posts predominantly map to collection/opening topics and "Competitive" posts to deck-building topics, this provides independent evidence that the transform() assignments are sensible.
 
 ---
 
