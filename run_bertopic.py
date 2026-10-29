@@ -1,16 +1,16 @@
 """
 run_bertopic.py
 ===============
-Runs BERTopic on the preprocessed posts in posts_bertopic table and
+Runs BERTopic on the preprocessed posts in posts_bertopic_text table and
 saves topic assignments back to the database.
 
 Pipeline:
-    1. Load clean_text from posts_bertopic
+    1. Load clean_text from posts_bertopic_text
     2. Embed documents with sentence-transformers (all-MiniLM-L6-v2)
     3. Reduce dimensions with UMAP
     4. Cluster with HDBSCAN
     5. Represent topics with c-TF-IDF
-    6. Save topic assignments back to posts_bertopic
+    6. Save topic assignments back to posts_bertopic_text
     7. Export topic info (top words per topic) to CSV for manual inspection
 
 Usage
@@ -72,8 +72,8 @@ def get_db(path: str) -> sqlite3.Connection:
 
 
 def load_documents(con: sqlite3.Connection, sample: int | None = None):
-    """Load post IDs, clean text, and timestamps from posts_bertopic."""
-    query = "SELECT post_id, clean_text, created_utc FROM posts_bertopic"
+    """Load post IDs, clean text, and timestamps from posts_bertopic_text."""
+    query = "SELECT post_id, clean_text, created_utc FROM posts_bertopic_text"
     if sample:
         query += f" ORDER BY RANDOM() LIMIT {sample}"
     rows = con.execute(query).fetchall()
@@ -84,19 +84,19 @@ def load_documents(con: sqlite3.Connection, sample: int | None = None):
 
 
 def ensure_topic_column(con: sqlite3.Connection) -> None:
-    """Add topic_id column to posts_bertopic if it doesn't exist."""
-    existing = {row[1] for row in con.execute("PRAGMA table_info(posts_bertopic)")}
+    """Add topic_id column to posts_bertopic_text if it doesn't exist."""
+    existing = {row[1] for row in con.execute("PRAGMA table_info(posts_bertopic_text)")}
     if "topic_id" not in existing:
-        con.execute("ALTER TABLE posts_bertopic ADD COLUMN topic_id INTEGER")
+        con.execute("ALTER TABLE posts_bertopic_text ADD COLUMN topic_id INTEGER")
         con.commit()
-        log.info("Added topic_id column to posts_bertopic")
+        log.info("Added topic_id column to posts_bertopic_text")
 
 
 def save_topic_assignments(con: sqlite3.Connection,
                            post_ids: list, topics: list) -> None:
-    """Write topic assignments back to posts_bertopic."""
+    """Write topic assignments back to posts_bertopic_text."""
     con.executemany(
-        "UPDATE posts_bertopic SET topic_id = ? WHERE post_id = ?",
+        "UPDATE posts_bertopic_text SET topic_id = ? WHERE post_id = ?",
         [(int(t), pid) for t, pid in zip(topics, post_ids)],
     )
     con.commit()
@@ -155,7 +155,7 @@ def main():
     con = get_db(args.db)
 
     # Load documents
-    log.info("Loading documents from posts_bertopic...")
+    log.info("Loading documents from posts_bertopic_text...")
     post_ids, docs, timestamps = load_documents(con, args.sample)
     log.info("Loaded %d documents", len(docs))
 

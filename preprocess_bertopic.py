@@ -1,12 +1,20 @@
 """
 preprocess_bertopic.py
 ======================
-Preprocesses clean posts from the pokemontcg.db database and populates
-the posts_bertopic table with text ready for BERTopic topic modelling.
+Preprocesses clean self-text posts (is_self=1) and populates the
+posts_bertopic_text table with text ready for BERTopic topic modelling.
+
+WHY TEXT POSTS ONLY (is_self=1):
+    80% of r/PokemonTCG posts are image/link posts with no body text.
+    BERTopic needs text to discover topics. The full posts_bertopic table
+    (all posts) is preserved. This script writes to a separate table
+    posts_bertopic_text for the two-stage topic pipeline:
+        Stage 1 — fit BERTopic on posts_bertopic_text (topic discovery)
+        Stage 2 — assign image posts via transform() using comment text
 
 Preprocessing steps (light, as recommended for embedding-based models):
-    1. Filter is_clean = 1 posts only
-    2. Concatenate title + selftext (title only if selftext is NULL/empty)
+    1. Filter is_clean = 1 AND is_self = 1 posts only
+    2. Concatenate title + selftext
     3. Lowercase
     4. Remove URLs
     5. Remove Reddit mentions (r/..., u/...)
@@ -19,8 +27,8 @@ BERTopic works on near-natural text — heavy preprocessing hurts embeddings.
 
 Usage
 -----
-    python preprocess_bertopic.py --db pokemontcg.db
-    python preprocess_bertopic.py --db pokemontcg.db --dry-run
+    python preprocess_bertopic.py --db thesis_pokemon.db
+    python preprocess_bertopic.py --db thesis_pokemon.db --dry-run
 
 Requirements
 ------------
@@ -98,12 +106,36 @@ def get_db(path: str) -> sqlite3.Connection:
     return con
 
 
+def ensure_table(con: sqlite3.Connection) -> None:
+    """Create posts_bertopic_text if it doesn't exist."""
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS posts_bertopic_text (
+            post_id         TEXT PRIMARY KEY,
+            author_fullname TEXT,
+            clean_text      TEXT NOT NULL,
+            created_utc     INTEGER,
+            link_flair_text TEXT,
+            topic_id        INTEGER
+        )
+    """)
+    con.execute("""
+        CREATE INDEX IF NOT EXISTS idx_pbt_topic
+        ON posts_bertopic_text (topic_id)
+    """)
+    con.execute("""
+        CREATE INDEX IF NOT EXISTS idx_pbt_created
+        ON posts_bertopic_text (created_utc)
+    """)
+    con.commit()
+
+
 def fetch_clean_posts(con: sqlite3.Connection):
-    """Yield all clean posts one by one."""
+    """Yield clean self-text posts only (is_self=1)."""
     return con.execute("""
         SELECT id, author_fullname, title, selftext, created_utc, link_flair_text
         FROM posts
         WHERE is_clean = 1
+          AND is_self = 1
     """)
 
 
@@ -132,7 +164,7 @@ def populate_table(con: sqlite3.Connection, dry_run: bool) -> dict:
 
         if not dry_run and len(batch) >= BATCH_SIZE:
             con.executemany(
-                "INSERT OR IGNORE INTO posts_bertopic "
+                "INSERT OR IGNORE INTO posts_bertopic_text "
                 "(post_id, author_fullname, clean_text, created_utc, link_flair_text) "
                 "VALUES (?, ?, ?, ?, ?)",
                 batch,
@@ -144,7 +176,7 @@ def populate_table(con: sqlite3.Connection, dry_run: bool) -> dict:
     # Final batch
     if not dry_run and batch:
         con.executemany(
-            "INSERT OR IGNORE INTO posts_bertopic "
+            "INSERT OR IGNORE INTO posts_bertopic_text "
             "(post_id, author_fullname, clean_text, created_utc, link_flair_text) "
             "VALUES (?, ?, ?, ?, ?)",
             batch,
@@ -170,6 +202,8 @@ def main():
     log.info("MIN_TOKENS = %d", MIN_TOKENS)
 
     con = get_db(args.db)
+    if not args.dry_run:
+        ensure_table(con)
     counts = populate_table(con, args.dry_run)
     con.close()
 
