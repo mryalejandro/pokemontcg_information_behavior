@@ -1,0 +1,6 @@
+LOGISTIC REGRESSION — Market orientation ~ Year
+  Intercept (b0):       -124.7418
+  Coefficient (b1):     0.0617
+  Odds ratio per year:  1.0636
+  Predicted P(market) in 2016: 0.396
+  Predicted P(market) in 2025: 0.533

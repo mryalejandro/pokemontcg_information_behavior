@@ -1,0 +1,2765 @@
+% thesis_draft_1125.tex
+% Master's Thesis — Information Behavior in the Pokémon TCG Community on Reddit
+% Draft compiled: 25 November 2026
+% -----------------------------------------------------------------------
+% Mierzecka & Łączyński year confirmed as 2022
+% FLAG: Discussion 5.4 — grading speculation source not in Zotero, left as comment
+% -----------------------------------------------------------------------
+%
+% -----------------------------------------------------------------------
+
+\documentclass[12pt,a4paper]{report}
+
+% Encoding and fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Page geometry
+\usepackage[top=2.5cm, bottom=2.5cm, left=3.5cm, right=2.5cm]{geometry}
+
+% Spacing
+\usepackage{setspace}
+\onehalfspacing
+
+% Math symbols
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{multirow}
+
+% Hyperlinks (load last before biblatex)
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue]{hyperref}
+
+% Microtype for better typography
+\usepackage{microtype}
+
+% Verbatim for code/diagram blocks
+\usepackage{verbatim}
+
+% Bibliography style (author-year)
+\usepackage[round,authoryear,sort]{natbib}
+\bibliographystyle{plainnat}
+
+% Figures
+\usepackage{graphicx}
+
+% Colour support (for draft annotations)
+\usepackage{xcolor}
+
+% TikZ for methodology figures
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds}
+
+% -----------------------------------------------------------------------
+% Draft annotation commands
+% -----------------------------------------------------------------------
+\newcommand{\val}[1]{{\small\color{blue}\textit{[Verify: #1]}}}
+\newcommand{\miss}[1]{{\small\color{red}\textbf{[Missing: #1]}}}
+\newcommand{\added}[1]{#1}
+\newcommand{\edit}[1]{#1}
+\newenvironment{newp}{}{}
+\newenvironment{missp}{\par\vspace{4pt}\noindent\small\color{red}\itshape}{\normalfont\normalsize\normalcolor\vspace{4pt}\par}
+
+% -----------------------------------------------------------------------
+% Title information
+% -----------------------------------------------------------------------
+\title{%
+  \textbf{What a Hobby Community Asks:\\
+  Information Behaviour in r/PokemonTCG, 2016--2026}\\[1em]
+  \large Master's Thesis in Innovation
+}
+\author{Mary-Anne Alejandro}
+\date{November 2026 (Draft)}
+
+% -----------------------------------------------------------------------
+\begin{document}
+% -----------------------------------------------------------------------
+
+\pagenumbering{roman}
+
+\maketitle
+\newpage
+
+% -----------------------------------------------------------------------
+% Acknowledgments
+% -----------------------------------------------------------------------
+\chapter*{Acknowledgments}
+\addcontentsline{toc}{chapter}{Acknowledgments}
+
+[To be completed before submission.]
+
+\newpage
+
+% -----------------------------------------------------------------------
+% Table of contents
+% -----------------------------------------------------------------------
+\tableofcontents
+\newpage
+
+% -----------------------------------------------------------------------
+% List of tables
+% -----------------------------------------------------------------------
+\listoftables
+\newpage
+
+% -----------------------------------------------------------------------
+% List of figures
+% -----------------------------------------------------------------------
+\listoffigures
+\newpage
+
+% -----------------------------------------------------------------------
+% Abstract
+% -----------------------------------------------------------------------
+\begin{abstract}
+\thispagestyle{plain}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Information seeking begins with a gap in knowledge. When people recognise what they
+do not know, they venture different avenues, questioning other people, search engines,
+and online communities to fill that gap and make sense of their domain. In hobby
+communities, the questions asked reveal not only what members need to know, but what
+the hobby itself is made of: what is valued, what is contested, and what it means to
+participate.
+
+This study examines information behaviour in the subreddit r/PokemonTCG, a Reddit
+community created for the Pok\'emon Trading Card Game community, drawing on posts
+spanning January 2016 to November 2026. Using a two-stage computational pipeline
+(a supervised activity classifier followed by large language model topic classification
+guided by a 13-topic codebook), 740,039 posts are classified by activity type, and a
+stratified sample of 6,594 exchange posts are classified by topic and orientation.
+Validation against 333 hand-coded posts yields Cohen's $\kappa = 0.729$ at the topic
+level and $\kappa = 0.826$ at the orientation level. A codebook component ablation
+confirms that definitions drive classification accuracy.
+
+Three findings are reported. First, 38.1\% of posts in the subreddit were exchange
+posts, which are question-leaning, showing that r/PokemonTCG is an environment where
+people come for their information needs. Second, market orientation dominated
+information exchange across the full decade (48.8\% weighted aggregate), with
+collecting at 34.4\% and gameplay at 16.8\%. In 2016, gameplay (43.0\%) was the
+dominant orientation, with market at 42.5\% and collecting the smallest orientation.
+Third, 2020 marked a structural break: market orientation spiked to 55.6\% and did
+not return to pre-boom levels, while gameplay orientation fell to 5.5\% in 2025 and
+never recovered.
+
+These findings challenge the characterisation of financial return as a weak reward in
+serious leisure theory. Market-oriented information seeking was the dominant orientation
+from the first year of data, before any boom, and not an intrusion into a pure hobby
+community but its largest single orientation throughout. The study provides
+large-scale longitudinal evidence that in collectible hobbies, financial and hobbyist
+logics coexist as the normal condition rather than the exception, and demonstrates a
+replicable human-LLM classification pipeline for theoretically motivated topic coding
+at scale.
+
+\textit{Keywords:} information behaviour, serious leisure, Reddit, trading card games,
+topic classification, large language models, longitudinal analysis.
+
+\end{abstract}
+\newpage
+
+\pagenumbering{arabic}
+
+% -----------------------------------------------------------------------
+% CHAPTER 1 — INTRODUCTION
+% -----------------------------------------------------------------------
+\chapter{Introduction}
+\label{ch:introduction}
+
+Information behaviour encompasses the full range of ways in which people relate to
+information: how they recognise a need, how they seek to satisfy it, how they encounter
+information unexpectedly, and how they share what they know with others
+\citep{wilson2000}. Within this broad field, information seeking and information needs
+occupy a central place. Early models of information seeking understood the need as a
+gap: a recognised deficit in knowledge that motivates search behaviour \citep{wilson1999}.
+\citeauthor{savolainen1995} (\citeyear{savolainen1995}) widened this picture by showing
+that information needs arise not only at work or in professional life but in the fabric
+of everyday life, as people navigate their interests, relationships, and identities.
+The internet extended this further. Online communities became sites where information
+needs are articulated, answered, and shared among peers: \citet{shah2009} documented
+the rapid growth of social question-and-answer spaces as a primary form of information
+seeking, while \citet{pilerot2012} observed that information sharing within communities,
+distinct from and complementary to seeking, had been comparatively neglected by the
+field.
+
+The literature's default frame, however, remained one of problems. Information seeking
+was studied where it arose from deficits: health decisions, workplace challenges,
+practical uncertainties. \citet{kari2007} argued that this reflected a systematic
+bias in the field toward what they call the ``lower things in life'': the informational
+problems people must solve. What had been neglected were the ``higher things'': the
+pleasurable, meaningful, profoundly human pursuits that also generate rich information
+behaviour. Leisure, and especially serious leisure, is where much of that higher
+information behaviour lives. \citet{stebbins1982} characterises serious leisure as the
+systematic, long-term pursuit of an amateur activity requiring the development of
+specialised knowledge and skill. Such hobbies are, by definition, information-intensive:
+to advance in a serious leisure activity is to learn things that casual participants
+do not know. \citeauthor{hartel2003} (\citeyear{hartel2003}) brought this directly into
+information science, arguing that hobby domains are ideal but overlooked sites for
+studying pleasurable information behaviour. \citet{hartelCox2016}, applying
+\citeauthor{hektor2003}'s (\citeyear{hektor2003}) typology of information activities,
+showed that hobbyists engage in the full range of information activities: seeking,
+sharing, browsing, monitoring, instructing, and publishing. Of these, exchange (seeking information
+from others) and publish (sharing information with the community) are directly observable
+in post data; activities such as browsing and monitoring leave no trace in post records
+and remain a limitation of any post-based study.
+
+The Pok\'emon Trading Card Game (TCG) is a compelling case for this kind of study.
+Since its release in 1996, the game has sustained an active global community of both
+players and collectors, two hobbyist types that \citet{stebbins2007} treats as
+analytically distinct, with different specialised knowledge domains and different
+orientations to participation. Both are present in the same online space, making
+r/PokemonTCG an unusually rich site for studying the full range of information needs
+in a hobby community. The hobby also carries a financial dimension as a normal feature
+of participation: cards hold monetary value, and collectors routinely navigate knowledge
+about prices, authenticity, and condition alongside knowledge about the hobby itself
+\citep{case2009, abrahamse2026}. This places the community at the intersection
+\citeauthor{kari2007} identify as theoretically important: a serious leisure hobby where
+the ``higher thing'' (pleasurable collecting and play) coexists with a ``lower thing''
+(financial knowledge and market participation). What information needs this community
+expresses (what members ask about, how those needs are distributed across gameplay,
+collecting, and market knowledge, and how they have changed over a decade) has not
+been studied.
+
+The subreddit r/PokemonTCG provides the data to study this question. With over 1.4
+million members and ten years of publicly accessible posts, it functions as a
+catch-all community where gameplay questions, collecting advice, price checks, grading
+inquiries, and authentication requests all coexist in a single space. Reddit has been
+established as a valid and ethically tractable source for community information
+behaviour research \citep{proferes2021}. Its public, persistently archived posts make
+it possible to study information behaviour longitudinally, at a scale qualitative
+methods cannot reach, and across a period that includes a major external shock to the
+hobby. No prior study has examined information behaviour in this community, or in any
+comparable trading card community, at scale or over time. Research on information
+behaviour in hobby communities remains largely qualitative, small-scale, and
+cross-sectional \citep{mansourian2020}: it captures snapshots but cannot track how the
+character of information seeking changes as the hobby itself changes.
+
+This study treats information needs as a window into community values. \citet{wilson1981}
+proposed that information needs do not arise on their own: they are generated by more
+fundamental cognitive, affective, or physiological states: by uncertainty, by a
+decision that needs to be made, by something a person wants to do but does not yet know
+how. The need for information is a symptom of that deeper state, not the cause. If that
+is the case, then the questions a community asks collectively may reflect the concerns
+that animate it: not just what members do not know, but what they care enough about
+to seek knowledge on.
+\citet{kari2007} make this connection explicit for leisure: hobbies are where people
+pursue what they find deeply meaningful, and the information they seek in those spaces
+is a trace of that meaning. In serious leisure, this trace may be especially legible:
+participants invest in specialised knowledge willingly and persistently
+\citep{stebbins1982, hartel2003}, so the questions they ask are not incidental but
+constitutive of participation. Studying what a hobby community asks about, at scale and
+over time, becomes a way of studying what it values.
+
+r/PokemonTCG presents this in an interesting form. The community combines players and
+collectors in a single space, two hobbyist types that \citet{stebbins2007} treats as
+distinct, with different specialised knowledge domains and different orientations to
+participation. The topics members ask about, taken together, constitute the specialised
+knowledge landscape of the hobby. Studying what that landscape looks like, and how it
+has shifted over a decade, is a way of studying what this community is.
+
+This study draws on 740,039 posts from r/PokemonTCG spanning January 2016 to November
+2026 to test that proposition. Using a two-stage computational pipeline (a supervised
+activity classifier followed by large language model topic classification guided by a
+13-topic codebook), posts are classified by activity type and, for a stratified sample
+of 6,594 exchange posts, by topic and orientation. Three research questions guide the
+analysis:
+
+\begin{itemize}
+  \item \textbf{RQ1:} What share of posts in r/PokemonTCG express information needs?
+  \item \textbf{RQ2:} What themes characterise the information needs expressed in
+        r/PokemonTCG posts?
+  \item \textbf{RQ3:} How did the information needs expressed in r/PokemonTCG shift
+        between 2016 and 2026?
+\end{itemize}
+
+The questions are exploratory and descriptive. Chapter~\ref{ch:litreview} reviews the information behaviour literature.
+Chapter~\ref{ch:framework} presents the theoretical framework.
+Chapter~\ref{ch:methodology} describes the data, classification pipeline, and
+validation approach. Chapter~\ref{ch:results} presents the results.
+Chapter~\ref{ch:discussion} discusses their implications for information science and
+serious leisure theory.
+
+
+% -----------------------------------------------------------------------
+% CHAPTER 2 — LITERATURE REVIEW
+% -----------------------------------------------------------------------
+\chapter{Literature Review}
+\label{ch:litreview}
+
+This chapter reviews the literature on information behaviour and places the present study within it. Information behaviour covers how people search for, receive, and use information \citep{wilson2000}. Within this field, information need and information seeking are central concepts, and this review uses information need as its organising concept (Section~\ref{sec:field}). Much of the research in this area has concerned work, academic, and health settings, while few studies have followed hobby communities over time by examining their information needs. The review therefore moves from the field to information needs and seeking, then to serious leisure and hobbies, online platforms, and trading card games, where the present study is located. It closes with the gap and the three research questions.
+
+
+% =======================================================================
+
+\section{Information Behaviour, Seeking, and Needs}
+\label{sec:field}
+
+Information behaviour encompasses how people actively search for information, and also how they passively receive and use it \citep{wilson2000}. Within it, information seeking is the active part, directed toward meeting needs that are defined below.
+
+Wilson (1999) reviews several models of information behaviour and notes that they treat information seeking as a response to uncertainty or a gap in knowledge. The nested structure \citeauthor{wilson1999} proposes, with information behaviour as the broadest field, information-seeking behaviour as a subset, and information search behaviour as a subset of that, situates the topic within the wider field.
+
+\subsection*{Information needs}
+
+This review uses information need as its organising concept. The definition below follows \citet{watson2015}, who draw on Wilson's argument that information is instrumental: people seek it to serve more fundamental ends, and information needs should not be understood as innate in the way physiological needs are \citep[p.~8]{wilson1981}. Watson and Cavanah paraphrase this on p.~652 and define an information need as the gap between the knowledge a person has and the knowledge needed to take action, drawing on Witkin's description of a discrepancy between a present state and a desired state (pp.~657--658).
+
+Information needs are distinct from wants and from expressed demands. Wilson (1981/2006) notes that these terms are often confused, and he distinguishes need from wants, expressed demand, and satisfied demand (p.~661). This distinction matters for any study that works from text, because a person can state what they want without stating the need behind it, and some needs are never recognised or stated at all.
+
+Need does not automatically produce seeking. The importance of satisfying a need, the costs of acting without full information, and the availability and cost of sources all shape whether a search takes place, and recognition of a need may come later or not at all \citep[p.~664]{wilson1981}.
+
+%--- Because a need can exist without any request appearing in a post, this study measures the requests that posts contain rather than the needs themselves.
+
+These distinctions give a three-level chain for this study. A want is what a person would like. A request is what a person writes, which can express a want or a need. A need is what a person lacks in order to act. Only requests appear directly in posts; needs are inferred from them. This framing is the author's operationalisation of Wilson's distinction between need, want, and expressed demand \citep[p.~661]{wilson1981}.
+
+\subsection*{Information seeking}
+
+Many people do not think of themselves as searching for information on an ordinary day. They read the morning newspaper before leaving the house, half-listen to the radio, and glance at the evening news. Savolainen (\citeyear{savolainen1995}) used the term everyday life information seeking (ELIS) for this kind of activity. He observed that earlier studies had concentrated on job-related information needs, and he argued that everyday matters such as spending, health, and hobbies deserve attention too. In his account, people build an order of things through their routines, and information is part of how they keep that order in place. That order is kept up in two ways: passive monitoring of everyday life events, and active seeking of practically effective information when something disturbs it (p.~272). Often this happens quietly, as people keep track of events around them without a specific question in mind. Sometimes, though, an event threatens that order and triggers deliberate seeking. For example, radio news reporting an earthquake risk in a planned destination may lead to further consulting of information sources, such as a travel agency (p.~273).
+
+\citet{wilson1999} reviews Kuhlthau's model, which is based on longitudinal studies of high school students and describes the early stages of a search as marked by uncertainty about the problem. He also reviews Dervin's framework, which describes a gap between a person's current situation and the situation they want, and Ellis's model, which draws on studies of engineers and researchers and describes the behaviours people use in seeking information.
+
+\citet{wilson1999}'s model includes information exchange with other people as a distinct
+path, separate from seeking through information systems (Figure~1, p.~251). Exchange is
+reciprocal: the poster expects something back from the community, distinguishing it from
+the unidirectional act of publishing.
+\citet{hektor2003} elaborated this further by proposing a taxonomy of eight information
+activities: searching and retrieving, browsing, monitoring, unfolding, information
+information exchange, dressing, instruct, and publish. The taxonomy distinguishes
+bidirectional activities (information exchange, described as ``the bi-directional act
+of exchanging messages'') from unidirectional ones (instruct, publish). This
+distinction between exchange posts and publish posts is used in
+Chapter~\ref{ch:methodology} to operationalise the study's first analytical unit.
+
+The next section turns to serious leisure, the theoretical framework through which this
+study approaches hobby information behaviour.
+% =======================================================================
+\section{Serious Leisure and Hobbies}
+\label{sec:seriousleisure}
+
+\citet{kari2007} argued that information science has historically favoured what they call the lower things in life (problems, work, uncertainty, practical need) while neglecting the higher things: pleasurable, meaningful, and profound experiences. Hobbies appear explicitly in their taxonomy of higher, pleasurable phenomena (Table~1 of that article), alongside art, leisure, and play. The field's dominant models (information seeking as problem-solving, as uncertainty reduction, as cognitive gap-filling) are built around the lower half of human experience, and do not translate straightforwardly to contexts where information is sought because it is enjoyable to seek, not because a gap demands filling.
+
+Critically, \citeauthor{kari2007} note that the boundary between higher and lower is not fixed: a higher thing can become a lower one when its essential character changes. Music-making is a higher, pleasurable pursuit, but when viewed as daily work it effectively changes into a lower thing. The same logic applies to collecting: a collection is a source of joy until it functions primarily as an investment portfolio. This instability is directly relevant to a hobby where the objects carry genuine and volatile monetary value.
+
+The Serious Leisure Perspective (\citealp{stebbins1982, stebbins2007}) provides the main theoretical tool for this study. \citeauthor{stebbins1982} developed the concept to describe free-time activities pursued with the depth of commitment usually associated with professional work. Where casual leisure is immediately rewarding and requires little special knowledge, serious leisure is characterised by six qualities: perseverance through difficulty; a career trajectory with identifiable stages of involvement; the acquisition of significant specialised knowledge and skill; the accrual of durable personal and social benefits; participation in a unique ethos with shared norms and values; and strong personal identification with the activity \citep{stebbins1982, stebbins2007}. \edit{Stebbins also distinguishes amateurism, volunteering, and hobbies as forms of serious leisure.} Within the hobbyist category, \citeauthor{stebbins2007} identifies five classes: collectors, makers and tinkerers, activity participants, players of sports and games, and liberal arts enthusiasts. These categories are analytical rather than mutually exclusive: a single participant may collect, play competitively, and monitor market value simultaneously.
+
+\citet{walker2013}, in a qualitative study of Magic: The Gathering players (n=9), found that competitive players also amassed large card collections and, in some cases, sold cards for substantial profit, exhibiting collector and market-oriented behaviour within what was nominally a player community. Financial costs, particularly the considerable expense of building and maintaining a competitive deck, were among the most prominent perseverance challenges participants managed, while some also reported tangible financial gains through card sales. 
+The connection between serious leisure and information science was made explicit by \citet{hartel2003}, who argued that hobby domains represent a neglected but information-rich frontier for LIS. Hobbies, she argued, are inherently information-intensive: building a collection, developing competitive skill, or keeping pace with a fast-moving domain all require sustained engagement with specialised knowledge. Serious leisure participants, unlike casual participants, willingly make significant effort to acquire knowledge, and standard LIS assumptions are poorly suited to this population: Hartel identifies the principle of least effort (p.~230) as one that fails to account for the significant effort hobbyists willingly make to acquire knowledge, and she notes that conceptions of information experience as ``gappy'' (Dervin), ``uncertain'' (Kuhlthau), or ``anomalous'' (Belkin) seem ``alien to the upbeat and confident knowledge acquisition process within serious leisure'' (p.~230). \citeauthor{hartel2003}'s argument was an early articulation of a gap that \citeauthor{kari2007} would later name more formally.
+
+\subsection*{Hobby studies}
+
+A body of empirical hobbyist information studies suggests that information seeking in hobby contexts is pleasurable, socially embedded, and closely tied to community belonging.
+
+\textbf{Collecting.} \citet{case2009} examined coin collecting as a form of serial collecting and serious leisure, drawing on participant observation and published historical sources to trace the pleasures of the hunt, the social bonds formed in collector communities, and the acquisition of specialised domain knowledge as core motivations. He also addressed the financial dimension directly: while financial motives are present in collecting, the actual financial payoff for ordinary collectors is ``often illusive'' (p.~746). \citet{leetrace2009} studied a community of hobbyist rubber duck collectors and identified three collector types: casual, social, and serious, each with different relationships to information. Information flows through the whole community and functions as a collective resource. They challenge the standard person-centred model of information needs and argue instead that in hobby communities, information needs and object needs are inseparable: ``The primary role of information in collecting is to help build interpersonal connections and to help with the acquisition of objects that bring pleasure and joy'' (p.~634). Crucially, expertise in this community is not an individual property but a relational one: a collector's sense of what they know, and what they still need to ask, is calibrated against their standing within the community's shared knowledge base. What members collectively seek and share constitutes the community's knowledge repertoire, and participation in that exchange is inseparable from collector identity \citep{leetrace2009}. \citet{skov2013} examined the information-seeking behaviour of highly dedicated online museum visitors using a web questionnaire (n=132) and qualitative interviews (n=24), categorising visitors as collectors or liberal arts enthusiasts. Information needs were ``surprisingly well-defined known-item needs,'' with few exploratory needs. This finding is relevant here because it suggests that committed collectors, regardless of the domain, tend to seek specific rather than open-ended information, a pattern consistent with the specific, recurring market and collecting questions that characterise the community examined in this study.
+
+\textbf{Practice.} \citet{fulton2009} studied information sharing in amateur genealogy as a serious leisure hobby (n=24, telephone interviews) and found it motivated by reciprocity, social belonging, and the enjoyment of seeking itself. Reciprocal sharing reinforced learning and strengthened social bonds within and across genealogical networks. \citet{prigoda2007} studied information behaviour in a public library knitting group (participant observation of five sessions, plus twelve interviews) using a collectivist approach. Information practices and contextual factors (the social meaning of knitting, the physical space of the library, gender) were ``mutually constitutive.'' Information was shared as part of a broader caring and community-building activity. \citet{cox2008} examined user behaviour on Flickr through the lens of photography as serious leisure (n=11, telephone interviews) and found that members used the platform to share achievements, receive social validation through comments and favourites, and develop skill by observing others' work.
+
+Together these studies suggest that in hobby communities, sharing and seeking are social acts as much as informational ones, and that the pleasure of information is closely tied to the pleasure of the hobby itself.
+
+Two accounts of why people seek information in hobbies run through this literature. An
+instrumental account, rooted in Wilson's models and developed by \citet{watson2015},
+treats information as a means to more basic ends: people seek it because they need it
+to act. A pleasurable account, synthesised across the hobby information behaviour
+literature by \citet{mansourian2020}, treats seeking as enjoyable in itself: in
+hobbies, the information search is part of the pleasure, not merely a tool to achieve
+it. Both accounts are relevant to this study, since the community it examines combines
+participants for whom financial information is a practical necessity and participants for
+whom finding information about cards is simply part of what collecting means.
+
+% =======================================================================
+\section{Online Information Behaviour}
+\label{sec:online}
+
+Hobby communities also exist on platforms. This section reviews the evidence on online information behaviour from question-and-answer communities to Reddit and other hobby platforms. A scoping review of 57 community information behavior studies across two decades found that hobby and collecting communities fall within a recognised category of \textit{communities of interest} (CoI) --- communities formed around shared hobbies or interests --- alongside virtual communities more broadly \citep{du2024}. Information seeking and information sharing were the most studied behaviors in these communities, and Lee and Trace's (\citeyear{leetrace2009}) rubber duck collecting community is cited as a canonical CoI example. r/PokemonTCG, as an online hobby community combining collectors and players, sits squarely within this tradition.
+
+\subsection*{Question-and-answer communities}
+
+The emergence of online communities shifted the landscape of information behaviour research. People began seeking and sharing information through peer communities organised around shared interests and experiences. \citet{shah2009} identified social question-and-answer communities as a growing area of inquiry, documenting how people increasingly turn to other people rather than authoritative sources when seeking answers. \citet{pilerot2012} reviewed the LIS literature on information sharing and noted that it encompasses multiple conceptualisations, from information exchange as a specific relational activity to collaborative information behaviour more broadly, and that sharing ``has not been equally studied'' relative to seeking (p.~559).
+
+\citet{zhao2013} conducted one of the first large-scale computational analyses of questions on Twitter, working with a corpus of 4.5 billion posts and extracting over 136 million that conveyed information needs. They demonstrated that posts conveying information needs are substantially different in topic from general background content on the same platform, that they are sensitive to real-world events in ways that search engine queries are not, and that automated classification can distinguish real questions from other content reliably. They also found that information needs on social platforms differ from web search because they are shaped by the social context: people ask peers rather than search engines when they want recommendations, opinions, and community knowledge.
+
+Zhao and Mei's work is one methodological precedent for this study: it demonstrates that information needs can be identified and classified in a large post corpus using computational methods, and that the resulting topic distribution differs meaningfully from baseline platform content.
+
+\citet{rosenbaum2010} studied three online question-and-answer sites as communities of practice, using structuration theory. They argued that members' participation is shaped by the community's norms and by the technology they use, and that these cannot be separated from the people who act within them. Each site had its own guidelines, from community-written rules on the Wikipedia Reference Desk to standards negotiated within subcategories on Answerbag. Members came to identify with a site through participation, such as the reputation and activity shown on their member pages, and sometimes by defining themselves against another site.
+
+\citet{savolainen2011a} examined requesting and sharing behaviour in Finnish health blogs and internet discussion forums. The majority of information needs expressed were requests for opinions and evaluations; personal knowledge and experience was the most frequently cited information source; and no remarkable differences in information-need expression were found between blogs and forums. \citet{savolainen2011b} examined asking and sharing behaviour in Finnish slimming blogs (8 blogs, 489 postings, 1117 comments), finding that blogs primarily serve the ends of sharing information and opinion; they are seldom used for articulating information needs or seeking information from others. This finding, that online communities centred on a shared interest skew toward sharing rather than seeking, is a direct antecedent to the exchange/publish distinction this study applies to r/PokemonTCG.
+
+This subsection focuses on the studies most directly relevant to this study's approach: communities of practice organised around information needs, and large-scale computational analyses of posts expressing those needs.
+
+\subsection*{Reddit}
+
+Reddit has been used as a research corpus in several studies. \citet{proferes2021} conducted a systematic review of 727 manuscripts studying Reddit across disciplines and documented the range of methodological approaches and ethical considerations that govern the use of public Reddit data as a research corpus. 
+\citet{nicolosi2026} analysed financial information seeking in a Reddit community (r/personalfinance) using corpus linguistics. Reddit's pseudonymous model, they argue, lowers barriers to self-disclosure, encouraging honest conversations about financial matters that individuals might hesitate to share in identifiable contexts (p.~2). They find that users frame financial experience through personal narrative and consistent metaphor clusters (crisis, measurement, gaming) rather than formal expertise, and that informal financial information seeking on Reddit constitutes a form of peer-driven advice shaped by lived experience. This study is relevant here because it shows that Reddit communities develop their own information cultures distinct from formally expert sources, and because it notes that LIS ``has paid little attention thus far'' to how financial advice is communicated on social media platforms (p.~2).
+
+\citet{ibrahim2026} tracked post counts across 26 informational Reddit communities before and after the launch of ChatGPT, using the Arctic Shift archive as the data source. The study found that informational help-seeking on Reddit did not decline following the introduction of ChatGPT; the estimated effect was +5.1\% with a confidence interval that crossed zero (CI: $-0.034$ to $+0.135$). Hobby communities (including r/MagicTCG) were used as control communities precisely because they are judged unlikely to be substitutable by AI tools. The confidence interval ($-0.034$ to $+0.135$) is in log points; the authors convert the point estimate to approximately $+5.1\%$.
+
+The Pok\'emon TCG subreddit that this study examines is one of these hobby communities. The next section turns to what is known about trading card game communities specifically.
+
+\subsection*{Hobby communities on other platforms}
+
+\citet{hass2025} documented the tension collectors face when speculative behaviour by financial actors inflates prices and restricts access in brand communities. Using a mixed-method approach on the r/Squishmallow community (survey n=375 plus content analysis), they found that the presence of speculators fuelled further community engagement even as collectors experienced emotional pain, with the brand community itself acting as a buffer that transforms individual frustration into shared struggle. Although Squishmallow is a plush toy brand rather than a card game, it shares with Pok\'emon TCG the core dynamic studied here: a collectible hobby community on Reddit in which speculative financial actors coexist with committed collectors, creating tensions between financial and leisure logics.
+
+\citet{mierzecka} conducted a quantitative content analysis of posts from Facebook board game communities (n=764 posts across three language groups) and found that information needs expressed in online questions were overwhelmingly related to purchase intentions (which game to acquire and from which source), while tactical and strategic knowledge appeared far less frequently.
+
+These three studies touch on money in online communities, each in a different setting: personal finance \citep{nicolosi2026}, collector speculation \citep{hass2025}, and game purchase decisions \citep{mierzecka}. None addresses information needs about the value of trading cards. Together, they suggest that Reddit and other online platforms are productive sites for community information behaviour research, that hobby communities on these platforms develop distinctive information cultures, and that financial topics are a present, if varied, feature of hobby community discourse.
+
+Serious leisure practitioners form social worlds — communities defined by shared knowledge, norms, and identity built through sustained participation \citep{stebbins1982}. Online, these social worlds take the form of information-sharing communities where members collectively seek, exchange, and negotiate knowledge \citep{rosenbaum2010, leetrace2009}. What a community collectively asks about is therefore not incidental — it reflects and constitutes the shared knowledge base through which community identity is maintained and, as this study documents, transformed \citep{rosenbaum2010, leetrace2009}.
+
+% =======================================================================
+\section{Pok\'emon TCG}
+\label{sec:tcg}
+
+Trading card games have attracted some scholarly attention as leisure objects, though the information dimension of these communities has not been a primary focus. The trading card game studies reviewed here concern Magic: The Gathering (MTG) and sports cards. Before reviewing that literature, it is worth establishing why MTG findings are applicable to Pok\'emon TCG.
+
+The two games share the same structural logic as collectible card games. Both are built around randomised booster pack distribution, card rarity hierarchies that drive secondary market prices, organised competitive play with official tournament structures and rankings, and ongoing set releases that periodically reset the meta-game and the value landscape. \citet{abrahamse2026} explicitly note that Pok\'emon TCG shares these structural features with Magic: The Gathering. The dynamics documented in MTG research (financial pressure on participants, the tension between collecting and investing, the information demands of competitive play) are treated here as arising from game mechanics that Pok\'emon TCG shares. This is a stated assumption of the chapter, grounded in the structural parallels \citet{abrahamse2026} identify, not an empirically verified claim about Pok\'emon TCG specifically.
+
+\citet{pompei2026} document a price acceleration in MTG from 2020 onward, attributing it to COVID-19-era market dynamics. \citet{langelett2023} show that sealed MTG booster boxes function as alternative financial assets with low correlation to equities, establishing that CCG sealed product carries genuine investment value. No study yet documents the Pok\'emon TCG price episode directly; the longitudinal data in the present study itself provides the first large-scale evidence of the post-2020 shift in this community's information needs. MTG research therefore provides a structural baseline, while the present study's data grounds the analysis in Pok\'emon TCG's own history. Two MTG studies address the financial side of collecting directly: \citet{abrahamse2026} studied collectors' strategies, and \citet{pompei2026} studied market returns. A third study, on sports cards, offers adjacent evidence \citep{parrott2026}.
+
+\citet{abrahamse2026} studied Magic: The Gathering collectors (n=20, qualitative interviews) and found that CCG collectors navigate financial and leisure logics simultaneously. They identified two overarching collector strategies: limitation strategies, in which collectors self-impose spending caps and distinctions between collection pieces and purely financial acquisitions to protect the meaningfulness of collecting; and economic justification strategies, in which collectors invoke the financial value of their collections to justify participation to sceptical outsiders. The tension between these logics is not resolved but managed. \citeauthor{abrahamse2026} situate this within a broader context of frictionless consumption: digitisation has made prices and availability immediately transparent, flattening the ``thrill of the hunt'' that once gave collecting its distinctive character (p.~135).
+
+\citet{pompei2026} investigated Magic: The Gathering cards as alternative financial assets, constructing an equally weighted index of 117 high-value MTG cards over the period October 2010 to March 2025. They found that the index delivers high average returns (annualised mean 18.73\%) with near-zero correlations to equities, bonds, and gold, and argue that TCG cards occupy an intermediate position between traditional collectibles and financial assets, embodying a ``dual consumption-investment logic.'' Prices accelerated sharply from 2020 onward (visible in their Figure~1), which they attribute in part to COVID-19-era market dynamics. The study focuses entirely on Magic: The Gathering; Pok\'emon TCG is not examined directly.
+
+\citet{parrott2026} applied a uses and gratifications approach to Reddit comments from sports card collectors and identified seven participation motivations: educational, fan identity, financial investment, social connection, entertaining, addictive, and escape. Financial investment appeared as one motivation among several. \citeauthor{parrott2026} explicitly excluded Pok\'emon cards from their sample and focused on sports cards; the findings are cited here as adjacent comparison evidence rather than direct evidence about the Pok\'emon TCG community.
+
+\subsection*{Pok\'emon TCG as serious leisure}
+
+Pok\'emon TCG participation is treated here as satisfying the six qualities of serious leisure, a proposition that the study tests rather than assumes. Participants (whether players or collectors) face recurring financial barriers they persist through: card prices vary from negligible to hundreds of dollars and many collections are impossible to complete due to scarcity and volume \citep{abrahamse2026}. They follow recognisable career trajectories: collectors progress from casual acquisition to deliberate, knowledge-driven collecting; players progress from learning the rules to competing in structured official circuits. The accumulated knowledge of rarity classifications, authentication mechanisms, set histories, and competitive meta is substantial, distinguishing committed participants from casual ones \citep{kristanto2026, abrahamse2026}. Participants accrue lasting physical products, self-enrichment, accomplishment, and community belonging, which are the durable benefits \citeauthor{stebbins1982} associates with serious leisure. The community operates within a shared social world with norms and values around what constitutes legitimate participation \citep{leetrace2009}, including tension between collecting for meaning and collecting for financial return, which collectors manage simultaneously and sometimes with ambivalence \citep{abrahamse2026}. Participants identify strongly with the hobby, presenting themselves in terms of their collecting or playing identity; \citet{case2009} notes that collectors in Saari's typology develop collections explicitly as a statement of identity (p.~731).
+
+No study has examined information behaviour in the Pok\'emon TCG community directly.
+The two most relevant TCG studies (\citealp{walker2013} on Magic: The Gathering
+players; \citealp{abrahamse2026} on Magic: The Gathering collectors) are
+qualitative, small-scale, and cross-sectional. They establish that the financial
+dimension is present and consequential, but they do not measure what share of
+community information exchange concerns financial topics, how that share compares
+to gameplay and collecting topics, or how it has changed over time.
+
+% =======================================================================
+\section{Gap}
+\label{sec:gap}
+
+The literature reviewed in this chapter opens a gap at several levels. First,
+information behaviour research has largely overlooked the pleasurable domain of
+leisure \citep{kari2007}: the studies that do address hobbies are few, mostly
+qualitative, and mostly cross-sectional \citep{mansourian2020}. A scoping review of community information behavior research found that qualitative methods dominate the field, with computational and longitudinal approaches underrepresented \citep{du2024}. No study applies large-scale computational methods to hobby information behaviour. Second, the
+Serious Leisure Perspective's treatment of financial return as a weak reward
+\citep{stebbins1982, stebbins2007} has not been tested against empirical data on
+a commodity-intensive hobby. Third, the trading card game literature establishes
+the financial dimension of these hobbies qualitatively \citep{abrahamse2026,
+walker2013}, but no study has measured that dimension at scale or tracked how it
+shifted over time. Fourth, the Pok\'emon TCG community (one of the largest
+hobby communities on Reddit, combining players and collectors in a single space
+over a decade that includes a major market disruption) has not been studied
+from an information behaviour perspective.
+
+This study addresses the gap by classifying 740,039 posts from r/PokemonTCG by
+activity type and, for a stratified sample of exchange posts, by topic and
+orientation across the full 2016--2026 period. The three research questions that
+follow are designed to characterise that information landscape and track how it
+changed.
+
+% =======================================================================
+\section{Research Questions}
+\label{sec:rqs}
+
+The gap leads to three research questions.
+
+\begin{enumerate}
+  \item \textbf{RQ1:} What share of posts in r/PokemonTCG express information needs?
+  \item \textbf{RQ2:} What themes characterise the information needs expressed in r/PokemonTCG posts?
+  \item \textbf{RQ3:} How did the information needs expressed in r/PokemonTCG shift between 2016 and 2026?
+\end{enumerate}
+
+RQ1 addresses the basic character of the community as an information environment. RQ2 maps
+the specialised knowledge domains that community members sought information about,
+the landscape that \citeauthor{stebbins1982} (\citeyear{stebbins1982}) identifies as
+central to serious leisure. RQ3 is exploratory: it asks whether the balance of
+information needs shifted, and in particular whether the 2020 market boom left a
+measurable trace in the community's expressed information needs. The operational
+definition of information need used in this study, and the classification procedure,
+are described in Chapter~\ref{ch:methodology}.
+
+% =======================================================================
+\section*{Chapter Summary}
+
+This chapter has reviewed the literature on information behaviour from broad to narrow,
+using information need as its organising concept. Information behaviour research began
+in work and professional settings, then expanded to everyday life \citep{savolainen1995}
+and to peer communities online \citep{shah2009, rosenbaum2010}. Within that expansion,
+\citet{kari2007} identified a persistent blind spot: the pleasurable, hobby-oriented
+side of information behaviour has been largely overlooked in favour of problem-solving
+and practical need.
+
+The Serious Leisure Perspective \citep{stebbins1982, stebbins2007}, brought into LIS
+by \citet{hartel2003} and combined with Hektor's activity taxonomy by
+\citet{hartelCox2016}, provides the tools to study hobby information behaviour at
+scale. Hobbyists engage in both exchange (seeking information from others) and
+publishing (sharing with the community); they are simultaneously information seekers
+and information sharers. This study operationalises exchange posts (those in which
+members direct requests at the community) as posts expressing information needs.
+Only these posts are classified for topic and longitudinal analysis.
+
+The literature on trading card games and on Reddit as a research site establishes
+why this community is a productive case. The hobby combines collecting and playing,
+carries genuine financial stakes, and has been active on Reddit for a decade. No
+existing study measures the information needs expressed in this community, the topics
+those needs concern, or how they have shifted over time. The gap leads to three
+research questions: what share of posts express information needs; what themes
+characterise those needs; and how the needs shifted between 2016 and 2026,
+particularly with respect to the financial dimension that the Serious Leisure
+Perspective marks as theoretically significant.
+
+
+% -----------------------------------------------------------------------
+% CHAPTER 3 — THEORETICAL FRAMEWORK
+% -----------------------------------------------------------------------
+\chapter{Theoretical Framework}
+\label{ch:framework}
+
+The literature review identified three connected gaps: no study has examined
+information needs in a trading card game community over time; no large-scale
+quantitative study has applied an information behaviour framework to any hobbyist
+community on Reddit; and the information needs expressed through posts (the
+visible moments when community members turn to peers for knowledge they do not
+have) remain uninvestigated as a dataset. Addressing those gaps requires a
+framework with three things: a reason to study a hobby community as an information
+behaviour setting at all; a vocabulary for the knowledge hobbyists seek and what
+it means for the hobby; and a set of operational categories for identifying
+information needs in post data.
+
+The organising concept of this framework is the \textit{information need} expressed
+through a Reddit post. Each exchange post is treated as a moment in which a
+community member recognises a gap in their knowledge and turns to the community
+to fill it, what \citet{wilson1999} calls information-seeking behaviour arising
+from a perceived need. Treated collectively, information needs are also a window
+into what a community cares about: the questions members ask, at scale and over
+time, reflect the concerns that animate participation \citep{wilson1999, kari2007}.
+
+The three bodies of work that constitute the framework form a single research line
+in information science, not three independent choices. The thread connecting them
+is Jenna Hartel: she co-wrote the first \citep{kari2007}, introduced the second
+into information science \citep{hartel2003}, and later combined the second with
+the third \citep{hartelCox2016}.
+
+% -----------------------------------------------------------------------
+\section{Pleasure and Information}
+\label{sec:fw_kari}
+
+\citet{kari2007} argued that information science has built its models around
+what they call the lower things in life (problems, uncertainty, work, practical
+need) while neglecting the higher things: pleasurable, meaningful, profound
+experience. Hobbies appear explicitly in their taxonomy of higher phenomena, alongside
+art and play. The field's dominant frameworks, in which information seeking is a
+response to a gap or an uncertainty, do not describe information that is sought
+because seeking it is enjoyable, or shared because sharing it is a form of
+participation in something valued.
+
+Critically, \citeauthor{kari2007} note that the boundary between higher and lower
+is not fixed. A higher thing becomes a lower one when its essential character
+changes: music-making is pleasurable leisure until it becomes professional obligation;
+collecting is a source of joy until it functions primarily as an investment portfolio.
+In a hobby where the objects of participation carry monetary value, this instability
+is relevant: the same community may contain information needs that are pleasurable
+(seeking knowledge for the joy of knowing) and information needs that are
+problem-driven (seeking knowledge to act under uncertainty). Whether one or the
+other predominates, and in what proportions, is an empirical question, not an
+assumption of this framework.
+
+Kari and Hartel's argument does not generate a research question of its own. It
+provides the interpretive frame for the discussion: once the information needs are
+described, their position on the higher/lower spectrum is what gives the findings
+theoretical meaning. What those information needs \textit{are}, the domains
+of knowledge hobbyists seek from one another, is a question Kari and Hartel
+do not answer. That is the contribution of the Serious Leisure Perspective.
+
+% -----------------------------------------------------------------------
+\section{The Serious Leisure Perspective}
+\label{sec:fw_slp}
+
+The Serious Leisure Perspective \citep{stebbins1982, stebbins2007} provides the
+primary analytical tool. \citeauthor{stebbins1982} developed the concept to describe
+free-time activities pursued with the commitment and depth usually associated with
+professional work. Serious leisure is characterised by six qualities: perseverance
+through difficulty; a career trajectory with identifiable stages of involvement; the
+acquisition of significant specialised knowledge and skill; the accrual of durable
+personal and social benefits; participation in a unique ethos with shared norms and
+values; and strong personal identification with the activity. Within the hobbyist
+form of serious leisure, \citeauthor{stebbins2007} identifies collectors and players
+of sports and games as the two types most relevant here; both are present in
+r/PokemonTCG. \citet{hartel2003} brought this framework into information science,
+arguing that hobbies are inherently information-intensive and that serious leisure
+participants make significant effort to acquire specialised knowledge, effort that
+standard LIS models, built around the principle of least effort, do not capture.
+
+Two qualities of serious leisure carry direct theoretical weight for this study.
+
+\textbf{Specialised knowledge} is the third quality and the conceptual anchor for
+RQ2. \citeauthor{stebbins1982} argues that what distinguishes serious leisure
+participants is not simply commitment but the nature of the knowledge required:
+domain-specific expertise that cannot be acquired casually and that marks the
+boundary between participants who belong and those who do not. The topics around
+which members of r/PokemonTCG express information needs constitute the specialised
+knowledge landscape of this hobby. What those topics are, and in what proportions
+they appear, is what RQ2 asks.
+
+In information science terms, this demand for specialised knowledge is an
+information need, a cognitive need that, in \citeauthor{wilson1999}'s
+(\citeyear{wilson1999}) framework, drives information-seeking behaviour.
+\citeauthor{hartel2003} (\citeyear{hartel2003}) makes the bridge explicit,
+arguing that `information and the proactive seeking and use of it are central to
+serious leisure' (p.~230), bringing Stebbins's sociological concept directly
+into contact with Wilson's information-scientific one.
+
+\textbf{Durable benefits and costs} are the fourth quality and provide the
+interpretive vocabulary for RQ3. \citeauthor{stebbins1982, stebbins2007} identify
+personal rewards (self-enrichment, accomplishment, self-expression, self-gratification,
+re-creation) and social rewards (social attraction, group accomplishment, contribution
+to the group) as the durable benefits that sustain participation in serious leisure.
+He also identifies costs (the disappointments, tensions, and dislikes that
+participation brings) and financial return as one of the personal rewards.
+Critically, \citeauthor{stebbins2007} treats financial return as a \textit{weak}
+reward in serious leisure: present in the taxonomy but expected to be secondary to
+intrinsic satisfactions such as self-enrichment and accomplishment. In a hobby where
+the objects of participation carry substantial monetary value, this theoretical
+expectation becomes an empirical proposition that RQ3 is positioned to test.
+The taxonomy as a whole gives the study a language for naming what the
+information needs found in RQ2 are about. A question about card value is not simply
+a topic: in Stebbins's terms, it is a request for knowledge that serves a particular
+reward or cost. How the distribution of those needs shifted over time is what RQ3
+examines; the framework supplies the categories for reading that shift, whatever
+direction it turns out to take. What Stebbins does not provide, however, is an
+operational account of how information needs manifest in social communication:
+whether people are seeking or sharing information, and in what proportions. That
+is the contribution of Hektor's taxonomy.
+
+% -----------------------------------------------------------------------
+\section{Information Activities}
+\label{sec:fw_hektor}
+
+\citet{hektor2003} proposed a taxonomy of eight information activities organised
+by the channel through which they occur: search and retrieve, browsing, monitoring,
+unfolding, information exchange (bidirectional communication), dressing, instruct
+(unidirectional giving), and publish. The taxonomy distinguishes activities oriented
+toward acquiring information through reciprocal social communication (exchange) from
+activities oriented toward sharing or producing information for an audience
+(publishing).
+
+\citet{hartelCox2016} applied this taxonomy to serious leisure and found that
+hobbyists engage in both exchange and publishing activities: they are simultaneously
+information seekers and information sharers. This is the operational foundation
+for RQ1. Exchange posts (those in which a community member directs a request
+at the community and awaits a response) are operationalised here as posts
+expressing information needs. Publish posts (those in which a member shares
+something with the community without seeking a response) are the complement.
+The balance between the two, across the full corpus of 740,039 posts over ten
+years, is what RQ1 measures. Only exchange posts, in which members actively seek
+information, are then classified for topic and longitudinal analysis in RQ2 and RQ3.
+
+% -----------------------------------------------------------------------
+\section{How the Three Theories Fit Together}
+\label{sec:fw_synthesis}
+
+The three bodies of work form a coherent analytical structure, not a list of
+independent theories. \citet{hartel2003} provides the bridge: she brought Stebbins
+into LIS, and later \citeauthor{hartelCox2016} combined Stebbins with Hektor. It
+is one research line.
+
+Kari and Hartel supply the \textit{reason} to study this community: information
+science has overlooked pleasurable, hobby-oriented information behaviour, and the
+boundary between higher and lower things is not fixed. Stebbins supplies the
+\textit{object of analysis}: the specialised knowledge hobbyists seek (RQ2) and
+the vocabulary of rewards and costs for interpreting what the information needs
+found reveal about the hobby (RQ3). Hektor, via Hartel, Cox and Griffin, supplies
+the \textit{operational categories}: exchange versus publish posts as the unit of
+analysis (RQ1), and exchange posts as the population for topic classification.
+Together the three produce a framework in which information needs are both a unit
+of measurement and a window into what the community values, connecting the
+organising proposition of this study back to its theoretical foundations.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{3.2cm} p{3.5cm} p{3.5cm} p{2.5cm}}
+\hline
+\textbf{Theory} & \textbf{Concept used} & \textbf{How measured} & \textbf{RQ} \\
+\hline
+Hektor (2001) via Hartel, Cox \& Griffin (2016) &
+  Exchange vs.\ publish activities &
+  Activity classifier (TF-IDF + logistic regression) on full corpus &
+  RQ1 \\[6pt]
+Stebbins (1982, 2007) &
+  Specialised knowledge &
+  LLM topic classification of exchange posts (13-topic codebook) &
+  RQ2 \\[6pt]
+Stebbins (1982, 2007) &
+  Durable benefits and costs &
+  Topic orientation proportions by year (market vs.\ collecting vs.\ gameplay) &
+  RQ3 \\[6pt]
+Kari \& Hartel (2007) &
+  Higher/lower boundary instability &
+  Interpretive frame for discussion &
+  Discussion \\
+\hline
+\end{tabular}
+\caption{Theoretical framework: concept, measurement, and research question.}
+\label{tab:framework}
+\end{table}
+
+% -----------------------------------------------------------------------
+% CHAPTER 4 — METHODOLOGY
+% -----------------------------------------------------------------------
+\chapter{Methodology}
+\label{ch:methodology}
+
+\section{Overall Approach}
+
+This study examines the information needs expressed through posts in r/PokemonTCG
+across January 2016 to the beginning of November 2026. It addresses three research
+questions: the share of posts that express information needs (RQ1), the themes of
+those needs (RQ2), and how the needs shifted over the period (RQ3). The study uses
+a two-component computational design. A classifier identifies the population of
+posts that express information needs, and a large language model, guided by a
+codebook, classifies the themes of that population. The study has six stages.
+
+\begin{enumerate}
+
+\item \textbf{Data collection.} 740,039 posts from r/PokemonTCG (January 2016 to
+the beginning of November 2026) were retrieved from the Arctic Shift API and stored
+in a SQLite database. Posts flagged as megathreads, moderator content, or deleted
+were excluded. The unit of analysis throughout is the individual post (title and
+body).
+
+\item \textbf{Hand-coding.} 550 posts were hand-coded by the researcher in batches,
+continuing until no new topics emerged from the data (thematic saturation;
+\citealt{braun2006}). Each post received two labels simultaneously: whether it
+expressed an information need, and which topic it concerned. The same 550 posts
+therefore served two purposes: producing training labels for the classifier and
+generating the raw material from which the codebook was developed.
+
+\item \textbf{Information-need classifier.} A supervised text classifier was trained
+on the hand-coded labels to separate posts that express an information need from
+posts that do not. Multiple classifiers were evaluated; the best-performing, a
+logistic regression classifier combining four feature types (TF-IDF, WordNet, part-of-speech, and metadata) with MiniLM sentence embeddings \citep{reimers2019}
+($\kappa = 0.868$), was applied to the full corpus.
+This step answers RQ1 and defines the population for all subsequent stages.
+
+\item \textbf{Codebook construction.} The topics identified during hand-coding were
+formalised into a 13-topic codebook through inductive thematic analysis
+\citep{braun2006, braun2022}. Each topic is defined by a name, a plain-language
+description, and boundary conditions that distinguish it from adjacent topics. The
+13 topics are grouped into three orientations: gameplay, collecting, and market.
+
+\item \textbf{Stratified sampling and LLM classification.} A stratified random
+sample was drawn from the posts identified as expressing information needs, with one
+stratum per year. Each sampled post was classified by Qwen 3.8 Flash, an
+open-weight large language model, guided by the codebook. The model returns a
+probability distribution across all 13 topics; each post is then assigned to the
+topic with the highest probability (argmax), which is mapped to one of the three
+orientations. This step answers RQ2.
+
+\item \textbf{Longitudinal analysis.} Orientation proportions per year are computed
+from the classified sample, producing a time series from 2016 to 2026. 2026 covers
+January to the beginning of November only and is reported as a partial year. This
+step answers RQ3.
+
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.4cm,
+  box/.style={rectangle, rounded corners=4pt, draw=black, fill=gray!10,
+              text width=2.6cm, minimum height=1.1cm, align=center, font=\small},
+  rqlabel/.style={font=\scriptsize\itshape, text=gray},
+  arr/.style={-{Stealth}, thick}
+]
+  \node[box] (s1) {Stage 1\\Data Collection};
+  \node[box, right=of s1] (s2) {Stage 2\\Hand-coding};
+  \node[box, right=of s2] (s3) {Stage 3\\Activity\\Classification};
+  \node[box, right=of s3] (s4) {Stage 4\\Codebook\\Construction};
+  \node[box, right=of s4] (s5) {Stage 5\\LLM\\Classification};
+  \node[box, right=of s5] (s6) {Stage 6\\Longitudinal\\Analysis};
+
+  \draw[arr] (s1) -- (s2);
+  \draw[arr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[arr] (s4) -- (s5);
+  \draw[arr] (s5) -- (s6);
+
+  \node[rqlabel, below=0.25cm of s3] {RQ1};
+  \node[rqlabel, below=0.25cm of s5] {RQ2};
+  \node[rqlabel, below=0.25cm of s6] {RQ3};
+\end{tikzpicture}
+\caption{Six-stage methodology pipeline. Stages 1--2 produce data and training labels;
+  Stages 3--6 answer the three research questions.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Stage 1: Data Collection}
+
+The corpus was drawn from r/PokemonTCG using the Arctic Shift API, covering January 2016
+to November 1, 2026. Data were collected in two pulls: an initial collection up to
+October 2026 and a supplementary pull extending coverage to November 1. The 2026 data
+represent a partial year and are treated as such throughout the longitudinal analysis.
+All posts were stored in a SQLite database for processing.
+
+Before analysis, the corpus was cleaned to remove content that would not meaningfully
+represent community information behaviour. Rather than deleting rows, a flagging
+approach was used so that every cleaning decision remained transparent and reversible.
+Posts authored by known automated accounts (AutoModerator and six other bots,
+identified by exact username match) were excluded, as were posts whose content had
+been deleted or removed by users or moderators. Weekly megathread posts, which the
+subreddit's moderators pin for recurring topics such as pricing and buying or selling,
+were also excluded; because these are posted by AutoModerator, they were captured by
+the bot exclusion. Posts consisting only of an image or link, with no body text, were
+retained: in these cases the post title carries the information-seeking intent and
+remains classifiable. No minimum text length was imposed. After applying these
+exclusions, the final analysable corpus comprised 740,039 posts.
+
+\section{Stage 2: Hand-coding}
+
+A stratified sample of 550 posts was drawn from the clean corpus to serve as the
+foundation for both the activity classifier and the topic codebook. Posts were sampled
+in two batches using a fixed random seed to ensure reproducibility. The first batch drew
+20 posts per year across all eleven years (2016--2026), giving 220 posts; the second
+added a further 30 posts per year (330 posts), bringing the total to 50 posts per year
+and 550 posts overall. Within each year, posts were drawn across flair categories to
+diversify the sample and avoid over-representing any single type of content. The flair
+distribution was used only to structure the draw, not as a coding variable.
+
+Each post was coded by the researcher for two things simultaneously. First, whether the
+post expressed an information need: that is, whether the title or body indicated that
+the author was seeking knowledge from the community rather than sharing content. Posts
+that asked questions, requested assessments, or sought advice were coded as exchange;
+posts that showed collections, announced pulls, or shared achievements were coded as
+publish. Second, the researcher noted in plain language what the post was requesting or
+discussing, capturing the topical content without imposing categories in advance.
+
+Coding proceeded in batches of approximately 100 posts. After each batch, the researcher
+reviewed the emerging topics to track whether new themes were still appearing. Coding
+continued until no new topics emerged from successive batches, the point of thematic
+saturation \citep{braun2006, guest2020}. Thirteen distinct topics had emerged by
+saturation. Because each post received both an activity label and a topic note in the
+same pass, the same 550 posts served two purposes: producing training labels for the
+activity classifier (Stage~3) and generating the raw material from which the topic
+codebook was constructed (Stage~4).
+
+\section{Stage 3: Information-need Classifier}
+
+The activity classifier identifies which posts in the full corpus express an information
+need (exchange) and which share content without seeking a response (publish), following
+\citeauthor{hektor2003}'s (\citeyear{hektor2003}) activity typology as applied to
+serious leisure by \citet{hartelCox2016}.
+
+The task of detecting information needs in social media posts has been approached using
+supervised text classification: \citet{zhao2013} classified 136 million tweets as
+conveying or not conveying an information need using a Support Vector Machine (SVM)
+with four feature types (lexical n-grams, WordNet semantic features, part-of-speech
+(POS) tag sequences, and metadata), achieving 86.6\% accuracy. This study follows the
+same approach, adapting it to Reddit posts. Post titles were repeated three times in the
+combined text before feature extraction to give the title greater weight, reflecting that
+post intent is typically signalled in the title rather than the body.
+
+The four feature types are:
+\begin{enumerate}
+  \item \textbf{Lexical n-grams.} Each post is represented using TF-IDF weighting (term
+  frequency--inverse document frequency; \citealt{ramos2003}), which up-weights words
+  that are frequent in a given post but rare across the corpus as a whole. This is
+  particularly well-suited to r/PokemonTCG because the two activity types have
+  consistent, non-overlapping vocabulary: exchange posts cluster around words such as
+  ``worth'', ``real'', ``fake'', ``grade'', and ``help''; publish posts cluster around
+  ``pulled'', ``finally'', ``completed'', and ``my collection''. TF-IDF will assign high
+  weights to exactly these discriminating terms without requiring manual feature
+  engineering.
+
+  \item \textbf{WordNet features.} Each word in a post is expanded with its synonyms and
+  hypernyms from WordNet \citep{miller1995}, a lexical database that organises English
+  words into synonym sets linked by semantic relations. This allows the classifier to
+  generalise across paraphrases that the 550-post training set may not have covered.
+  Users in this community express the same information needs in many ways:
+  ``fake'', ``counterfeit'', ``bootleg'', and ``not legit'' refer to the same thing,
+  as do ``worth'', ``value'', ``price'', and ``how much'', and WordNet expansion
+  lets the classifier treat these as semantically equivalent without needing to have
+  seen every variant in training.
+
+  \item \textbf{POS features.} The sequence of grammatical tags in each post (noun,
+  verb, adjective, etc.) is extracted and treated as a character string for n-gram
+  feature extraction, following \citet{zhao2013}. Exchange posts in this corpus are
+  grammatically questions: ``Is this real?'', ``What is this worth?'', ``Should I get
+  this graded?'' Publish posts are declarative: ``Finally completed my Base Set'' or
+  ``Just pulled a Charizard''. These grammatical structures are reliable signals of
+  activity type regardless of which specific Pok\'{e}mon or card set the post
+  discusses.
+
+  \item \textbf{Metadata features.} Six post-level features capture surface properties:
+  total word count, title word count, presence of a question mark in the title, number
+  of capitalised words, presence of a URL, and whether the post has body text,
+  following \citet{zhao2013}. The most discriminating of these for this corpus is
+  the question mark in the title: the vast majority of exchange posts on Reddit end
+  with a question mark, while publish posts do not. This single binary feature is
+  computationally cheap and highly reliable as a first-pass signal.
+\end{enumerate}
+
+Multiple classifiers were evaluated on the 220-post held-out validation sample across a systematic comparison of feature types and classifier algorithms. Inter-rater agreement was measured using Cohen's $\kappa$, which
+quantifies agreement between two raters beyond what chance alone would produce: a
+$\kappa$ of 0 means agreement is no better than chance; a $\kappa$ of 1 means perfect
+agreement. \citet{landis1977} define the following thresholds: 0.41--0.60 indicates
+moderate agreement, 0.61--0.80 substantial agreement, and 0.81--1.00 almost perfect
+agreement. Table~\ref{tab:classifier_comparison} reports the key results; a full comparison is in Appendix~\ref{app:activity-classifier}.
+
+\begin{table}[h]
+  \centering
+  \caption{Activity classifier comparison on held-out validation sample ($n = 220$)}
+  \label{tab:classifier_comparison}
+  \begin{tabular}{lcc}
+    \toprule
+    Classifier & Cohen's $\kappa$ & Accuracy \\
+    \midrule
+    Logistic Regression (TF-IDF only)                            & 0.718 & 77.0\% \\
+    Linear SVM (TF-IDF only)                                     & 0.649 & 83.2\% \\
+    Linear SVM (4 feature types)                                 & 0.762 & 88.6\% \\
+    Logistic Regression (4 feature types)                        & 0.798 & 90.4\% \\
+    Logistic Regression (4 features + MiniLM embeddings)         & \textbf{0.868} & \textbf{93.6\%} \\
+    \bottomrule
+  \end{tabular}
+  \smallskip\newline\small
+  Selected classifier in bold. Agreement thresholds per \citet{landis1977}.
+\end{table}
+
+\section{Stage 4: Codebook Construction}
+
+\subsection{Classification Approach}
+
+The natural starting point for large-scale topic analysis of social media text is an
+unsupervised topic model. Latent Dirichlet Allocation (LDA) and BERTopic
+\citep{grootendorst2022} have both been applied extensively to Reddit corpora and can
+surface recurring thematic patterns from large text collections without prior labelling.
+Neither, however, is well suited to the requirements of this study.
+
+LDA represents documents as probabilistic mixtures of latent topics, where each topic
+is defined by a distribution over words. The approach is effective for exploratory
+discovery but has two limitations that matter here. First, topic definitions emerge from
+word co-occurrence patterns rather than from researcher intent. A model trained on
+r/PokemonTCG data cannot be instructed in advance that questions about card storage
+belong to a collecting orientation while questions about card value belong to a market
+orientation: it assigns words to topics by statistical frequency, without semantic
+disambiguation of intent. Second, the resulting topics must be interpreted post-hoc by
+a researcher examining the top word lists, a step that reintroduces subjective
+judgement without the structure of a formal codebook and cannot be validated against a
+human-coded gold standard in a meaningful way.
+
+BERTopic \citep{grootendorst2022} addresses LDA's bag-of-words limitation by using
+transformer-based sentence embeddings to capture semantic similarity before clustering
+via UMAP dimensionality reduction and HDBSCAN density-based clustering. This produces
+substantially more coherent topics on short social media texts. The fundamental problem,
+however, remains: topics are defined by the algorithm's clustering criteria, not by
+conceptual categories derived from a theoretical framework. The researcher's theoretical
+categories (gameplay, collecting, market) cannot be imposed on the clustering
+process.
+
+For this study, the topic categories are not an open question. Full details of both
+unsupervised explorations are reported in Appendix~\ref{app:topic-modeling}. The
+research questions require distinguishing market-oriented, collecting-oriented, and
+gameplay-oriented information seeking, distinctions grounded in
+\citeauthor{stebbins2007}'s (\citeyear{stebbins2007}) serious leisure framework and
+the participant types identified by \citet{kristanto2026}. These distinctions require semantic understanding of post
+intent, not statistical clustering of vocabulary. A post asking ``what is my Charizard
+worth?'' and a post asking ``how should I store my Charizard?'' share surface vocabulary
+but belong to categorically different orientations. Separating them reliably requires a
+method in which the researcher can specify what the distinction is, not discover it.
+
+LLM-based classification reverses the inductive logic of topic modelling. The
+researcher defines the categories first, based on theory and iterative reading of the
+corpus, and the model applies them at scale. \citet{halterman2026} establish a
+framework for evaluating LLMs as measurement instruments in social science, showing that
+codebook-guided prompts achieve reliable inter-rater agreement when validated against
+human coders, the same validation approach used here. \citet{dai2023} demonstrate
+the approach on large social media corpora, confirming that researcher-defined categories
+can be applied consistently at scale. \citet{celebi2026} show that codebooks
+transcribed directly from human annotator instructions into prompts reach 82--88\%
+agreement with minimal prompt engineering, and that substantive content drives
+performance more than formatting choices. \citet{tai2024} confirm LLM suitability for
+deductive qualitative coding across multiple domains. Together, these establish
+LLM-based deductive classification as a methodologically sound approach for applying
+researcher-defined categories to large text corpora. It preserves researcher control
+over what the categories mean, can be validated against hand-coded data using standard
+inter-rater reliability metrics, and produces probability distributions over categories
+rather than hard cluster assignments, a property that is especially valuable when
+posts address multiple topics simultaneously.
+
+\subsection{Codebook Development}
+\label{sec:codebook}
+
+The 13 topics identified during hand-coding were formalised into a codebook through
+conventional qualitative content analysis \citep{hsieh2005}, in which categories are
+derived directly from the data rather than imposed from a prior theoretical scheme.
+This approach is also described as inductive thematic analysis \citep{braun2006}, where
+the researcher immerses in the data and allows categories to flow from the content
+itself. The codebook was not designed in advance: 13 topics emerged from the researcher's
+reading of posts during Stage~2, and these were then systematically formalised.
+
+Each topic was defined with four components following the semi-structured codebook format
+recommended by \citet{halterman2026}: a label (the topic name the LLM must return), a
+label definition (a plain-language description of what the topic covers), a clarification
+and negative clarification (what the topic does not cover and how to distinguish it from
+adjacent topics), and positive and negative examples. The codebook was frozen before any
+LLM classification run; no categories were added, removed, or redefined based on model
+output.
+
+After formalising the 13 topics, the researcher grouped them into three orientations
+(gameplay, collecting, and market) through interpretive reading of their thematic
+coherence. This grouping was not specified in advance but emerged from the researcher's
+judgement that the topics clustered meaningfully around three distinct modes of
+participation in the hobby. The gameplay orientation (topics 1--2) covers knowledge
+about competitive play and game rules; the collecting orientation (topics 3, 11--13)
+covers knowledge about acquiring, caring for, and appreciating cards; and the market
+orientation (topics 4--10) covers knowledge about card values, grading, authentication,
+buying, selling, and market conditions. These groupings are consistent with the
+participant types described by \citet{stebbins1982} (players and collectors), but
+market emerged as a third, empirically grounded orientation, reflecting the financial
+dimension of this hobby that Stebbins does not fully theorize as a participant category.
+
+Structuring the codebook to serve both human coding and machine-readable input was a
+deliberate choice: the four-component format follows \citet{dai2023}'s approach to
+LLM-assisted content analysis, is consistent with the coding reliability school of
+thematic analysis \citep{braun2022}, and is supported by \citet{xiao2023}, who find
+that codebook-centred prompts with definitions and examples achieve the strongest
+agreement with expert coders in LLM-assisted deductive coding.
+
+\subsubsection*{Codebook Ablation}
+
+To test which components of the codebook drive classifier performance, the validation
+sample was re-classified under three additional stripped conditions using the same model
+(Qwen 3.8 Flash), following \citeauthor{halterman2026}'s (\citeyear{halterman2026})
+additive-stripping design.
+
+\begin{table}[h]
+  \centering
+  \caption{Codebook ablation results ($n = 337$)}
+  \label{tab:ablation}
+  \begin{tabular}{lcccc}
+    \toprule
+    Condition & Agreement & $\kappa$ & $\Delta\kappa$ vs full \\
+    \midrule
+    A: Full codebook    & 71.4\% & 0.683 & --- \\
+    B: Defs + clarifications & 71.4\% & 0.684 & +0.001 \\
+    C: Definitions only & 67.3\% & 0.639 & $-$0.044 \\
+    D: Names only       & 60.9\% & 0.569 & $-$0.114 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The results show that \textbf{examples contribute nothing} (A $\approx$ B,
+$\Delta\kappa = +0.001$): removing positive and negative examples from the codebook
+leaves performance completely unchanged. Removing clarifications causes a moderate drop
+($\Delta\kappa = -0.045$, B $\rightarrow$ C), and removing definitions causes the
+largest single drop ($\Delta\kappa = -0.070$, C $\rightarrow$ D). The full codebook
+outperforms names alone by $\Delta\kappa = +0.114$, with definitions as the
+load-bearing element: once definitions are present, additional components contribute
+marginally. This replicates the pattern \citet{halterman2026} report: label-only
+prompts underperform substantially, and worked examples provide diminishing returns once
+definitions are present.
+
+\subsubsection*{Behavioural Tests}
+
+Before evaluating either model against human-coded ground truth, four label-free
+behavioural tests were conducted to verify that each model could recall and apply the
+codebook correctly \citep{halterman2026}. These tests require no ground-truth labels and
+can therefore be run before any hand-coding effort; they test whether the LLM can
+perform basic pattern-matching tasks on the codebook itself:
+
+\begin{itemize}
+  \item \textbf{Test I: Legal labels.} Does the model return only labels defined in
+  the codebook? Failure indicates an inability to follow basic instructions or recall
+  the valid output space.
+
+  \item \textbf{Test II: Definition recovery.} Given a verbatim codebook definition,
+  can the model identify which label it belongs to? Failure indicates the model cannot
+  ``memorise'' or retrieve portions of the prompt.
+
+  \item \textbf{Test III: Classify in-context examples.} Given a verbatim positive or
+  negative example from the codebook, can the model assign the correct label? Failure
+  again indicates inability to recall codebook content.
+
+  \item \textbf{Test IV: Codebook order invariance.} Do predictions remain stable
+  when the order of categories in the codebook is reversed or randomly shuffled?
+  Instability indicates sensitivity to prompt position rather than semantic content,
+  measured using Fleiss's $\kappa$ across the original, reversed, and shuffled
+  codebooks.
+\end{itemize}
+
+Two models were tested as candidates for production classification (GPT-OSS 120B and
+Qwen 3.8 Flash), and both passed all four tests with
+$\geq$92\% performance across all conditions. Fleiss $\kappa = 1.000$ for order
+invariance on both models, indicating that predictions were entirely stable regardless
+of the order in which the 13 topics appeared in the prompt. This confirmed that both
+models had sufficiently internalised the codebook before human-labelled ground truth
+was introduced for zero-shot evaluation.
+
+\section{Stage 5: LLM Classification}
+
+\subsection{Sampling}
+
+A Reddit post corpus constitutes a finite, enumerable population of content units
+to which standard probability sampling procedures apply: the corpus defines the
+universe, the exchange posts define the population, and the sampling frame is the
+complete list of post identifiers \citep{riffe2005, wimmerDominick1991}.
+
+The target population for topic classification is 282,032 exchange posts across eleven
+annual strata (2016--2026), representing 38.1\% of the 740,039 clean posts in the
+corpus. Using stratified random sampling with finite population
+correction \citep{cochran1977, riffe2005}, posts were drawn from each year independently to achieve
+99\% confidence intervals of $\pm$5\% per stratum. Stratification by year is essential
+for longitudinal analysis: a simple random sample drawn proportionally to annual volume
+would leave early years (2016--2018) with as few as 30 posts, insufficient for
+reliable year-level estimates.
+
+The total classified sample is 6,594 posts (6,589 analysed; seed~= 42).
+Per-stratum sample sizes were calculated as:
+\[
+n = \left\lceil \frac{z^2 \times 0.25 / e^2}{1 + (z^2 \times 0.25 / e^2 - 1) / N} \right\rceil
+\]
+where $z = 2.576$ (99\% confidence), $e = 0.05$ ($\pm$5\% margin), and $N$ is the
+stratum population. A 99\% confidence interval at $\pm$5\% means that if 100
+independent samples of this size were drawn, 99 would produce a topic proportion
+estimate within 5 percentage points of the true stratum value. The 99\% threshold
+(rather than the conventional 95\%) was chosen because per-stratum topic proportions
+are the primary unit of analysis for all three research questions: estimation error
+at the year level propagates directly into longitudinal claims, so a stricter
+confidence requirement is warranted.
+
+\begin{table}[h]
+  \centering
+  \caption{Stratified sample by year (MiniLM + LogReg classifier)}
+  \label{tab:sample}
+  \begin{tabular}{lrrl}
+    \toprule
+    Year & Population ($N$) & Sample ($n$) & MOE (99\% CI) \\
+    \midrule
+    2016 &  1,011 & 401 & $\pm$5.0\% \\
+    2017 &  2,152 & 508 & $\pm$5.0\% \\
+    2018 &  2,568 & 528 & $\pm$5.0\% \\
+    2019 &  6,835 & 605 & $\pm$5.0\% \\
+    2020 & 16,809 & 639 & $\pm$5.0\% \\
+    2021 & 23,425 & 646 & $\pm$5.0\% \\
+    2022 & 25,957 & 648 & $\pm$5.0\% \\
+    2023 & 34,712 & 652 & $\pm$5.0\% \\
+    2024 & 49,196 & 655 & $\pm$5.0\% \\
+    2025 & 80,252 & 659 & $\pm$5.0\% \\
+    2026* & 39,115 & 653 & $\pm$5.0\% \\
+    \midrule
+    \textbf{Total} & \textbf{282,032} & \textbf{6,594} & \\
+    \bottomrule
+  \end{tabular}
+  \smallskip\newline\small
+  *2026 covers January to November 1 only; treated as partial year and excluded from RQ3.
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  funnel/.style={trapezium, trapezium left angle=75, trapezium right angle=75,
+                 draw=black, fill=gray!15, minimum width=3.2cm, minimum height=0.9cm,
+                 align=center, font=\small},
+  lbl/.style={font=\scriptsize, text=gray, align=center},
+  arr/.style={-{Stealth}, thick, gray}
+]
+  \node[funnel, minimum width=5.2cm] (c1) {Raw corpus\\740,039 posts};
+  \node[funnel, minimum width=4.2cm, below=0.6cm of c1] (c2) {Exchange posts\\282,032 (38.1\%)};
+  \node[funnel, minimum width=3.2cm, below=0.6cm of c2] (c3) {Stratified sample\\6,594 posts};
+  \node[funnel, minimum width=3.0cm, below=0.6cm of c3] (c4) {Classified\\6,589 posts};
+
+  \draw[arr] (c1.south) -- (c2.north);
+  \draw[arr] (c2.south) -- (c3.north);
+  \draw[arr] (c3.south) -- (c4.north);
+
+  \node[lbl, right=1.0cm of c1] {after cleaning \& deduplication};
+  \node[lbl, right=1.0cm of c2] {MiniLM + LogReg classifier};
+  \node[lbl, right=1.0cm of c3] {99\% CI, $\pm$5\% MOE per year};
+  \node[lbl, right=1.0cm of c4] {5 excluded: insufficient text};
+\end{tikzpicture}
+\caption{Data reduction from raw corpus to classified production sample.}
+\label{fig:funnel}
+\end{figure}
+
+\subsection{Model Selection and Classification}
+
+Both candidate models were evaluated on 333 hand-coded posts before any production
+classification. Qwen 3.8 Flash \citep{qwen2025} achieved $\kappa = 0.729$ at the topic
+level and $\kappa = 0.826$ at the orientation level (accuracy 75.7\%); GPT-OSS 120B
+achieved $\kappa = 0.627$ at the topic level and $\kappa = 0.698$ at the orientation
+level (accuracy 66.4\%). Qwen 3.8 Flash outperformed GPT-OSS 120B on both metrics and
+was selected for production classification, accessed via Together.ai under the model
+identifier \texttt{Qwen/Qwen3.8-Flash}. Full validation results, including per-topic
+breakdown, are reported in Appendix~\ref{app:topic-classification}.
+
+Each post in the sample was passed to the model with the full codebook and the post
+title and body. The model assigned each post to a single topic via argmax, the topic
+receiving the highest probability in the model's output. Topic proportions per year were
+computed as the share of posts assigned to each topic within that year's stratum.
+
+\textbf{Model scale as a limitation.} \citet{celebi2026} find that smaller models can
+be hurt by verbose codebook prompts while larger models continue to benefit from
+additional detail. Qwen 3.8 Flash is a mid-scale model and the codebook is detailed
+(four components per topic). If a larger model achieved higher $\kappa$ on the same
+validation sample, that would indicate the codebook content is sound but model scale was
+the binding constraint. This is noted as a direction for future work.
+
+\subsubsection*{Validation}
+
+A stratified validation sample of 363 posts was drawn from the production sample
+($N = 6{,}594$) using the same finite population correction formula
+\citep{cochran1977, riffe2005} at 95\% confidence and $\pm$5\% margin of error
+($z = 1.96$, $p = 0.5$), stratified proportionally by year (seed = 99). Note that
+the population here is the production sample itself --- the validation sample is a
+sample of a sample, designed to check classifier accuracy rather than to represent
+the full corpus. The 95\% threshold (rather than the 99\% used for the production
+sample) is conventional for reliability and validation studies \citep{sim2005} and
+reflects the different stakes: the validation sample is a methodological quality
+check on the classifier, not a primary source of substantive findings. Using 99\%
+confidence would have required approximately 603 hand-coded posts rather than 363,
+an unnecessary burden given the secondary purpose of the sample. Posts were hand-coded independently by the
+researcher for topic (1--13) and orientation (market / collecting / gameplay). Posts
+that did not contain a genuine information request upon inspection (either because
+they were image-only posts with insufficient text, or because the activity classifier
+had misassigned a publish post to the exchange stratum) were excluded prior to
+computing agreement. This yielded an effective validation set of $n = 333$.
+% FLAG resolved: n=333 (30 excluded from 363 drawn)
+Per-topic $n$ figures are reported alongside $\kappa$ in the Results chapter; rare
+topics may have fewer than ten validation instances and $\kappa$ for those topics should
+be interpreted with caution \citep{sim2005}.
+
+\subsubsection*{LLM Classification Consistency}
+
+To assess whether results are sensitive to stochastic variation in LLM outputs, the
+full 6,594-post sample was classified twice in independent runs under identical
+conditions (same model, same codebook, same prompt, temperature = 0). Topic-level
+agreement between runs was $\kappa = 0.877$ (observed agreement 88.9\%) and orientation-level agreement
+was 95.1\% ($\kappa = 0.920$), confirming that classification results are stable across runs
+and not an artefact of sampling variation in model outputs.
+
+\section{Stage 6: Longitudinal Analysis}
+
+The longitudinal analysis addresses RQ3: how the orientation of information-seeking on
+r/PokemonTCG shifted between 2016 and 2026. The 2026 stratum covers January to
+November 2026 (a partial year) and is included throughout; tables and figures mark it
+with an asterisk where relevant.
+
+\subsection{Orientation Assignment}
+
+Each post in the stratified sample was assigned to one of three orientations by mapping
+its argmax topic to its orientation group as defined in Stage~4: gameplay (topics 1--2),
+collecting (topics 3, 11--13), or market (topics 4--10). This produces a single
+orientation label per post, which is the unit of analysis for all longitudinal
+comparisons.
+
+\subsection{Per-Year Proportions}
+
+For each year from 2016 to 2026, the proportion of posts in each orientation was
+computed as the share of posts assigned to that orientation within the year's stratum.
+Proportions rather than raw counts are used because strata vary substantially in size
+(401 posts in 2016 vs.\ 653 in 2026), making raw counts not directly comparable across
+years. This gives eleven annual data points per orientation, forming the basis for the
+trend analysis.
+
+\subsection{Test for Longitudinal Change}
+
+To test whether the distribution of orientations changed significantly over the decade,
+a chi-square test of independence was computed between year and orientation. Cramér's
+$V$ was computed as a standardised effect size measure, interpretable regardless of
+table dimensions. A statistically significant result indicates that
+orientation composition was not stable over time; the direction and pattern of change
+are described in the Results chapter.
+
+\subsection{Market Trend}
+
+To test specifically whether market orientation increased over time, a logistic
+regression was estimated with year as a continuous predictor and a binary market
+indicator as the outcome (1 if the post's argmax orientation is market, 0 otherwise).
+The coefficient on year is reported as an odds ratio, expressing the multiplicative
+change in the odds of a post being market-oriented for each one-year increment. This
+directly addresses the financialisation hypothesis: that market-oriented information
+seeking became increasingly dominant in the community after 2020.
+
+\section{Ethics}
+
+Reddit posts from r/PokemonTCG are publicly accessible, and the data used here are
+consistent with established norms for public Reddit research \citep{proferes2021}. No
+attempt was made to identify individual users. All usernames referenced in examples
+were anonymised, and example posts are paraphrased rather than quoted verbatim.
+No manipulation of the original database was conducted.
+
+
+% -----------------------------------------------------------------------
+% CHAPTER 4 — RESULTS
+% -----------------------------------------------------------------------
+\chapter{Results}
+\label{ch:results}
+
+\textit{Note: Activity classification covers the full corpus of 740,039 posts. Topic
+classification was conducted on a stratified sample of 6,594 posts (99\% CI $\pm$5\%
+per year, 2016--2026). Validation: activity $\kappa = 0.868$ ($n = 219$); topic
+$\kappa = 0.729$ ($n = 333$).
+RQ3 covers 2016--2026 (eleven years); 2026 is a partial year (January to
+November 2026) and is marked with an asterisk in tables where applicable.}
+
+% -------
+\section{RQ1: Information Activities in r/PokemonTCG}
+
+\subsection{Activity Types and Distribution}
+
+Posts were classified into Hektor's information activity types (exchange and publish)
+using a supervised logistic regression classifier combining four feature types (TF-IDF, WordNet, POS, and metadata) with MiniLM sentence embeddings
+($\kappa = 0.868$, $n = 219$) trained on 550 hand-coded posts. Across 740,039 posts in the full corpus, two types account for
+essentially all activity: exchange (38.1\%, $n = 282{,}032$) and publish (61.9\%,
+$n = 458{,}007$).
+
+Publish posts are sharing-oriented, showing off card pulls, posting collection
+photos, sharing memes, or announcing news, and represent the majority of subreddit
+activity. Exchange posts are information-seeking: the poster expects something useful
+back from the community. Exchange posts form the basis for all subsequent analysis in
+RQ2 and RQ3.
+
+\subsection{Volume and Growth}
+
+The subreddit grew substantially across the decade. Exchange posts grew at a similar
+rate to total posts, meaning the exchange/publish balance remained broadly similar across
+the decade, with the exception of a notable dip during the market boom years (see
+Section~\ref{sec:rq3}).
+
+\begin{table}[h]
+  \centering
+  \caption{Post volume by year, full corpus 2016--2026}
+  \label{tab:posts_by_year}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Year & Total posts & Exchange ($n$) & Exchange \% & Publish \% \\
+    \midrule
+    2016  &   2,070 &   1,011 & 48.9\% & 51.1\% \\
+    2017  &   5,053 &   2,152 & 42.6\% & 57.4\% \\
+    2018  &   6,624 &   2,568 & 38.8\% & 61.2\% \\
+    2019  &  20,433 &   6,835 & 33.5\% & 66.5\% \\
+    2020  &  49,888 &  16,809 & 33.7\% & 66.3\% \\
+    2021  &  93,044 &  23,425 & 25.2\% & 74.8\% \\
+    2022  &  80,344 &  25,957 & 32.3\% & 67.7\% \\
+    2023  &  91,684 &  34,712 & 37.9\% & 62.1\% \\
+    2024  & 117,618 &  49,196 & 41.8\% & 58.2\% \\
+    2025  & 183,717 &  80,252 & 43.7\% & 56.3\% \\
+    2026* &  89,564 &  39,115 & 43.7\% & 56.3\% \\
+    \midrule
+    \textbf{Total} & \textbf{740,039} & \textbf{282,032} & \textbf{38.1\%} & \textbf{61.9\%} \\
+    \bottomrule
+  \end{tabular}
+  \smallskip\newline\small
+  *2026 covers January to November 1 only; excluded from RQ3.
+\end{table}
+
+% -------
+\section{RQ2: Information Exchange: Topics and Orientations}
+
+\textit{All analyses in RQ2 are based on the 6,594-post stratified sample of exchange
+posts. Weighted aggregate figures are weighted by real yearly exchange post counts to
+correct for unequal population sizes across years.}
+
+\subsection{Orientation}
+
+Exchange posts serve three broad orientations: market (questions about price, buying,
+selling, grading, or market conditions), collecting (how to build, organise, identify,
+care for, or appreciate a collection), and gameplay (how to play, build decks, or
+understand rules).
+
+The stratified sample allocates approximately equal numbers of posts to each year (between 401 and
+659 per stratum) to meet the 99\% CI $\pm$5\% requirement within each year. Because the
+community grew substantially across the decade (from roughly 1,000 exchange posts in
+2016 to over 85,000 in 2025), and a simple average of annual orientation shares would
+over-represent the early years, which contain a small fraction of the community's total
+information exchange. Weighted aggregate figures correct for this by weighting each
+year's orientation shares by its share of the full-decade exchange post population,
+giving a single figure that reflects the community's actual decade-level composition
+rather than the sample's equal allocation. The weighted aggregate shows market
+orientation as dominant across the full decade.
+
+\textbf{Weighted orientation breakdown:}
+\begin{itemize}
+  \item Market: \textbf{48.8\%}
+  \item Collecting: \textbf{34.4\%}
+  \item Gameplay: \textbf{16.8\%}
+\end{itemize}
+
+\subsection{Topic Distribution}
+
+Thirteen topics were identified inductively through thematic analysis of exchange posts
+and developed into a codebook with a definition, boundary notes, and examples for each
+category (see Section~\ref{sec:codebook}). The codebook was frozen before any
+classification was run to prevent post-hoc adjustment. Posts were then classified
+using an LLM (Qwen 3.8 Flash) guided by the codebook, with each post receiving a
+single hard-label topic via argmax of the LLM's probability outputs. Because the
+classified sample consists entirely of exchange posts (posts that turn to the
+community for knowledge), and the topic distribution represents the community's
+collective information needs \citep{zhao2013}: the domains of specialised knowledge
+that members repeatedly sought from one another. Table~\ref{tab:topics} presents that
+distribution across the 2016--2026 sample.
+
+\begin{table}[h]
+  \centering
+  \caption{Topic distribution, 2016--2026 sample ($n = 6{,}589$; top-label proportions)}
+  \label{tab:topics}
+  \begin{tabular}{clcr}
+    \toprule
+    Rank & Topic & Orientation & \% \\
+    \midrule
+     1 & Card \& Set Knowledge      & Collecting & 16.8\% \\
+     2 & Platform \& Marketplace    & Market     & 12.7\% \\
+     3 & Deck Strategy              & Gameplay   & 10.1\% \\
+     4 & Investment Advice          & Market     &  9.9\% \\
+     5 & Collecting Practice        & Collecting &  9.2\% \\
+     6 & Card Value                 & Market     &  8.7\% \\
+     7 & Card Authenticity          & Market     &  7.0\% \\
+     8 & Card Grading               & Market     &  6.7\% \\
+     9 & Game Rules                 & Gameplay   &  6.7\% \\
+    10 & Card Physical Care         & Collecting &  4.3\% \\
+    11 & Card Aesthetics            & Collecting &  4.1\% \\
+    12 & Market Conditions          & Market     &  2.7\% \\
+    13 & Reseller \& Scalper        & Market     &  1.1\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -------
+\section{RQ3: Information Needs in r/PokemonTCG, 2016--2026}
+\label{sec:rq3}
+
+\subsection{Overall Orientation Shift}
+
+\begin{table}[h]
+  \centering
+  \caption{Orientation by year (sample $n$ per year; $\pm$5\% at 99\% CI per stratum)}
+  \label{tab:orientation_year}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Year & $n$ & Market & Collecting & Gameplay \\
+    \midrule
+    2016 & 400 & 42.5\% & 14.5\% & 43.0\% \\
+    2017 & 508 & 40.0\% & 20.9\% & 39.2\% \\
+    2018 & 528 & 37.3\% & 28.0\% & 34.7\% \\
+    2019 & 605 & 42.8\% & 28.4\% & 28.8\% \\
+    2020 & 638 & 55.6\% & 33.5\% & 10.8\% \\
+    2021 & 646 & 50.3\% & 42.1\% &  7.6\% \\
+    2022 & 648 & 50.2\% & 40.7\% &  9.1\% \\
+    2023 & 651 & 48.5\% & 42.2\% &  9.2\% \\
+    2024 & 654 & 54.7\% & 36.4\% &  8.9\% \\
+    2025 & 658 & 55.8\% & 38.8\% &  5.5\% \\
+    2026* & 653 & 52.1\% & 40.7\% &  7.2\% \\
+    \bottomrule
+  \end{tabular}
+  \smallskip\newline\small
+  *2026 covers January to November 2026 only (partial year).
+\end{table}
+
+Key findings from Table~\ref{tab:orientation_year}:
+\begin{itemize}
+  \item In 2016, gameplay (43.0\%) was the dominant orientation, narrowly ahead of market at 42.5\%,
+        with collecting the smallest orientation (14.5\%).
+  \item 2020 marked a structural break: market spiked to 55.6\%, gameplay fell to
+        10.8\%.
+  \item Market did not return to pre-boom levels: 48.5--55.8\% across 2022--2025.
+  \item Gameplay reached 5.5\% in 2025 and 7.2\% in 2026, confirming the collapse
+        was permanent.
+  \item Collecting grew from 14.5\% (2016) to 42.1\% (2021), then
+        plateaued at 37--43\%.
+\end{itemize}
+
+\subsection{Within-Orientation Topic Shifts}
+
+\textbf{Market orientation:}
+
+\begin{table}[h]
+  \centering
+  \caption{Within-market topic shares by year (\% of market orientation total)}
+  \label{tab:market_topics}
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Topic & 2016 & 2020 & 2022 & 2023 & 2024 & 2025 \\
+    \midrule
+    Card Value             & 35.9\% & 15.2\% & 20.3\% & 13.9\% & 17.9\% & 13.1\% \\
+    Card Grading           &  0.6\% & 21.1\% & 14.8\% & 16.5\% & 22.9\% & 20.2\% \\
+    Card Authenticity      &  5.3\% & 17.2\% & 23.1\% & 19.0\% & 13.4\% & 11.7\% \\
+    Investment Advice      & 23.5\% & 19.4\% & 16.9\% & 20.6\% & 22.6\% & 15.5\% \\
+    Platform \& Marketplace & 32.9\% & 20.0\% & 22.2\% & 23.1\% & 17.0\% & 27.8\% \\
+    Market Conditions      &  1.2\% &  5.4\% &  2.2\% &  5.7\% &  3.9\% &  8.7\% \\
+    Reseller \& Scalper    &  0.6\% &  1.7\% &  0.6\% &  1.3\% &  2.2\% &  3.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Collecting orientation:}
+
+\begin{table}[h]
+  \centering
+  \caption{Within-collecting topic shares by year (\% of collecting orientation total)}
+  \label{tab:collecting_topics}
+  \small
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Topic & 2016 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 \\
+    \midrule
+    Card \& Set Knowledge & 63.8\% & 56.1\% & 48.9\% & 50.8\% & 48.7\% & 42.9\% & 48.6\% \\
+    Card Physical Care    &  1.7\% & 10.7\% & 14.7\% & 15.2\% & 13.5\% & 11.3\% & 12.5\% \\
+    Card Aesthetics       &  3.4\% & 10.7\% & 11.0\% & 12.1\% & 15.3\% & 12.6\% &  9.8\% \\
+    Collecting Practice   & 31.0\% & 22.4\% & 25.4\% & 22.0\% & 22.5\% & 33.2\% & 29.0\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Gameplay orientation:}
+
+Within gameplay, Deck Strategy remained the dominant topic throughout (61\% in 2016,
+58\% in 2025), while Game Rules grew from 40\% to 42\%, a modest shift suggesting
+the residual gameplay community includes slightly more newcomers asking entry-level questions.
+
+
+
+% -----------------------------------------------------------------------
+% CHAPTER 5 — DISCUSSION
+% -----------------------------------------------------------------------
+\chapter{Discussion}
+\label{ch:discussion}
+
+\section{Overview}
+
+This study proposed that information needs are a window into community values: that what
+a community collectively asks about reflects what it cares enough about to seek knowledge
+on \citep{wilson1999, kari2007}. In a serious leisure community that window should be
+especially legible: participants invest in specialised knowledge willingly
+\citep{stebbins1982, hartel2003}, and the topics they pursue constitute the shared
+knowledge landscape of the hobby. r/PokemonTCG combines players and collectors in a
+single space, two hobbyist types that \citet{stebbins2007} treats as analytically
+distinct, each with different specialised knowledge domains and different orientations
+to participation. The question entering this study was whether the balance of information
+needs would reflect that dual character, and what a decade of change would reveal
+about how that balance shifted.
+
+The findings confirm that the window is legible. The topics members sought knowledge
+about map onto three orientations (market, collecting, and gameplay), which together
+account for essentially all exchange activity across the decade. What they reveal is not
+a balanced dual community but a consistently market-dominant one, with a structural break
+in 2020 that displaced gameplay information-seeking and did not reverse. What a community
+asks about, it has made central.
+
+Three findings structure what follows. First, the community was information-rich across
+the full decade: 38.1\% of all posts were exchange posts, confirming that r/PokemonTCG
+functions as an active knowledge-seeking environment and not merely a space for showing
+and sharing. Second, market orientation was the dominant form of information exchange
+across the decade (48.8\% weighted aggregate), not what the dual player-collector
+framing would predict. Financial questions were not a later intrusion but the largest
+single orientation throughout. Third, 2020 marked a structural break: market orientation
+spiked and did not return to pre-boom levels, while gameplay orientation collapsed and
+did not recover. What makes these findings interesting is not simply what changed but
+what did not: collecting grew and diversified throughout, largely independent of the
+market turbulence around it.
+
+\section{RQ1: What Share of Posts in r/PokemonTCG Express Information Needs?}
+
+Exchange posts account for 38.1\% of the full corpus, confirming that r/PokemonTCG
+is an information-rich environment in the sense \citeauthor{hartel2003}
+(\citeyear{hartel2003}) proposed: hobby communities are not incidentally informational
+but structurally so, with knowledge seeking woven into how members participate.
+\citet{mansourian2020} reviewed the serious leisure and information behaviour literature
+and found this pattern consistently across hobby domains. This study confirms it at a
+scale qualitative research could not reach.
+
+The majority of posts are publish posts rather than exchange posts. Members of
+r/PokemonTCG do not primarily come to ask questions. They come to show: pulls,
+collection milestones, achievements, acquisitions. This aligns with the social and
+self-expressive rewards \citeauthor{stebbins2007} (\citeyear{stebbins2007}) identifies
+as central to serious leisure. Showing is not incidental to the community; it is the
+dominant mode of participation.
+
+One finding requires interpretation. The share of exchange posts dipped to 26.4\% in
+2021, the peak of the market boom. This does not mean the community stopped seeking
+information in 2021. It means that publish posts flooded in at a faster rate: pulls,
+unboxings, collection photos, grading reveals. The boom generated a surge of showing
+behaviour that diluted the exchange share arithmetically. Information seeking did not
+shrink; it was proportionally swamped by showing.
+
+\section{RQ2: What Themes Characterise the Information Needs Expressed in r/PokemonTCG?}
+
+The specialised knowledge landscape of r/PokemonTCG --- the domains members
+collectively sought to know about across a decade of exchange posts --- has a shape
+that challenges a simple serious leisure framing. Market-oriented questions dominated
+throughout, and not because of the 2020 boom: in 2016, market orientation was already
+the second-largest category of exchange activity, behind gameplay but ahead of
+collecting. The community did not begin as a pure hobbyist space that later became
+financialised. Financial questions were the baseline from the first year of data,
+and that baseline held and grew across the decade.
+
+What people asked within each orientation clarifies what this means in practice. Within
+the market orientation, the dominant early topics were platform and buying or selling
+questions, and card value questions: where do I buy this, where do I sell this, what is
+this worth. This is basic market navigation, not sophisticated investment behaviour.
+Within the collecting orientation, set knowledge questions dominated in 2016, with
+members asking which set a card belonged to, what variants existed, what was in each
+pack. This is a community still in the process of
+discovering its own hobby landscape.
+
+The ethos of a serious leisure community --- the shared beliefs, values, norms, and
+performance standards that grow up around it and distinguish it from unserious
+participation \citep{stebbins1982} --- is visible in what members collectively ask
+about. The topics r/PokemonTCG asked about in 2016 reveal a community whose ethos
+already included financial participation alongside gameplay and collecting. The
+financial dimension was present from the beginning, though in a relatively basic form.
+
+In hobby communities, information needs arise from the social milieu rather than from
+individual cognitive gaps in isolation \citep{leetrace2009}. The market
+orientation findings here reflect that logic: what the community collectively asked
+about financial topics is not simply the sum of many individuals independently wondering
+about prices. It reflects a shared information landscape shaped by what the community
+made central, what the platform surfaced, and what participants learned to ask by seeing
+others ask it.
+
+\section{RQ3: How Did the Information Needs Expressed in r/PokemonTCG Shift (2016--2026)?}
+
+The central finding of RQ3 is that 2020 was a structural break with two permanent
+effects. Market orientation spiked to 55.6\% in 2020 and did not return to pre-boom
+levels. Gameplay orientation, the dominant orientation in 2016, collapsed and
+continued declining --- reaching 5.5\% by 2025. The community that existed before 2020
+did not come back.
+
+The association between orientation and period is statistically robust:
+$\chi^2(6) = 776.51$, $p < 0.001$, Cram\'er's $V = 0.243$ ($n = 6{,}589$), a medium
+effect by adjusted benchmarks for a $4 \times 3$ table. Period alone explains a
+meaningful share of variance in orientation, confirming that the shifts visible in the
+descriptive data are not sampling artefacts.
+
+Logistic regression was run as two separate tests. First, a continuous-year model finds
+a significant positive linear trend across the full period (OR~= 1.063 per year,
+$p < 0.001$), confirming that market orientation grew steadily, not only during discrete
+boom events. Second, a period-dummy model shows that all three post-2020 periods remain
+significantly more market-oriented than the pre-2020 baseline: Boom~1 (OR~= 1.646),
+plateau (OR~= 1.424), and Boom~2 (OR~= 1.730), all $p < 0.001$. The plateau years did
+not revert. The floor shift was permanent.
+
+The gameplay collapse is the most striking single finding in the longitudinal data.
+Gameplay was the dominant orientation at the start of the study period and had become
+a marginal one by 2025. As the overall gameplay orientation collapsed, the residual
+gameplay posts shifted toward basic rules and getting-started questions, suggesting the
+remaining gameplay-oriented users skew toward newer participants rather than veterans.
+This pattern suggests that the gameplay community that persisted post-2020 was not
+veterans sustaining competitive play but newcomers entering the hobby through its
+collector-facing side --- playing because they collect, not collecting because they play.
+
+The mechanism driving the 2020 market spike is visible within market discourse. Grading
+questions rose from 1.8\% to 19.7\% of market-oriented posts in 2020 alone. The surge
+of grading speculation that defined that period is directly legible in what people
+sought to know.
+% FLAG: a citation on PSA backlog / 2020 grading speculation would strengthen this paragraph
+
+The post-boom years (2022--2026) confirm that market orientation remained structurally
+elevated. Within market discourse, grading questions stabilised well above pre-2020
+levels across 2022--2025, suggesting that speculative interest in grading did not fully
+retreat. Card value questions declined steadily across the decade (OR~= 0.961 per year,
+$p < 0.001$), reflecting a shift away from basic price-checking as market knowledge
+became more sophisticated. \citet{abrahamse2026}, in a qualitative study of Magic: The
+Gathering collectors, found that CCG collectors navigate financial and leisure logics
+simultaneously. The longitudinal data here show that in r/PokemonTCG, the financial
+side of that tension did not recede after the boom; the community's information-seeking
+remained substantially oriented toward market and financial topics.
+
+A second wave of market concern is visible in 2025. Reseller and Scalper discourse rose
+from 0.9\% of market posts in 2016 to 7.7\% in 2025: the steepest growth of any topic
+in the dataset (OR~= 4.865, $p < 0.001$). This is a different kind of market anxiety
+from 2020: not grading speculation but ongoing concern about market actors and community
+fairness.
+
+Running parallel throughout is the maturation of the collecting orientation. Set
+Knowledge declined from its 2016 dominance as the collecting community diversified.
+Post-2020, Collecting Practice, Card Aesthetics, and Card Physical Care each grew as
+stable sub-interests. The collecting community was not static: members moved from
+primarily asking what cards and sets existed toward asking how to care for, appreciate,
+and develop their collections. This diversification proceeded largely independently of
+the market turbulence around it.
+
+\citeauthor{stebbins1982} characterises financial return as one of the least significant
+personal rewards in serious leisure, secondary to intrinsic satisfactions
+\citep[p.~260]{stebbins1982}. The findings here challenge that characterisation
+for commodity-intensive hobbies. Market-oriented questions accounted for 42.5\% of
+exchange in 2016, before any boom, before grading speculation, before scalper
+discourse, and remained the dominant orientation throughout the decade (48.8\%
+weighted aggregate). That is not a marginal presence. At no point in the decade did
+market information-seeking fade to a background concern.
+
+\citet{kari2007} argued that the boundary between higher and lower things in
+information behaviour is not fixed: a higher thing (pleasurable, pursued for its
+own sake) can become a lower one when its essential character changes. The
+longitudinal data here make that boundary partially visible empirically. Gameplay
+information needs are higher things in Kari and Hartel's sense: knowledge sought
+for the pleasure and skill development of the game itself. Market information needs
+are lower things: knowledge sought in response to financial stakes, price
+uncertainty, and the problems that money introduces into a leisure pursuit. In
+2016, gameplay was the dominant orientation; by 2025, it had collapsed to 5.5\% while
+market remained dominant. One
+higher-things orientation was displaced. Collecting, however, tells a different
+story: also a higher thing in Kari and Hartel's terms, it grew across the decade
+rather than declining, diversifying into more specialised sub-interests. The
+boundary instability Kari and Hartel describe is therefore asymmetric here: it
+consumed gameplay but not collecting, and the two higher-things orientations had
+different fates under the same financial pressures.
+
+\citet{leecary2022}, in a systematic review of consumer collecting research, identified the COVID-19 pandemic as an unstudied context: media had documented supply scarcity and price explosions in collecting markets, but academia had not examined how these conditions affected collecting behaviour. They called for research investigating whether COVID-era scarcity produces temporary or lasting changes in collecting motivations. The longitudinal pattern documented here speaks to that question — at the community information behaviour level rather than the individual motivation level. What the community collectively asked about did not return to its pre-2020 distribution after the boom subsided. The shift was structural, not temporary.
+
+\section{Financial Participation as a Form of Collecting}
+
+The orientation figures reveal two persistent orientations, market and collecting,
+coexisting throughout the decade alongside the collapse of gameplay. The temptation is
+to read market-oriented participants as a separate, non-hobbyist type: investors who
+entered the community for financial gain rather than leisure. The data, and the
+literature, suggest a more nuanced reading.
+
+Financial awareness has long been part of collecting participation, not external to it.
+\citet{case2009} observes that coin collectors track the monetary value of their
+collections as a normal aspect of involvement. \citet{abrahamse2026}, in their
+qualitative study of Magic: The Gathering collectors, found that CCG collectors navigate
+financial and leisure logics simultaneously, using economic justification to explain their
+hobby to outsiders and limiting strategies to protect the meaningfulness of collecting
+from full financialisation. The financial dimension is not an intrusion into collecting;
+for many collectors, it is part of what collecting means.
+
+This study proposes that the market orientation observed in r/PokemonTCG is better
+understood as a financially-aware sub-type of collecting, rather than a separate
+participant type. The specialised knowledge that market-oriented participants sought
+(card grades, price dynamics, platform navigation, grading service comparisons)
+is knowledge about the objects they collect and the ecosystem in which those objects
+hold value. In \citeauthor{stebbins1982}'s (\citeyear{stebbins1982}) terms, this is
+specialised knowledge: the domain-specific expertise that distinguishes serious
+participants from casual ones. That this knowledge happens to have financial
+implications does not place it outside the serious leisure framework. Neither
+\citeauthor{case2009} nor \citeauthor{abrahamse2026} make this argument directly in
+those terms; it is this study's theoretical extension, drawing on their empirical
+observations that financial awareness is part of normal collecting participation
+\citep{case2009} and that CCG collectors navigate financial and leisure logics as
+a single integrated practice \citep{abrahamse2026}.
+
+What distinguishes the two collecting orientations is not hobby commitment but
+knowledge domain. The collecting-oriented participants asked about the objects themselves:
+their origins, their condition, their care, their aesthetic qualities, and how to build
+a collection around them. The market-oriented participants asked about the same objects
+in relation to their value, their gradeability, and the systems through which they are
+exchanged. Both orientations show persistent, recurring, domain-specific information
+needs across the decade, the hallmark of serious leisure engagement.
+
+Within the collecting orientation, topic composition diversified over the decade. Set
+knowledge questions, which dominated collecting exchange in 2016, declined as a share
+as the community matured. Physical care, aesthetics, and collecting practice each grew,
+suggesting a community that had moved beyond its founding knowledge base toward more
+specialised sub-interests, a trajectory consistent with what
+\citeauthor{stebbins1982} (\citeyear{stebbins1982}) describes as the career dimension
+of serious leisure, in which participants develop increasingly refined expertise over
+time.
+
+Gameplay was the one orientation that did not share this pattern. Where both collecting
+orientations persisted and evolved, gameplay information-seeking collapsed across the
+decade. \citet{kristanto2026} warn that in TCG ecosystems, investor dominance can raise
+prices beyond the reach of regular players, reducing gameplay participation and
+weakening the community's social base. The data here are consistent with that dynamic
+viewed from the information-seeking side: as market-oriented participation grew, the
+gameplay community (the only orientation whose information needs were not entangled
+with financial value) shrank to a marginal presence.
+
+\citeauthor{stebbins1982}'s serious leisure framework operates at the level of the
+individual participant. It does not address what happens to a community when the
+balance of participant orientations shifts. The present findings suggest this is a
+question that matters: in a commodity-intensive hobby, one orientation can become
+so dominant that it reshapes the information environment for all participants, including
+those whose engagement is not primarily financial.
+
+\section{Theoretical and Methodological Contributions}
+
+The most direct theoretical contribution of this study is a challenge to
+\citeauthor{stebbins2007}'s (\citeyear{stebbins2007}) characterisation of financial
+return as a weak reward in serious leisure. The findings do not support that
+characterisation for Pok\'emon TCG: market-oriented questions were the dominant
+orientation in weighted aggregate across the full decade, present in substantial
+proportions from the first year of data and before any boom event. That is not a weak
+reward. It is the central organising feature of how this community sought knowledge.
+This matters for how the serious leisure framework is applied to commodity-intensive
+hobbies: when the objects of a hobby have genuine and volatile monetary value, financial
+return cannot be theorised away as marginal. It becomes a primary driver of the
+information-seeking that \citeauthor{stebbins1982} himself identifies as a defining
+feature of serious leisure. A further implication is that \citeauthor{stebbins1982}'s
+individual-level framework does not account for the collective effects of participant-mix
+shifts: the information environment a player or collector encountered in 2016 was
+structurally different from the one they encountered in 2024, not because they changed
+but because the community around them did. In hobby communities, information needs
+arise from the social milieu \citep{leetrace2009}; when that milieu shifts, so does
+what the community surfaces and rewards.
+
+A second theoretical contribution is to propose that market-oriented participation in
+commodity-intensive hobbies is better understood as a financially-aware sub-type of
+collecting rather than a separate investor category. The specialised knowledge that
+market-oriented participants seek (card grades, price dynamics, grading service
+comparisons, platform navigation) is knowledge about the objects they collect and the
+ecosystem in which those objects hold value. \citet{abrahamse2026} show that CCG
+collectors navigate financial and leisure logics simultaneously; \citet{case2009}
+observes that tracking monetary value is a normal part of collector participation. This
+study extends that observation longitudinally: financially-aware collecting was the
+dominant orientation from the first year of data, not a later intrusion. The serious
+leisure framework's collector category contains sub-types, and in commodity-intensive
+hobbies the financially-aware sub-type can be numerically dominant.
+
+A third theoretical contribution provides empirical grounding for \citeauthor{kari2007}'s
+(\citeyear{kari2007}) argument that the boundary between higher and lower things in
+information behaviour is unstable. That argument was advanced as a theoretical
+claim about the character of information needs in leisure, without large-scale
+empirical evidence. The present study provides that evidence. Gameplay information needs,
+knowledge sought for the pleasure and skill development of competitive play,
+collapsed from dominance in 2016 to marginality by 2025 as market information needs
+grew and remained dominant. Collecting information needs, by contrast, held
+their ground and grew: the collecting community did not shrink, it specialised.
+The boundary instability Kari and Hartel describe is therefore partial and
+asymmetric: one higher-things orientation (gameplay) was displaced; another
+(collecting) persisted alongside the dominant market orientation. The shift is statistically robust
+($\chi^2(6) = 776.51$, $p < 0.001$, Cram\'er's $V = 0.243$, $n = 6{,}589$) and confirmed
+longitudinally through logistic regression. This study is, to our knowledge, the
+first to show Kari and Hartel's boundary instability as a measurable, decade-long
+shift in a community's expressed information needs rather than a theoretical
+possibility.
+
+A fourth contribution concerns how information seeking relates to community identity. Research on information behavior in online communities finds that members do not only seek and share information — through that participation, they also form communities of practice characterised by socioemotional states rooted in a shared identity \citep{du2024}. The decade of data here makes that process empirically visible: as the balance of information seeking shifted from gameplay toward market dominance, what the community rewarded, surfaced, and normalised shifted with it. Information seeking is interpretable not merely as a symptom of that shift but as a mechanism through which community identity was transformed — not because individual members changed their values, but because what the community collectively asked about, and therefore what it made central, changed. This makes the present study's evidence methodologically distinct from price data or survey-based approaches: it captures the transformation of a community's shared knowledge and values as it occurred, through the community's own questions, over a decade.
+
+A fifth contribution concerns the scope of \citeauthor{hartelCox2016}'s
+(\citeyear{hartelCox2016}) application of Hektor's activity framework. Prior
+applications were conducted within single-type hobby communities. The present study
+demonstrates the framework's robustness in a heterogeneous community combining players
+and collectors: the exchange/publish distinction holds cleanly across both participant
+types, while the content of exchange appears to vary systematically between them. This suggests
+the framework is productively combined with participant-type analysis when communities
+are compositionally mixed.
+
+The methodological contribution is a validated, replicable pipeline for studying
+information needs in online communities at scale. The pipeline has three stages.
+First, a supervised activity classifier separates information-seeking posts
+(exchange) from information-sharing posts (publish), following Hektor's (2001)
+activity typology. The classifier uses four feature types (lexical n-grams,
+WordNet synonym expansions, part-of-speech tag n-grams, and metadata features)
+with TF-IDF weighting and MiniLM sentence embeddings combined with Logistic Regression,
+following the feature typology of \citet{zhao2013} extended with contextual sentence embeddings
+($\kappa = 0.868$; see Appendix~\ref{app:activity-classifier} for full
+classifier comparison). Second, an inductively constructed codebook of 13 topics
+is applied at scale using an LLM classifier (Qwen 3.8 Flash), with the full
+codebook provided in the prompt. Third, the pipeline is validated against
+hand-coded labels at each stage, with Cohen's $\kappa$ reported throughout.
+Orientation-level aggregation yields higher reliability ($\kappa = 0.826$)
+than topic-level agreement alone ($\kappa = 0.729$).
+
+A codebook component ablation confirms that definitions are the load-bearing
+element: removing them costs $\Delta\kappa = 0.070$, while examples contribute
+nothing ($\Delta\kappa = 0.001$). For researchers applying this approach in
+future work, the practical implication is direct: concentrate codebook
+development effort on writing precise, boundary-clear definitions rather than
+on compiling example posts. \citet{du2024} identified computational and longitudinal approaches as underrepresented
+in community information behavior research; the present pipeline demonstrates that such
+approaches are viable and productive for communities of interest, yielding longitudinal
+evidence not achievable through the qualitative methods that currently dominate the
+tradition. The pipeline is adaptable to other online hobby communities, subreddits, or
+any large corpus where information needs must be classified at a scale that precludes
+full manual coding.
+
+\section{Practical Implications}
+
+\textbf{For hobby communities and their moderators.} The collapse of gameplay-oriented
+information exchange after 2020 is not only a theoretical finding; it is a signal
+about what kind of community r/PokemonTCG became. Moderators of hobby communities can
+track the balance of information-seeking orientations (asking about how to play vs.
+asking about what to buy) as an early indicator of community identity drift. When
+market-oriented exchange crowds out gameplay exchange, the community may risk alienating
+participants who joined for the hobby rather than the investment potential. Moderation
+choices, such as dedicated flair categories, megathread policies for price questions, or
+explicit community norms about financial topics, may shape what information a community
+surfaces and therefore what information needs it reinforces.
+
+\textbf{For trading card game publishers and retailers.} Publishers such as The Pok\'emon
+Company and retailers who engage with fan communities face a practical tension that this
+data makes visible. Gameplay information needs
+(the questions about rules, deck building, and strategy that dominated early in the
+dataset) are the publisher's core market: players who buy cards to play. Market
+information needs (prices, grading, authentication) reflect a secondary market that
+the publisher does not control and from which it does not benefit directly. The long-run
+decline of gameplay-oriented exchange suggests that community-driven discussion has
+shifted away from the publisher's core product use case. Publishers and retailers with
+an interest in sustaining competitive gameplay communities may benefit from actively
+supporting gameplay-oriented information infrastructure, such as official rules resources,
+deck-building tools, or moderated gameplay forums.
+
+\textbf{For researchers studying online communities.} The finding that information-seeking
+patterns are a measurable, decade-long signal of community identity change has
+implications beyond this case. Post-level topic classification at scale offers a
+non-invasive method for longitudinal community research that does not require surveys,
+interviews, or access to private data. The human-LLM pipeline validated here (a
+researcher-constructed codebook applied via an open-weight model and validated against
+hand-coded samples) is replicable at modest cost and applicable to any subreddit or
+community forum with public post archives. Researchers studying other hobby communities,
+political forums, or health communities facing similar identity or composition shifts
+could apply this approach directly.
+
+\textbf{For applied programme and service design.} The present findings suggest a
+practical update to how the Serious Leisure Perspective is applied in programme and
+policy contexts. When Stebbins' framework is used to design programmes, services, or
+spaces for hobbyists, the implicit assumption has been that financial return is a minor
+concern and that the main motivations are intrinsic: skill development, community
+belonging, self-expression. In commodity-intensive hobbies (collecting in particular),
+this assumption does not hold. Applied uses of the framework, such as designing library
+services for hobbyist patrons or community programmes for collectors, should account for
+financial navigation as a genuine and substantial information need, not an edge case.
+
+\section{Limitations}
+
+\textbf{LLM topic classifier validity.} The topic classifier (Qwen 3.8 Flash) achieved
+$\kappa = 0.729$ against human coding on a validation sample of 333 posts (observed
+agreement 75.7\%). While this falls in the substantial agreement range
+\citep{landis1977}, it means roughly 24\% of posts receive a different top topic from
+the human coder. When topics are grouped by the three broad orientations
+central to RQ2 and RQ3, orientation-level agreement rises to $\kappa = 0.826$ (observed
+agreement 89.2\%). For the primary finding of RQ3 --- market orientation dominance ---
+the classifier's 90.2\% accuracy on market orientation means the core result is unlikely
+to be an artefact of misclassification; the limitation bears most on the finer-grained
+topic-level findings.
+
+\textbf{Thin validation for rare topics.} Topics 9 (Market Conditions, $n = 5$), 10
+(Reseller/Scalper, $n = 3$), and 12 (Card Aesthetics, $n = 18$) have small validation
+samples. Accuracy figures for topics 9 and 10 are based on so few cases that they are
+unreliable. These topics should be interpreted with caution.
+
+\textbf{Reddit $\neq$ community, and posting $\neq$ all information activity.} The
+dataset captures only posts made publicly on r/PokemonTCG. Users who consume without
+posting, who participate in Discord or in-person play groups, or who left the community
+during the financial boom are invisible. The findings describe the information behaviour
+of active posters, not the community as a whole. More specifically, of Hektor's eight
+information activities, only exchange and publish are directly observable in post data.
+Browsing, monitoring, and unfolding (the passive, background activities through which
+hobbyists track prices, follow news, and absorb community knowledge) leave no trace
+in post records and are entirely absent from this analysis. This study therefore captures
+only the visible, active surface of hobbyist information behaviour.
+
+\textbf{English-language community only.} r/PokemonTCG is an English-dominant
+community. Pok\'emon TCG is a global hobby with large Japanese, European, and Latin
+American communities whose information-seeking patterns, market conditions, and
+relationship to financialisation may differ substantially. The findings describe the
+English-language online community specifically and should not be assumed to generalise
+across linguistic or cultural contexts.
+
+\textbf{2026 partial year excluded.} The 2026 partial year is excluded from all
+longitudinal analysis to avoid artefacts from incomplete annual counts.
+
+\textbf{Hard-label orientation classification.} The orientation classifier assigns each
+post a single dominant orientation via maximum probability selection. This approach
+cannot detect posts where market and collecting logics operate simultaneously --- a
+financially-aware collector asking about card storage would be classified as one
+orientation or the other. The co-occurrence of orientations within individual posts is
+therefore not directly measurable from the present data, though the Financial
+Participation section argues theoretically that such co-occurrence is likely.
+
+\section{Discussion Summary}
+
+This study opened with the proposition that information needs are a window into community
+values. The decade of data from r/PokemonTCG confirms that the window is legible,
+and what it shows is a community whose values were never exclusively hobbyist in the way
+the serious leisure literature assumes. Financial participation was present from the first
+year of data, dominant across the full decade, and intensified permanently after 2020.
+The gameplay community, whose information needs were not entangled with monetary value,
+shrank to a marginal presence. The collecting community, whose members navigated both
+the objects and the financial ecosystem around them, grew and diversified.
+
+What this window reveals is not the story of a hobby corrupted by money but the story
+of a hobby in which financial and leisure logics coexisted as the normal condition from
+the beginning. \citet{kari2007} warned that higher things can become lower things when
+their essential character changes. That warning applies asymmetrically here: for
+collectors, financial awareness did not reduce collecting to investment; it was part
+of what collecting meant. For players, the community's shift toward market dominance
+changed the information environment around them; whether this contributed to the
+collapse of gameplay participation is not directly observable from post data alone,
+though the pattern is consistent with that interpretation.
+\citeauthor{stebbins1982}'s framework does not fully account for either dynamic.
+
+The community's ten years of questions, taken together, constitute evidence for a
+revision of serious leisure theory: when hobbyists pursue objects with genuine and
+volatile monetary value, financial return is not a weak reward to be noted and
+set aside. It becomes the terrain on which the community's shared knowledge is
+organised and the register in which its identity is expressed.
+
+% -----------------------------------------------------------------------
+% CHAPTER 6 — CONCLUSION
+% -----------------------------------------------------------------------
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+\section{Summary of Findings}
+
+This study examined ten years of information-seeking behaviour on r/PokemonTCG,
+classifying 740,039 posts by activity type and a stratified sample of exchange posts by
+topic and orientation. RQ1 found that 38.1\% of all posts were exchange posts
+(282,032 posts), confirming that r/PokemonTCG is an information-rich environment in
+the sense \citeauthor{hartel2003} (\citeyear{hartel2003}) proposed: knowledge-seeking
+is structural to this community, not incidental. The majority of posts (61.9\%) were
+publish posts: showing, not asking, is the dominant mode of participation.
+\citeauthor{hektor2003}'s typology of information activities applies cleanly to this
+online hobby context.
+
+RQ2 found that market was the dominant orientation of information exchange across the
+full decade (48.8\% of exchange posts in the weighted aggregate), with collecting at
+34.4\% and gameplay at 16.8\%. In 2016, gameplay (43.0\%) narrowly led market (42.5\%),
+with collecting the smallest orientation (14.5\%). The community was not a pure hobby community from the start:
+financial navigation was already the second largest category of information exchange from the first year of data. Within collecting, set knowledge questions
+dominated in 2016 (63.8\%), reflecting a community still discovering its own hobby
+landscape.
+
+RQ3 found that 2020 was a structural break with two permanent effects. Gameplay
+orientation, which had been 43.0\% of exchange in 2016 and the dominant orientation,
+fell to 10.8\% in 2020 and reached 5.5\% in 2025 (7.2\% in the partial 2026 year). Market orientation spiked to 55.6\%
+in 2020 and did not return to pre-boom levels, ranging from 48.5\% to 55.8\% across
+2022--2026. What also changed was the character of market discourse: grading questions
+surged from 0.6\% to 21.1\% in 2020 and remained at 15--23\% through the plateau, and
+reseller and scalper questions grew from 0.6\% to 3.0\% in 2025. The collecting
+orientation grew and diversified throughout, moving from a set-knowledge-dominant community
+in 2016 toward a more varied collecting practice, with aesthetics and physical care
+growing substantially post-2020.
+
+\section{Contribution}
+
+This study makes several contributions. The primary theoretical contribution is
+large-scale longitudinal evidence that financial return is not a weak reward in serious
+leisure when the hobby involves commodity objects with volatile monetary value.
+Market-oriented information seeking was the dominant orientation throughout the decade
+(48.8\% weighted aggregate), not an intrusion into a pure hobby community but the
+largest single category of information exchange from the first year of data. This
+challenges \citeauthor{stebbins2007}'s (\citeyear{stebbins2007}) characterisation
+directly. The longitudinal data further demonstrate that the boundary between higher
+and lower things in information behaviour \citep{kari2007} is empirically observable
+and asymmetric: it consumed gameplay but not collecting — two higher-things orientations
+with different fates under the same financial pressures. A third theoretical contribution
+proposes that market-oriented participation in commodity-intensive hobbies is better
+understood as a financially-aware sub-type of collecting rather than a separate investor
+category, with implications for how the serious leisure framework accounts for
+commodity-intensive hobbies.
+
+The methodological contribution is a validated human-LLM pipeline for large-scale
+topic classification in information behaviour research: a researcher-developed codebook,
+tested against hand-coded data ($\kappa = 0.729$ at topic level, $\kappa = 0.826$ at
+orientation level), applied via open-weight language models at a scale manual coding
+could not reach. The codebook component ablation shows that definitions are the
+load-bearing element of such pipelines, with practical implications for researchers
+designing similar workflows.
+
+\section{Implications}
+
+For information science, the findings confirm that large-scale hobby communities on
+Reddit are tractable research sites for information behaviour studies when hybrid
+human-LLM methods are used. Prior work in this tradition relied on small samples,
+interviews, and single hobbyist types. This study shows that the patterns
+\citeauthor{hartel2003} (\citeyear{hartel2003}) and \citeauthor{hartelCox2016}
+(\citeyear{hartelCox2016}) identified in smaller contexts hold at scale, and that
+scale reveals longitudinal dynamics, such as the 2020 gameplay collapse and the shifting
+character of market discourse, that would be invisible to qualitative methods alone.
+
+For serious leisure theory, the persistent market orientation finding suggests that
+Stebbins' reward framework needs refinement for commodity-intensive hobbies. Financial
+return should be treated as a variable rather than a constant (weak in some hobby
+contexts, structurally central in others), with the determining factor being whether
+the objects of the hobby carry real and volatile monetary value. The collapse of the
+gameplay community after 2020 also points to a gap in the framework: Stebbins describes
+the rewards and qualities of individual participation but does not account for how
+shifts in community composition change the information environment for participants who
+remain.
+
+For researchers studying online communities, the longitudinal topic data show that
+information-seeking patterns are a sensitive early signal of community identity shifts.
+The gradual decline of gameplay-oriented exchange from 2016 to 2019 (before the 2020
+collapse) suggests the gameplay community was already shrinking before the boom made
+it visible. Tracking what a community collectively asks about over time may reveal
+structural changes in composition before they become apparent in membership statistics
+or qualitative observation.
+
+\section{Future Directions}
+
+The most direct extensions are methodological: instruction-tuning the classifier on the
+existing 333 labelled posts, extending classification to comment threads to capture the
+answering side of exchange, and testing sensitivity to model scale. Multi-label
+orientation classification would allow empirical testing of whether market and collecting
+logics co-occur within individual posts --- directly addressing the theoretical argument
+of the Financial Participation section. A unary breakdown approach, testing each
+orientation as an independent binary question, is the methodologically appropriate
+path given the known limitations of naive multi-label prompting with autoregressive
+models \citep{ma2025}. Substantively, comparing r/MagicTCG and r/yugioh using the same
+pipeline would determine whether the persistent market orientation found here is specific
+to Pok\'emon TCG or structural across commodity-based TCG communities. Linking
+longitudinal topic data to card price indices would test whether market-oriented
+information seeking leads or lags financial market movements, a question about whether
+communities construct financialization or merely respond to it.
+
+\section{Summary}
+
+Pok\'emon TCG presents itself as a hobby: a game, a collecting pursuit, a source of
+nostalgia and community. What ten years of its members' questions reveal is something
+more complicated: a community where financial logic was never absent, where market
+navigation was part of the knowledge landscape from the beginning, and where the 2020
+boom did not introduce money so much as it amplified a dynamic already present. The
+gameplay community was already in decline before 2020 and did not return after the boom.
+Whether it left because the subreddit's information environment became less hospitable
+to its concerns, or migrated to other spaces, or simply reflected a broader shift in
+who plays the game, the data cannot say. What the data show is that it shrank, and that
+what remained is a collecting community and a market community sharing a platform,
+each asking what it has always asked. Stebbins argued that serious leisure is defined
+by what participants find meaningful enough to invest effort in learning. The information
+r/PokemonTCG sought over ten years answers that question: for most of its members, most
+of the time, what was worth knowing was how the market worked, and alongside that,
+always, how to collect within it.
+
+
+% -----------------------------------------------------------------------
+% BIBLIOGRAPHY
+% -----------------------------------------------------------------------
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+
+\bibitem[Abrahamse et~al.(2026)Abrahamse, Berghman, and Schaap]{abrahamse2026}
+Abrahamse, S., Berghman, M., \& Schaap, J. (2026).
+\newblock Investing in meaning: Justifying card game collecting in an age of
+  frictionless consumption.
+\newblock \textit{Journal of Cultural Economy, 19}(1), 135--150.
+
+\bibitem[Blei et~al.(2003)Blei, Ng, and Jordan]{blei2003}
+Blei, D.~M., Ng, A.~Y., \& Jordan, M.~I. (2003).
+\newblock Latent Dirichlet allocation.
+\newblock \textit{Journal of Machine Learning Research, 3}, 993--1022.
+
+\bibitem[Braun and Clarke(2006)]{braun2006}
+Braun, V., \& Clarke, V. (2006).
+\newblock Using thematic analysis in psychology.
+\newblock \textit{Qualitative Research in Psychology, 3}(2), 77--101.
+
+\bibitem[Braun and Clarke(2022)]{braun2022}
+Braun, V., \& Clarke, V. (2022).
+\newblock \textit{Thematic analysis: A practical guide}.
+\newblock SAGE.
+
+\bibitem[Case(2009)]{case2009}
+Case, D.~O. (2009).
+\newblock Serial collecting as leisure, and coin collecting in particular.
+\newblock \textit{Library Trends, 57}(4), 729--752.
+
+\bibitem[{\c{C}}elebi and Penczynski(2026)]{celebi2026}
+{\c{C}}elebi, E., \& Penczynski, S.~P. (2026).
+\newblock Much ado about prompting: LLM classification of text messages from
+  experiments.
+\newblock \textit{PLoS ONE, 21}(8), e0354757.
+
+\bibitem[Chae and Davidson(2023)]{chae2023}
+Chae, Y., \& Davidson, T. (2023).
+\newblock Large language models for text classification: From zero-shot
+  learning to fine-tuning.
+\newblock Preprint. arXiv:2305.08215.
+
+\bibitem[Cochran(1977)]{cochran1977}
+Cochran, W.~G. (1977).
+\newblock \textit{Sampling Techniques} (3rd ed.).
+\newblock John Wiley \& Sons.
+
+\bibitem[Cox et~al.(2008)Cox, Clough, and Marlow]{cox2008}
+Cox, A.~M., Clough, P.~D., \& Marlow, J. (2008).
+\newblock Flickr: A first look at user behaviour in the context of photography
+  as serious leisure.
+\newblock \textit{Information Research, 13}(1), paper~336.
+
+\bibitem[Cronkite News(2025)]{cronkite2025}
+Cronkite News. (2025, April~4).
+\newblock Pok\'emon cards boom post-Covid at Arizona state card show.
+\newblock \textit{Cronkite News}.
+  \url{https://cronkitenews.azpbs.org/2025/04/04/pokemon-cards-boom-post-covid-arizona-state-card-show/}
+
+\bibitem[Dai et~al.(2023)]{dai2023}
+Dai, S., Xiong, A., \& Luo, J. (2023).
+\newblock LLM-in-the-loop: Leveraging large language model for thematic
+  analysis.
+\newblock In \textit{Findings of the Association for Computational
+  Linguistics: EMNLP 2023} (pp.\ 9993--10001).
+
+\bibitem[Du et~al.(2024)]{du2024}
+Du, J.~T., Ke, Q., Chu, C.~M., Partridge, H., \& Ma, D. (2024).
+\newblock Research on information behavior in communities: A scoping review of
+  community types, featured information behavior and research methods.
+\newblock \textit{Journal of Documentation, 80}(6), 1396--1418.
+
+\bibitem[Fiesler et~al.(2024)Fiesler, Zimmer, Proferes, Gilbert, and Jones]{fiesler2024}
+Fiesler, C., Zimmer, M., Proferes, N., Gilbert, S., \& Jones, N. (2024).
+\newblock Remember the human.
+\newblock \textit{PACMHCI, 8}(GROUP), 1--33.
+
+\bibitem[Forman(2008)]{forman2008}
+Forman, G. (2008).
+\newblock BNS feature scaling: An improved representation over TF-IDF for SVM
+  text classification.
+\newblock In \textit{Proceedings of the 17th ACM Conference on Information and
+  Knowledge Management} (CIKM '08) (pp.~263--270). ACM.
+
+\bibitem[Fulton(2009)]{fulton2009}
+Fulton, C. (2009).
+\newblock Quid pro quo: Information sharing in leisure activities.
+\newblock \textit{Library Trends, 57}(4), 753--768.
+
+\bibitem[Grootendorst(2022)]{grootendorst2022}
+Grootendorst, M. (2022).
+\newblock BERTopic: Neural topic modeling with a class-based TF-IDF procedure.
+\newblock arXiv:2203.05794.
+
+\bibitem[Guest et~al.(2020)]{guest2020}
+Guest, G., Namey, E., \& Chen, M. (2020).
+\newblock A simple method to assess and report thematic saturation in
+  qualitative research.
+\newblock \textit{PLOS ONE, 15}(5), e0232076.
+
+\bibitem[Halterman and Keith(2026)]{halterman2026}
+Halterman, A., \& Keith, K.~A. (2026).
+\newblock Codebook LLMs: Evaluating LLMs as measurement tools for political
+  science concepts.
+\newblock \textit{Political Analysis, 34}(2), 188--204.
+  \url{https://doi.org/10.1017/pan.2025.10017}
+
+\bibitem[Hartel(2003)]{hartel2003}
+Hartel, J. (2003).
+\newblock The serious leisure frontier in library and information science: Hobby
+  domains.
+\newblock \textit{Knowledge Organization, 30}(3/4), 228--238.
+
+\bibitem[Hartel et~al.(2016)Hartel, Cox, and Griffin]{hartelCox2016}
+Hartel, J., Cox, A.~M., \& Griffin, B.~L. (2016).
+\newblock Information activity in serious leisure.
+\newblock \textit{Information Research, 21}(4), paper~728.
+
+\bibitem[Hass et~al.(2025)]{hass2025}
+Hass, D., Jahari, S.~A., Hass, A., \& Tanner, E.~C. (2025).
+\newblock The collector's dilemma: Navigating pleasure and pain in brand
+  communities amidst speculating behavior.
+\newblock \textit{Journal of Business Research, 198}, 115496.
+
+\bibitem[Hektor(2003)]{hektor2003}
+Hektor, A. (2003).
+\newblock Information activities on the Internet in everyday life.
+\newblock \textit{The New Review of Information Behaviour Research, 4}(1),
+  127--138.
+
+\bibitem[Hsieh and Shannon(2005)]{hsieh2005}
+Hsieh, H.-F., \& Shannon, S.~E. (2005).
+\newblock Three approaches to qualitative content analysis.
+\newblock \textit{Qualitative Health Research, 15}(9), 1277--1288.
+
+\bibitem[Ibrahim and Zaki(2026)]{ibrahim2026}
+Ibrahim, H., \& Zaki, Y. (2026).
+\newblock Informational help-seeking on Reddit did not decline after ChatGPT.
+\newblock arXiv:2609.12447v1 [cs.SI]. \textit{Preprint.}
+
+\bibitem[Joachims(1998)]{joachims1998}
+Joachims, T. (1998).
+\newblock Text categorization with support vector machines: Learning with many
+  relevant features.
+\newblock In \textit{Proceedings of the 10th European Conference on Machine
+  Learning} (ECML '98) (pp.~137--142). Springer.
+
+\bibitem[Kari and Hartel(2007)]{kari2007}
+Kari, J., \& Hartel, J. (2007).
+\newblock Information and higher things in life: Addressing the pleasurable and
+  the profound in information science.
+\newblock \textit{JASIST, 58}(8), 1131--1147.
+
+\bibitem[Kristanto et~al.(2026)Kristanto, Macquairie, Muslihun, and Hutagaol]{kristanto2026}
+Kristanto, J., Macquairie, D.~S., Muslihun, M., \& Hutagaol, J.~L. (2026).
+\newblock Beyond scarcity: A theory of sustainable collectible ecosystem.
+\newblock \textit{Jurnal Impresi Indonesia, 5}(8).
+  \url{https://doi.org/10.58344/jii.v5i8.8054}
+
+\bibitem[Lacy et~al.(2001)]{lacyRiffe2001}
+Lacy, S., Riffe, D., Stoddard, S., Martin, H., \& Chang, K.-K. (2001).
+\newblock Sample size for newspaper content analysis in multi-year studies.
+\newblock \textit{Journalism \& Mass Communication Quarterly, 78}(4), 836--845.
+
+\bibitem[Wang and Langelett(2026)]{langelett2023}
+Wang, Z., \& Langelett, G. (2026).
+\newblock Sealed collectible card game product as standalone investment and
+  portfolio diversifier.
+\newblock \textit{Global Journal of Accounting and Finance, 7}.
+  \url{https://doi.org/10.47177/wwns9y63}
+
+\bibitem[Landis and Koch(1977)]{landis1977}
+Landis, J.~R., \& Koch, G.~G. (1977).
+\newblock The measurement of observer agreement for categorical data.
+\newblock \textit{Biometrics, 33}(1), 159--174.
+
+\bibitem[Lee et~al.(2022)]{leecary2022}
+Lee, C., Brennan, S., \& Wyllie, J. (2022).
+\newblock Consumer collecting behaviour: A systematic review and future
+  research agenda.
+\newblock \textit{International Journal of Consumer Studies, 46}(6), 2020--2040.
+
+\bibitem[Lee and Trace(2009)]{leetrace2009}
+Lee, C.~P., \& Trace, C.~B. (2009).
+\newblock The role of information in a community of hobbyist collectors.
+\newblock \textit{JASIST, 60}(3), 621--637.
+
+\bibitem[Lewis et~al.(2020)Lewis, Liu, Goyal, Ghazvininejad, Mohamed, Levy, Stoyanov, and Zettlemoyer]{lewis2020}
+Lewis, M., Liu, Y., Goyal, N., Ghazvininejad, M., Mohamed, A., Levy, O.,
+  Stoyanov, V., \& Zettlemoyer, L. (2020).
+\newblock BART: Denoising sequence-to-sequence pre-training for natural
+  language generation, translation, and comprehension.
+\newblock In \textit{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics} (ACL 2020) (pp.~7871--7880).
+
+\bibitem[Ma et~al.(2025)]{ma2025}
+Ma, M., Chochlakis, G., Pandiyan, N.~M., Thomason, J., \& Narayanan, S. (2025).
+\newblock Large language models do multi-label classification differently.
+\newblock \textit{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing}, 2472--2495.
+
+\bibitem[Mansourian(2020)]{mansourian2020}
+Mansourian, Y. (2020).
+\newblock How passionate people seek and share various forms of information in
+  their serious leisure.
+\newblock \textit{Journal of the Australian Library and Information
+  Association, 69}(1), 17--30.
+
+\bibitem[Martin(2019)]{martin2019}
+Martin, B.~A.~S. (2019).
+\newblock The lure of the sorcerer: Consumers' consumption meanings in the
+  context of trading card games.
+\newblock \textit{Journal of Strategic Marketing, 27}(2), 151--163.
+  \url{https://doi.org/10.1080/0965254X.2017.1384748}
+
+\bibitem[Mierzecka and {\L}\k{a}czy{\'n}ski(2022)]{mierzecka}
+Mierzecka, A., \& {\L}\k{a}czy{\'n}ski, M. (2022).
+\newblock For the win! Information needs in discourse of board gamers' online
+  communities.
+\newblock \textit{Proceedings of ISIC 2022: The Information Behaviour
+  Conference}.
+  \url{https://doi.org/10.18452/25259}
+
+\bibitem[Miller(1995)]{miller1995}
+Miller, G.~A. (1995).
+\newblock WordNet: A lexical database for English.
+\newblock \textit{Communications of the ACM, 38}(11), 39--41.
+  \url{https://doi.org/10.1145/219717.219748}
+
+\bibitem[Nicolosi and Froehlich(2026)]{nicolosi2026}
+Nicolosi, G., \& Froehlich, H. (2026).
+\newblock Money talks: Discourse patterns and financial information seeking on
+  Reddit.
+\newblock \textit{Journal of Business \& Finance Librarianship}, 1--20.
+  \url{https://doi.org/10.1080/08963568.2026.2727214}
+
+\bibitem[Parrott(2026)]{parrott2026}
+Parrott, S. (2026).
+\newblock Why do people collect sportscards? Fan motivations for collecting
+  miniature sports media.
+\newblock \textit{Communication \& Sport, 14}(1), 338--354.
+
+\bibitem[Pilerot(2012)]{pilerot2012}
+Pilerot, O. (2012).
+\newblock LIS research on information sharing activities: people, places, or
+  information.
+\newblock \textit{Journal of Documentation, 68}(4), 559--581.
+
+\bibitem[Pompei and Nonino(2026)]{pompei2026}
+Pompei, A., \& Nonino, F. (2026).
+\newblock Trading card games as an alternative asset: Portfolio diversification
+  and risk-return analysis.
+\newblock \textit{Journal of Asset Management, 27}.
+  \url{https://doi.org/10.1057/s41260-026-00467-x}
+
+\bibitem[Prigoda and McKenzie(2007)]{prigoda2007}
+Prigoda, E., \& McKenzie, P.~J. (2007).
+\newblock Purls of wisdom: A study of online information behaviour in a
+  community of interest.
+\newblock \textit{Journal of Documentation, 63}(1), 90--114.
+
+\bibitem[Proferes et~al.(2021)Proferes, Jones, Gilbert, Fiesler, and Zimmer]{proferes2021}
+Proferes, N., Jones, N., Gilbert, S., Fiesler, C., \& Zimmer, M. (2021).
+\newblock Studying Reddit: A systematic overview of disciplines, approaches,
+  methods, and ethics.
+\newblock \textit{Social Media + Society, 7}(2).
+  \url{https://doi.org/10.1177/20563051211019004}
+
+\bibitem[Qwen Team(2026)]{qwen2025}
+Qwen Team. (2026).
+\newblock On the design of Qwen3.8-Next architecture: Evaluation, efficiency,
+  and training stability.
+\newblock arXiv:2608.30320v1.
+
+\bibitem[Rajput et~al.(2021)]{rajput2021}
+Rajput, G., Punn, N.~S., Sonbhadra, S.~K., \& Agarwal, S. (2021).
+\newblock Hate speech detection using static BERT embeddings.
+\newblock arXiv preprint arXiv:2106.15537.
+
+\bibitem[Ramos(2003)]{ramos2003}
+Ramos, J. (2003).
+\newblock Using TF-IDF to determine word relevance in document queries.
+\newblock In \textit{Proceedings of the First Instructional Conference on
+  Machine Learning} (Vol.~242, pp.~29--48).
+
+\bibitem[Reimers and Gurevych(2019)]{reimers2019}
+Reimers, N., \& Gurevych, I. (2019).
+\newblock Sentence-BERT: Sentence embeddings using siamese BERT-networks.
+\newblock In \textit{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing and the 9th International Joint Conference on
+  Natural Language Processing (EMNLP-IJCNLP)} (pp.\ 3982--3992).
+
+\bibitem[Riffe et~al.(2005)]{riffe2005}
+Riffe, D., Lacy, S., \& Fico, F.~G. (2005).
+\newblock \textit{Analyzing media messages: Using quantitative content analysis
+  in research} (2nd ed.).
+\newblock Lawrence Erlbaum Associates.
+
+\bibitem[Rosenbaum and Shachaf(2010)]{rosenbaum2010}
+Rosenbaum, H., \& Shachaf, P. (2010).
+\newblock A structuration approach to online communities of practice: The case
+  of Q\&A communities.
+\newblock \textit{JASIST, 61}(9), 1933--1944.
+
+\bibitem[Savolainen(1995)]{savolainen1995}
+Savolainen, R. (1995).
+\newblock Everyday life information seeking: Approaching information seeking in
+  the context of ``way of life''.
+\newblock \textit{Library \& Information Science Research, 17}(3), 259--294.
+
+\bibitem[Savolainen(2011{\natexlab{a}})]{savolainen2011a}
+Savolainen, R. (2011a).
+\newblock Requesting and providing information in blogs and discussion forums.
+\newblock \textit{Journal of Documentation, 67}(5), 863--886.
+
+\bibitem[Savolainen(2011{\natexlab{b}})]{savolainen2011b}
+Savolainen, R. (2011b).
+\newblock Asking and sharing information in the blogosphere: The case of
+  slimming blogs.
+\newblock \textit{Library \& Information Science Research, 33}(1), 73--79.
+
+\bibitem[Shah et~al.(2009)Shah, Oh, and Oh]{shah2009}
+Shah, C., Oh, S., \& Oh, J.~S. (2009).
+\newblock Research agenda for social Q\&A.
+\newblock \textit{Library \& Information Science Research, 31}(4), 205--209.
+
+\bibitem[Sim and Wright(2005)]{sim2005}
+Sim, J., \& Wright, C.~C. (2005).
+\newblock The kappa statistic in reliability studies: Use, interpretation, and
+  sample size requirements.
+\newblock \textit{Physical Therapy, 85}(3), 257--268.
+
+\bibitem[Skov(2013)]{skov2013}
+Skov, M. (2013).
+\newblock Hobby-related information-seeking behaviour of highly dedicated
+  online museum visitors.
+\newblock \textit{Information Research, 18}(4), paper~597.
+
+\bibitem[Stebbins(1982)]{stebbins1982}
+Stebbins, R.~A. (1982).
+\newblock Serious leisure: A conceptual statement.
+\newblock \textit{Pacific Sociological Review, 25}(2), 251--272.
+
+\bibitem[Stebbins(2007)]{stebbins2007}
+Stebbins, R.~A. (2007).
+\newblock \textit{Serious Leisure: A Perspective for Our Time}.
+\newblock Transaction Publishers.
+
+\bibitem[Stebbins(2009)]{stebbins2009}
+Stebbins, R.~A. (2009).
+\newblock Leisure and its relationship to library and information science:
+  Bridging the gap.
+\newblock \textit{Library Trends, 57}(4), 618--631.
+
+\bibitem[Tai et~al.(2024)Tai, Bentley, Xia, Sitt, Fankhauser, Chicas-Mosier, and Monteith]{tai2024}
+Tai, R.~H., Bentley, L.~R., Xia, X., Sitt, J.~M., Fankhauser, S.~C.,
+  Chicas-Mosier, A.~M., \& Monteith, B. (2024).
+\newblock An examination of the use of large language models to aid analysis
+  of textual data.
+\newblock \textit{International Journal of Qualitative Methods, 23}.
+  \url{https://doi.org/10.1177/16094069241231168}
+
+\bibitem[Talja et~al.(2005)Talja, Tuominen, and Savolainen]{talja2005}
+Talja, S., Tuominen, K., \& Savolainen, R. (2005).
+\newblock ``Isms'' in information science: Constructivism, collectivism and
+  constructionism.
+\newblock \textit{Journal of Documentation, 61}(1), 79--101.
+
+\bibitem[Walker(2013)]{walker2013}
+Walker, E.~P. (2013).
+\newblock \textit{Amateur wizards: Exploring involvement in Magic: The Gathering
+  as serious leisure} [Master's thesis, Memorial University of Newfoundland].
+
+\bibitem[Wang et~al.(2020)]{wang2020minilm}
+Wang, W., Wei, F., Dong, L., Bao, H., Yang, N., \& Zhou, M. (2020).
+\newblock MiniLM: Deep self-attention distillation for task-agnostic
+  compression of pre-trained transformers.
+\newblock In \textit{Advances in Neural Information Processing Systems
+  (NeurIPS 2020)}.
+
+\bibitem[Watson and Cavanah(2015)]{watson2015}
+Watson, B.~R., \& Cavanah, S. (2015).
+\newblock Community information needs: A theory and methodological framework.
+\newblock \textit{Mass Communication and Society, 18}(5), 651--673.
+
+\bibitem[Weber(2025)]{weber2025}
+Weber, J.~R. (2025).
+\newblock Hektor's framework, embodiment and superabundance in research on
+  information activities in serious leisure.
+\newblock \textit{Information Research, 30}(1).
+
+\bibitem[Wilson(1981)]{wilson1981}
+Wilson, T.~D. (1981).
+\newblock On user studies and information needs.
+\newblock \textit{Journal of Documentation, 37}(1), 3--15.
+
+\bibitem[Wilson(1999)]{wilson1999}
+Wilson, T.~D. (1999).
+\newblock Models in information behaviour research.
+\newblock \textit{Journal of Documentation, 55}(3), 249--270.
+
+\bibitem[Wilson(2000)]{wilson2000}
+Wilson, T.~D. (2000).
+\newblock Human information behavior.
+\newblock \textit{Informing Science, 3}(2), 49--55.
+
+\bibitem[Wimmer and Dominick(1991)]{wimmerDominick1991}
+Wimmer, R.~D., \& Dominick, J.~R. (1991).
+\newblock \textit{Mass media research: An introduction} (3rd ed.).
+\newblock Wadsworth.
+
+\bibitem[Xiao et~al.(2023)Xiao, Yuan, Liao, Abdelghani, and Oudeyer]{xiao2023}
+Xiao, Z., Yuan, X., Liao, Q.~V., Abdelghani, R., \& Oudeyer, P.-Y. (2023).
+\newblock Supporting qualitative analysis with large language models.
+\newblock In \textit{CHI Conference on Human Factors in Computing Systems}.
+
+\bibitem[Zhao and Mei(2013)]{zhao2013}
+Zhao, Z., \& Mei, Q. (2013).
+\newblock Questions about questions: An empirical analysis of information needs
+  on Twitter.
+\newblock In \textit{Proceedings of the 22nd International Conference on World
+  Wide Web} (WWW '13) (pp.~1545--1556). ACM.
+
+\bibitem[Zheng(2022)]{zheng2022}
+Zheng, W. (2022).
+\newblock Double identity and double mission of information activities in
+  serious leisure: A case study of idol fans from China.
+\newblock In \textit{Proceedings of ISIC: The Information Behaviour
+  Conference}, September 2022.
+
+\end{thebibliography}
+
+% -----------------------------------------------------------------------
+% APPENDICES
+% -----------------------------------------------------------------------
+\appendix
+
+% -----------------------------------------------------------------------
+\section{Activity Classifier Development}
+\label{app:activity-classifier}
+
+The activity classifier separates exchange posts (information-seeking) from
+publish posts (information-sharing) across the full corpus of 740,039 posts.
+Three design dimensions were systematically varied: feature extraction
+(lexical only vs.\ four feature types), feature weighting (TF-IDF vs.\
+Bi-Normal Separation), and classifier (Logistic Regression vs.\ Linear SVM).
+Table~\ref{tab:classifier-comparison} reports Cohen's $\kappa$ and accuracy
+on the 219-post held-out validation set for all combinations tested.
+
+\begin{table}[h]
+\centering
+\caption{Activity classifier comparison (n = 219 held-out posts).
+  Feature types: Lex = lexical n-grams; WN = WordNet synonym expansion;
+  POS = part-of-speech tag n-grams; Meta = six metadata features
+  (Zhao \& Mei, 2013). Bold = production model.}
+\label{tab:classifier-comparison}
+\begin{tabular}{llllrr}
+\hline
+\textbf{Extraction} & \textbf{Weighting} & \textbf{Classifier} &
+  \textbf{$\kappa$} & \textbf{Accuracy} \\
+\hline
+Lexical only        & TF-IDF & Logistic Regression & 0.718 & 77.0\% \\
+Lexical only        & TF-IDF & Linear SVM          & 0.649 & 83.2\% \\
+Lexical only        & BNS    & Linear SVM          & 0.689 & 85.4\% \\
+4 features (Lex + WN + POS + Meta) & BNS    & Linear SVM          & 0.649 & 83.6\% \\
+4 features (Lex + WN + POS + Meta) & BNS    & Logistic Regression & 0.648 & 83.6\% \\
+4 features (Lex + WN + POS + Meta) & TF-IDF & Linear SVM          & 0.762 & 88.6\% \\
+4 features (Lex + WN + POS + Meta) & TF-IDF & Logistic Regression & 0.798 & 90.4\% \\
+\textbf{4 features + MiniLM embeddings} & \textbf{TF-IDF} &
+  \textbf{Logistic Regression} & \textbf{0.868} & \textbf{93.6\%} \\
+\hline
+\multicolumn{3}{l}{BART-MNLI zero-shot (no training)} & 0.829 & 91.8\% \\
+\hline
+\end{tabular}
+\end{table}
+
+The results show that feature extraction was the dominant factor: all
+four-feature models outperformed their single-feature-type counterparts
+regardless of weighting or classifier choice. BNS weighting
+\citep{forman2008} did not improve over TF-IDF
+\citep{joachims1998} in this setting, consistent with Forman's finding
+that BNS advantages are largest under high class imbalance and sparse
+short texts. Reddit posts, which include both a title and a body, produce
+a denser feature space than the Twitter data for which BNS was designed.
+
+The BART-MNLI zero-shot classifier \citep{lewis2020} achieved the highest
+agreement ($\kappa = 0.829$) without any training data, confirming that
+the exchange/publish distinction is robust and learnable from surface
+features alone. However, classifying 219 posts required approximately
+8 minutes on CPU; extrapolated to 740,039 posts, full-corpus inference
+would have required an estimated 450 hours, making it computationally
+infeasible at this study's scale.
+
+The production model (Logistic Regression, TF-IDF, four feature types plus MiniLM
+static sentence embeddings; $\kappa = 0.868$) was therefore selected as the most
+accurate approach feasible for full-corpus classification, following the feature
+typology of \citet{zhao2013} and extending it with contextual sentence embeddings
+\citep{reimers2019, wang2020minilm}.
+
+% -----------------------------------------------------------------------
+\section{Topic Modeling Exploration}
+\label{app:topic-modeling}
+
+Before constructing the 13-topic codebook, two unsupervised topic modeling
+approaches were explored to determine whether topics could be derived
+algorithmically without prior labeling.
+
+\textbf{Latent Dirichlet Allocation (LDA).} LDA treats each document as
+a mixture of latent topics and each topic as a probability distribution
+over words \citep{blei2003}. Applied to the exchange post corpus, LDA
+produced topics consisting of frequently co-occurring words that lacked
+interpretable meaning as information need categories. Topics could not
+be reliably mapped to theoretically motivated categories drawn from the
+Serious Leisure Perspective.
+
+\textbf{BERTopic.} BERTopic \citep{grootendorst2022} improves on LDA by
+using transformer-based sentence embeddings to group semantically similar
+documents before extracting representative keywords per cluster. Applied
+to the same corpus across multiple configurations (varying minimum cluster
+size from 5 to 20), BERTopic produced more coherent clusters than LDA.
+However, the resulting topics remained statistically rather than
+theoretically driven: clusters reflected surface co-occurrence patterns
+rather than the information need categories required to map onto
+Stebbins's (2007) hobbyist typology.
+
+Both approaches were therefore abandoned in favor of an inductive,
+human-driven codebook construction process. Posts were read across
+years, flairs, and topic areas until no new information need categories
+emerged (thematic saturation). This produced the 13-topic codebook
+described in Section~4.4.
+
+% -----------------------------------------------------------------------
+\section{Topic Classification Validation}
+\label{app:topic-classification}
+
+Before selecting an LLM for production topic classification, a zero-shot
+BART-MNLI classifier \citep{lewis2020} was evaluated on a pilot sample.
+BART-MNLI frames classification as natural language inference: given a
+post and a topic label, the model predicts whether the post entails that
+label. Applied to the 13-topic codebook using topic names as candidate
+labels (e.g., ``Card Value'', ``Collecting Practice''), the classifier
+performed poorly. Topic names without accompanying definitions, examples,
+or community-specific context were too ambiguous for the model to
+discriminate reliably between categories.
+
+An LLM-based classifier (Qwen 3.8 Flash via Together.ai) was then
+evaluated with the full codebook provided in the prompt, including
+per-topic definitions, boundary clarifications, and representative
+examples. This approach produced substantially higher agreement with
+hand-coded labels. Full validation results are reported in
+Table~\ref{tab:topic-validation} below.
+
+\begin{table}[h]
+\centering
+\caption{Topic classification validation: Qwen 3.8 Flash vs.\ hand-coded
+  labels (n = 333; 30 excluded for insufficient context). $\kappa$ reported at topic level (13 categories) and
+  orientation level (3 categories: market, collecting, gameplay).}
+\label{tab:topic-validation}
+\begin{tabular}{lrr}
+\hline
+\textbf{Level} & \textbf{$\kappa$} & \textbf{Accuracy} \\
+\hline
+Topic (13 categories)      & 0.729 & 75.7\% \\
+Orientation (3 categories) & 0.826 & 89.2\% \\
+\hline
+\end{tabular}
+\end{table}
+
+Ablation results (Table~\ref{tab:ablation} in Section~4.4, full codebook
+vs.\ definitions only vs.\ names only) showed that topic definitions and
+boundary clarifications drove classification performance, while example
+posts contributed negligible gain ($\Delta\kappa = +0.001$). The full
+codebook was retained for the production run.
+
+% -----------------------------------------------------------------------
+\section{Codebook: Sample Topic Definitions}
+\label{app:codebook-sample}
+
+The 13-topic codebook was supplied to the LLM as a system prompt. Each entry has four
+components: a label, a definition, boundary clarifications (what to include and exclude),
+and representative positive and negative examples. Three entries are reproduced below,
+one per orientation, to illustrate the structure. The full codebook is preserved in the
+project repository (\texttt{coding/llm\_topic\_batch.py}).
+
+\subsection*{Gameplay orientation}
+
+\textbf{1\_deck\_strategy} --- Deck Strategy \& Competitive Play
+
+\textit{Definition:} How to build, improve, or evaluate a competitive or casual deck.
+
+\textit{Includes:} Card choice rationale, card synergies, budget constraints, format
+legality (Standard vs.\ Expanded), tier assessments, and requests to review a full
+decklist. The post needs to be about how to play the game effectively, not just about
+the existence of a card.
+
+\textit{Excludes:} Game rules questions without a strategy dimension
+(→~\texttt{2\_game\_rules}). Card value questions without deck context
+(→~\texttt{4\_card\_value}).
+
+\textit{Positive example:} ``Is Gardevoir ex still worth playing in Standard with the
+new set?''
+
+\textit{Negative example:} ``How does the Prize card mechanic work?'' --- a rules
+question, not strategy (→~\texttt{2\_game\_rules}).
+
+\subsection*{Collecting orientation}
+
+\textbf{13\_collecting\_practice} --- Collecting Practice
+
+\textit{Definition:} How to build, organise, complete, or start a personal card
+collection.
+
+\textit{Includes:} Binder organisation, want-list management, set completion strategies,
+and guidance for new collectors.
+
+\textit{Excludes:} Learning to play the game (→~\texttt{2\_game\_rules}). Physical card
+protection such as sleeving (→~\texttt{11\_card\_physical\_care}). Selling or liquidating
+a collection (→~\texttt{8\_platform\_marketplace}).
+
+\textit{Positive example:} ``How should I best organise my bulk?''
+
+\textit{Negative example:} ``How do I sleeve my cards to keep them in mint condition?''
+--- physical protection, not collection organisation
+(→~\texttt{11\_card\_physical\_care}).
+
+\subsection*{Market orientation}
+
+\textbf{4\_card\_value} --- Card Value
+
+\textit{Definition:} A request for or discussion of the current market price or trade
+value of a specific card.
+
+\textit{Includes:} Price checks, trade evaluations, and questions about whether a card
+has increased or decreased in value. The post is specifically about one or more named
+cards and their monetary worth.
+
+\textit{Excludes:} General investment questions without a specific card price
+(→~\texttt{7\_investment\_advice}). Broad market condition questions
+(→~\texttt{9\_market\_conditions}).
+
+\textit{Positive example:} ``How much is my Umbreon VMAX worth right now?''
+
+\textit{Negative example:} ``Is it worth investing in older vintage sets?'' --- general
+investment question without a specific card price (→~\texttt{7\_investment\_advice}).
+
+% -----------------------------------------------------------------------
+\end{document}

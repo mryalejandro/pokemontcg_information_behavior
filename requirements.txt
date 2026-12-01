@@ -1,0 +1,9 @@
+scikit-learn
+sentence-transformers
+together
+anthropic
+pandas
+numpy
+scipy
+nltk
+joblib

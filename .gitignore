@@ -1,0 +1,16 @@
+*.db
+*.npy
+*.log
+*.aux
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+__pycache__/
+*.pyc
+.DS_Store
+*.joblib
+*.pkl
