@@ -131,8 +131,9 @@ January 2016 to November 2026 are classified by activity type, and a stratified 
 of exchange posts is classified by topic and orientation (Cohen's $\kappa = 0.729$ at
 topic level, $\kappa = 0.826$ at orientation level). Market-oriented information
 seeking --- questions about prices, grading, authentication, and investment ---
-dominated community exchange throughout the decade, surpassing gameplay-oriented
-information needs even before the 2020 trading card boom, which marked a persistent
+was the dominant orientation in weighted aggregate across the decade (52.6\%),
+surpassing gameplay-oriented information needs from 2018 onward and already the
+second-largest orientation in 2016 and 2017. The 2020 trading card boom marked a persistent
 break from which gameplay orientation never recovered. These findings challenge the
 characterisation of financial return as a weak reward in serious leisure, suggesting
 that in commodity-intensive hobbies, financial and hobbyist logics coexist as the
@@ -309,7 +310,7 @@ the unidirectional act of publishing.
 \citet{hektor2003} elaborated this further by proposing a taxonomy of eight information
 activities: searching and retrieving, browsing, monitoring, unfolding, information
 information exchange, dressing, instruct, and publish. The taxonomy distinguishes
-bidirectional activities (information exchange, described as ``the bi-directional act
+bidirectional activities (exchange, described as ``the bi-directional act
 of exchanging messages'') from unidirectional ones (instruct, publish). This
 distinction between exchange posts and publish posts is used in
 Chapter~\ref{ch:methodology} to operationalise the study's first analytical unit.
@@ -667,7 +668,7 @@ organising proposition of this study back to its theoretical foundations.
 \hline
 \textbf{Theory} & \textbf{Concept used} & \textbf{How measured} & \textbf{RQ} \\
 \hline
-Hektor (2001) via Hartel, Cox \& Griffin (2016) &
+Hektor (2003) via Hartel, Cox \& Griffin (2016) &
   Exchange vs.\ publish activities &
   Activity classifier (TF-IDF + logistic regression) on full corpus &
   RQ1 \\[6pt]
@@ -886,7 +887,7 @@ The four feature types are:
   computationally cheap and highly reliable as a first-pass signal.
 \end{enumerate}
 
-Multiple classifiers were evaluated on the 220-post held-out validation sample across a systematic comparison of feature types and classifier algorithms. Inter-rater agreement was measured using Cohen's $\kappa$, which
+Multiple classifiers were evaluated on the 220-post held-out validation sample across a systematic comparison of feature types and classifier algorithms. The 220-post validation sample was drawn from a separate fixed-seed batch independently of the 550-post training set; no post appears in both sets. Inter-rater agreement was measured using Cohen's $\kappa$, which
 quantifies agreement between two raters beyond what chance alone would produce: a
 $\kappa$ of 0 means agreement is no better than chance; a $\kappa$ of 1 means perfect
 agreement. \citet{landis1977} define the following thresholds: 0.41--0.60 indicates
@@ -964,9 +965,11 @@ worth?'' and a post asking ``how should I store my Charizard?'' share surface vo
 but belong to categorically different orientations. Separating them reliably requires a
 method in which the researcher can specify what the distinction is, not discover it.
 
-LLM-based classification reverses the inductive logic of topic modelling. The
-researcher defines the categories first, based on theory and iterative reading of the
-corpus, and the model applies them at scale. \citet{halterman2026} establish a
+LLM-based classification reverses the operational logic of unsupervised topic modelling:
+rather than the model discovering categories, the researcher supplies them and the model
+applies them at scale. In this study, the categories were themselves derived inductively
+(see Section~\ref{sec:codebook}), so the pipeline combines inductive category
+construction with deductive classification at scale. \citet{halterman2026} establish a
 framework for evaluating LLMs as measurement instruments in social science, showing that
 codebook-guided prompts achieve reliable inter-rater agreement when validated against
 human coders, the same validation approach used here. \citet{dai2023} demonstrate
@@ -1031,7 +1034,7 @@ additive-stripping design.
 
 \begin{table}[h]
   \centering
-  \caption{Codebook ablation results ($n = 337$)}
+  \caption{Codebook ablation results ($n = 318$)}
   \label{tab:ablation}
   \begin{tabular}{lcccc}
     \toprule
@@ -1040,7 +1043,7 @@ additive-stripping design.
     A: Full codebook    & 71.4\% & 0.683 & --- \\
     B: Defs + clarifications & 71.4\% & 0.684 & +0.001 \\
     C: Definitions only & 67.3\% & 0.639 & $-$0.044 \\
-    D: Names only       & 60.9\% & 0.569 & $-$0.114 \\
+    D: Names only       & 60.9\% & 0.567 & $-$0.116 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -1049,8 +1052,8 @@ The results show that \textbf{examples contribute nothing} (A $\approx$ B,
 $\Delta\kappa = +0.001$): removing positive and negative examples from the codebook
 leaves performance completely unchanged. Removing clarifications causes a moderate drop
 ($\Delta\kappa = -0.045$, B $\rightarrow$ C), and removing definitions causes the
-largest single drop ($\Delta\kappa = -0.070$, C $\rightarrow$ D). The full codebook
-outperforms names alone by $\Delta\kappa = +0.114$, with definitions as the
+largest single drop ($\Delta\kappa = -0.072$, C $\rightarrow$ D). The full codebook
+outperforms names alone by $\Delta\kappa = +0.116$, with definitions as the
 load-bearing element: once definitions are present, additional components contribute
 marginally. This replicates the pattern \citet{halterman2026} report: label-only
 prompts underperform substantially, and worked examples provide diminishing returns once
@@ -1184,7 +1187,7 @@ confidence requirement is warranted.
 
 Both candidate models were evaluated on 333 hand-coded posts before any production
 classification. Qwen 3.8 Flash \citep{qwen2025} achieved $\kappa = 0.729$ at the topic
-level and $\kappa = 0.826$ at the orientation level (accuracy 75.7\%); GPT-OSS 120B
+level and $\kappa = 0.826$ at the orientation level (accuracy 89.2\%); GPT-OSS 120B
 achieved $\kappa = 0.627$ at the topic level and $\kappa = 0.698$ at the orientation
 level (accuracy 66.4\%). Qwen 3.8 Flash outperformed GPT-OSS 120B on both metrics and
 was selected for production classification, accessed via Together.ai under the model
@@ -1271,21 +1274,32 @@ are described in the Results chapter.
 
 \subsection{Market Trend}
 
-To test specifically whether market orientation increased over time, a logistic
-regression was estimated with year as a continuous predictor and a binary market
-indicator as the outcome (1 if the post's argmax orientation is market, 0 otherwise).
-The coefficient on year is reported as an odds ratio, expressing the multiplicative
-change in the odds of a post being market-oriented for each one-year increment. This
-directly addresses the financialisation hypothesis: that market-oriented information
-seeking became increasingly dominant in the community after 2020.
+To test specifically whether market orientation increased over time, two logistic
+regression models were estimated, both using a binary market indicator as the outcome
+(1 if the post's argmax orientation is market, 0 otherwise). The first uses year as a
+continuous predictor, reporting the coefficient as an odds ratio expressing the
+multiplicative change in the odds of a post being market-oriented for each one-year
+increment. The second uses period as a categorical predictor (four periods: pre-2020
+baseline, Boom~1 2020--2021, plateau 2022--2023, Boom~2 2024--2026), with the pre-2020
+baseline as the reference category, reporting period-level odds ratios. All regression
+trend tests use unweighted post counts; the weighted orientation proportions reported
+in RQ2 are descriptive only. The chi-square test of independence uses period
+(four categories) by orientation (three categories), following the same
+periodisation.
 
 \section{Ethics}
 
 Reddit posts from r/PokemonTCG are publicly accessible, and the data used here are
-consistent with established norms for public Reddit research \citep{proferes2021}. No
-attempt was made to identify individual users. All usernames referenced in examples
-were anonymised, and example posts are paraphrased rather than quoted verbatim.
-No manipulation of the original database was conducted.
+consistent with established norms for public Reddit research \citep{proferes2021}.
+Several ethical considerations informed the study's design. First, no attempt was made
+to identify individual users. All usernames in examples were anonymised, and example
+posts are paraphrased rather than quoted verbatim, in line with \citeauthor{proferes2021}'s
+(\citeyear{proferes2021}) recommendation that research on identifiable communities
+minimise individual exposure even when data are technically public. Second, the original
+database was never modified; all cleaning and classification was applied to derived
+copies or separate output files, leaving the source data intact and auditable.
+Third, the study examines aggregate community patterns, not individual behaviour;
+no individual post, user, or interaction is analysed or reported in isolation.
 
 
 % -----------------------------------------------------------------------
@@ -1400,24 +1414,24 @@ distribution across the 2016--2026 sample.
 
 \begin{table}[h]
   \centering
-  \caption{Topic distribution, 2016--2026 sample ($n = 6{,}589$; top-label proportions)}
+  \caption{Topic distribution, 2016--2026 sample ($n = 6{,}594$; top-label proportions)}
   \label{tab:topics}
   \begin{tabular}{clcr}
     \toprule
     Rank & Topic & Orientation & \% \\
     \midrule
-     1 & Card \& Set Knowledge      & Collecting & 16.8\% \\
-     2 & Platform \& Marketplace    & Market     & 12.7\% \\
+     1 & Card \& Set Knowledge      & Collecting & 17.0\% \\
+     2 & Platform \& Marketplace    & Market     & 12.4\% \\
      3 & Deck Strategy              & Gameplay   & 10.1\% \\
-     4 & Investment Advice          & Market     &  9.9\% \\
-     5 & Collecting Practice        & Collecting &  9.2\% \\
+     4 & Investment Advice          & Market     &  9.7\% \\
+     5 & Collecting Practice        & Collecting &  9.3\% \\
      6 & Card Value                 & Market     &  8.7\% \\
-     7 & Card Authenticity          & Market     &  7.0\% \\
+     7 & Card Authenticity          & Market     &  7.1\% \\
      8 & Card Grading               & Market     &  6.7\% \\
      9 & Game Rules                 & Gameplay   &  6.7\% \\
-    10 & Card Physical Care         & Collecting &  4.3\% \\
+    10 & Card Physical Care         & Collecting &  4.5\% \\
     11 & Card Aesthetics            & Collecting &  4.1\% \\
-    12 & Market Conditions          & Market     &  2.7\% \\
+    12 & Market Conditions          & Market     &  2.8\% \\
     13 & Reseller \& Scalper        & Market     &  1.1\% \\
     \bottomrule
   \end{tabular}
@@ -1437,17 +1451,17 @@ distribution across the 2016--2026 sample.
     \toprule
     Year & $n$ & Market & Collecting & Gameplay \\
     \midrule
-    2016 & 400 & 42.5\% & 14.5\% & 43.0\% \\
-    2017 & 508 & 40.0\% & 20.9\% & 39.2\% \\
-    2018 & 528 & 37.3\% & 28.0\% & 34.7\% \\
-    2019 & 605 & 42.8\% & 28.4\% & 28.8\% \\
-    2020 & 638 & 55.6\% & 33.5\% & 10.8\% \\
-    2021 & 646 & 50.3\% & 42.1\% &  7.6\% \\
-    2022 & 648 & 50.2\% & 40.7\% &  9.1\% \\
-    2023 & 651 & 48.5\% & 42.2\% &  9.2\% \\
-    2024 & 654 & 54.7\% & 36.4\% &  8.9\% \\
-    2025 & 658 & 55.8\% & 38.8\% &  5.5\% \\
-    2026* & 653 & 52.1\% & 40.7\% &  7.2\% \\
+    2016  & 401 & 41.6\% & 15.7\% & 42.6\% \\
+    2017  & 508 & 38.0\% & 23.2\% & 38.8\% \\
+    2018  & 528 & 36.0\% & 29.4\% & 34.7\% \\
+    2019  & 605 & 42.0\% & 29.1\% & 28.9\% \\
+    2020  & 639 & 55.6\% & 33.3\% & 11.1\% \\
+    2021  & 646 & 50.9\% & 41.8\% &  7.3\% \\
+    2022  & 648 & 49.2\% & 41.8\% &  9.0\% \\
+    2023  & 652 & 49.5\% & 40.8\% &  9.7\% \\
+    2024  & 655 & 53.9\% & 36.8\% &  9.3\% \\
+    2025  & 659 & 56.4\% & 38.2\% &  5.3\% \\
+    2026* & 653 & 51.6\% & 41.7\% &  6.7\% \\
     \bottomrule
   \end{tabular}
   \smallskip\newline\small
@@ -1456,15 +1470,15 @@ distribution across the 2016--2026 sample.
 
 Key findings from Table~\ref{tab:orientation_year}:
 \begin{itemize}
-  \item In 2016, gameplay (43.0\%) was the dominant orientation, narrowly ahead of market at 42.5\%,
-        with collecting the smallest orientation (14.5\%).
+  \item In 2016, gameplay (42.6\%) was the dominant orientation, narrowly ahead of market at 41.6\%,
+        with collecting the smallest orientation (15.7\%).
   \item 2020 marked a structural break: market spiked to 55.6\%, gameplay fell to
-        10.8\%.
-  \item Market did not return to pre-boom levels: 48.5--55.8\% across 2022--2025.
-  \item Gameplay reached 5.5\% in 2025 and 7.2\% in 2026, confirming the collapse
+        11.1\%.
+  \item Market did not return to pre-boom levels: 49.2--56.4\% across 2022--2025.
+  \item Gameplay reached 5.3\% in 2025 and 6.7\% in 2026, confirming the collapse
         was permanent.
-  \item Collecting grew from 14.5\% (2016) to 42.1\% (2021), then
-        plateaued at 37--43\%.
+  \item Collecting grew from 15.7\% (2016) to 41.8\% (2021--2022), then
+        plateaued at 37--42\%.
 \end{itemize}
 
 \subsection{Within-Orientation Topic Shifts}
@@ -1480,13 +1494,13 @@ Key findings from Table~\ref{tab:orientation_year}:
     \toprule
     Topic & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & 2026 \\
     \midrule
-    Card Value              & 40.8\% & 35.1\% & 16.8\% & 20.4\% & 21.0\% & 17.7\% & 26.2\% & 17.1\% & 24.8\% & 17.5\% & 22.2\% \\
-    Card Grading            &  0.0\% &  1.2\% &  0.6\% &  0.5\% &  2.2\% &  0.9\% &  1.5\% &  2.0\% &  2.9\% &  4.2\% &  3.5\% \\
-    Card Authenticity       &  0.7\% &  3.0\% &  1.9\% &  2.6\% &  7.0\% &  6.1\% &  6.2\% &  5.9\% &  7.1\% &  3.8\% &  1.9\% \\
-    Investment Advice       & 23.9\% & 20.2\% & 27.1\% & 28.1\% & 30.6\% & 25.5\% & 27.7\% & 31.2\% & 32.8\% & 20.5\% & 27.2\% \\
-    Platform \& Marketplace & 31.7\% & 35.1\% & 46.5\% & 39.8\% & 30.6\% & 28.1\% & 32.3\% & 36.1\% & 23.9\% & 35.7\% & 29.6\% \\
-    Market Conditions       &  2.1\% &  4.2\% &  5.8\% &  8.2\% &  6.6\% & 14.3\% &  5.6\% &  6.8\% &  5.9\% & 11.8\% & 10.5\% \\
-    Reseller \& Scalper     &  0.7\% &  1.2\% &  1.3\% &  0.5\% &  2.2\% &  7.4\% &  0.5\% &  1.0\% &  2.5\% &  6.5\% &  5.1\% \\
+    Card Value              & 37.1\% & 30.6\% & 15.3\% & 17.7\% & 14.4\% & 14.3\% & 20.1\% & 13.0\% & 17.8\% & 14.0\% & 18.1\% \\
+    Card Grading            &  0.6\% &  3.6\% &  5.3\% &  8.7\% & 20.3\% & 10.3\% & 14.4\% & 16.7\% & 22.9\% & 20.7\% & 11.0\% \\
+    Card Authenticity       &  5.4\% &  9.3\% & 11.6\% & 10.6\% & 18.3\% & 20.7\% & 22.6\% & 20.1\% & 13.0\% & 11.0\% &  9.5\% \\
+    Investment Advice       & 21.0\% & 18.7\% & 22.6\% & 22.8\% & 20.3\% & 18.5\% & 17.2\% & 21.1\% & 22.9\% & 15.1\% & 22.0\% \\
+    Platform \& Marketplace & 33.5\% & 32.1\% & 39.5\% & 33.1\% & 20.8\% & 21.0\% & 21.9\% & 24.1\% & 17.3\% & 26.3\% & 27.0\% \\
+    Market Conditions       &  1.8\% &  4.7\% &  4.7\% &  6.7\% &  4.2\% & 10.0\% &  3.4\% &  4.3\% &  4.2\% &  8.3\% &  8.0\% \\
+    Reseller \& Scalper     &  0.6\% &  1.0\% &  1.1\% &  0.4\% &  1.7\% &  5.2\% &  0.3\% &  0.6\% &  1.7\% &  4.6\% &  4.5\% \\
     \bottomrule
   \end{tabular}%
   }
@@ -1503,10 +1517,10 @@ Key findings from Table~\ref{tab:orientation_year}:
     \toprule
     Topic & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & 2026 \\
     \midrule
-    Card \& Set Knowledge & 55.4\% & 52.3\% & 49.3\% & 51.2\% & 51.8\% & 46.0\% & 46.6\% & 48.0\% & 42.3\% & 49.2\% & 34.0\% \\
-    Card Physical Care    &  1.8\% & 11.7\% & 11.3\% & 15.6\% & 11.9\% & 17.5\% & 17.3\% & 14.9\% & 11.5\% & 13.4\% & 13.9\% \\
-    Card Aesthetics       &  5.4\% &  4.5\% &  9.9\% &  7.5\% & 12.4\% & 11.5\% & 11.6\% & 13.7\% & 12.8\% & 10.1\% & 19.7\% \\
-    Collecting Practice   & 37.5\% & 31.5\% & 29.6\% & 25.6\% & 23.8\% & 25.0\% & 24.5\% & 23.4\% & 33.5\% & 27.3\% & 32.4\% \\
+    Card \& Set Knowledge & 58.7\% & 54.2\% & 51.6\% & 52.8\% & 54.9\% & 47.4\% & 49.4\% & 50.0\% & 44.0\% & 50.8\% & 36.4\% \\
+    Card Physical Care    &  1.6\% & 11.0\% & 10.3\% & 14.8\% & 10.8\% & 16.3\% & 15.9\% & 13.9\% & 10.8\% & 12.7\% & 13.2\% \\
+    Card Aesthetics       &  4.8\% &  4.2\% & 10.3\% &  8.0\% & 11.7\% & 11.5\% & 11.4\% & 14.3\% & 13.3\% &  9.5\% & 19.1\% \\
+    Collecting Practice   & 34.9\% & 30.5\% & 27.7\% & 24.4\% & 22.5\% & 24.8\% & 23.2\% & 21.8\% & 32.0\% & 27.0\% & 31.2\% \\
     \bottomrule
   \end{tabular}%
   }
@@ -1523,15 +1537,15 @@ Key findings from Table~\ref{tab:orientation_year}:
     \toprule
     Topic & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & 2026 \\
     \midrule
-    Deck Strategy & 60.8\% & 59.8\% & 65.7\% & 57.1\% & 68.2\% & 55.8\% & 49.1\% & 48.3\% & 65.5\% & 57.6\% & 79.1\% \\
-    Game Rules    & 39.2\% & 40.2\% & 34.3\% & 42.9\% & 31.8\% & 44.2\% & 50.9\% & 51.7\% & 34.5\% & 42.4\% & 20.9\% \\
+    Deck Strategy & 60.8\% & 59.9\% & 65.6\% & 56.0\% & 66.2\% & 57.4\% & 51.7\% & 47.6\% & 62.3\% & 54.3\% & 77.3\% \\
+    Game Rules    & 39.2\% & 40.1\% & 34.4\% & 44.0\% & 33.8\% & 42.6\% & 48.3\% & 52.4\% & 37.7\% & 45.7\% & 22.7\% \\
     \bottomrule
   \end{tabular}%
   }
 \end{table}
 
 Within gameplay, Deck Strategy remained the dominant topic throughout (60.8\% in 2016,
-57.6\% in 2025), with Game Rules accounting for the remainder. The composition varied
+54.3\% in 2025), with Game Rules accounting for the remainder. The composition varied
 year to year but showed no sustained directional trend, consistent with a stable
 residual community of competitive and rules-curious players.
 
@@ -1560,7 +1574,8 @@ about how that balance shifted.
 The findings confirm that the window is legible. The topics members sought knowledge
 about map onto three orientations (market, collecting, and gameplay), which together
 account for essentially all exchange activity across the decade. What they reveal is not
-a balanced dual community but a consistently market-dominant one, with a structural break
+a balanced dual community but a market-dominant one (from 2018 onward in annual data,
+and in weighted aggregate across the full decade), with a structural break
 in 2020 that displaced gameplay information-seeking and did not reverse. What a community
 asks about, it has made central.
 
@@ -1640,11 +1655,11 @@ others ask it.
 The central finding of RQ3 is that 2020 was a structural break with two permanent
 effects. Market orientation spiked to 55.6\% in 2020 and did not return to pre-boom
 levels. Gameplay orientation, the dominant orientation in 2016, collapsed and
-continued declining --- reaching 5.5\% by 2025. The community that existed before 2020
+continued declining --- reaching 5.3\% by 2025. The community that existed before 2020
 did not come back.
 
 The association between orientation and period is statistically robust:
-$\chi^2(6) = 776.51$, $p < 0.001$, Cram\'er's $V = 0.243$ ($n = 6{,}589$), a medium
+$\chi^2(6) = 776.51$, $p < 0.001$, Cram\'er's $V = 0.243$ ($n = 6{,}594$), a medium
 effect by adjusted benchmarks for a $4 \times 3$ table. Period alone explains a
 meaningful share of variance in orientation, confirming that the shifts visible in the
 descriptive data are not sampling artefacts.
@@ -1667,25 +1682,26 @@ veterans sustaining competitive play but newcomers entering the hobby through it
 collector-facing side --- playing because they collect, not collecting because they play.
 
 The mechanism driving the 2020 market spike is visible within market discourse. Grading
-questions rose from 1.8\% to 19.7\% of market-oriented posts in 2020 alone. The surge
+questions rose from 0.6\% to 20.3\% of market-oriented posts in 2020 alone. The surge
 of grading speculation that defined that period is directly legible in what people
-sought to know.
-% FLAG: a citation on PSA backlog / 2020 grading speculation would strengthen this paragraph
+sought to know.% \miss{source for 2020 grading speculation / PSA backlog would strengthen this paragraph}
 
 The post-boom years (2022--2026) confirm that market orientation remained structurally
 elevated. Within market discourse, grading questions stabilised well above pre-2020
 levels across 2022--2025, suggesting that speculative interest in grading did not fully
-retreat. Card value questions declined steadily across the decade (OR~= 0.961 per year,
-$p < 0.001$), reflecting a shift away from basic price-checking as market knowledge
-became more sophisticated. \citet{abrahamse2026}, in a qualitative study of Magic: The
+retreat. Card value questions showed no statistically significant year-on-year trend ($p = 0.49$),
+suggesting that basic price-checking remained a stable share of market discourse rather
+than declining as market knowledge became more sophisticated. \citet{abrahamse2026}, in a qualitative study of Magic: The
 Gathering collectors, found that CCG collectors navigate financial and leisure logics
 simultaneously. The longitudinal data here show that in r/PokemonTCG, the financial
 side of that tension did not recede after the boom; the community's information-seeking
 remained substantially oriented toward market and financial topics.
 
 A second wave of market concern is visible in 2025. Reseller and Scalper discourse rose
-from 0.9\% of market posts in 2016 to 7.7\% in 2025: the steepest growth of any topic
-in the dataset (OR~= 4.865, $p < 0.001$). This is a different kind of market anxiety
+from 0.6\% of market posts in 2016 to 4.6\% in 2025: the steepest growth of any topic
+in the dataset. The increase was concentrated in the boom and post-boom years, with
+reseller posts occurring at substantially higher rates in 2020--2021 and 2024--2026
+relative to the pre-2020 baseline. This is a different kind of market anxiety
 from 2020: not grading speculation but ongoing concern about market actors and community
 fairness.
 
@@ -1700,7 +1716,7 @@ the market turbulence around it.
 \citeauthor{stebbins1982} characterises financial return as one of the least significant
 personal rewards in serious leisure, secondary to intrinsic satisfactions
 \citep[p.~260]{stebbins1982}. The findings here challenge that characterisation
-for commodity-intensive hobbies. Market-oriented questions accounted for 42.5\% of
+for commodity-intensive hobbies. Market-oriented questions accounted for 41.6\% of
 exchange in 2016, before any boom, before grading speculation, before scalper
 discourse, and remained the dominant orientation throughout the decade (52.6\%
 weighted aggregate). That is not a marginal presence. At no point in the decade did
@@ -1714,7 +1730,7 @@ information needs are higher things in Kari and Hartel's sense: knowledge sought
 for the pleasure and skill development of the game itself. Market information needs
 are lower things: knowledge sought in response to financial stakes, price
 uncertainty, and the problems that money introduces into a leisure pursuit. In
-2016, gameplay was the dominant orientation; by 2025, it had collapsed to 5.5\% while
+2016, gameplay was the dominant orientation; by 2025, it had collapsed to 5.3\% while
 market remained dominant. One
 higher-things orientation was displaced. Collecting, however, tells a different
 story: also a higher thing in Kari and Hartel's terms, it grew across the decade
@@ -1819,8 +1835,9 @@ comparisons, platform navigation) is knowledge about the objects they collect an
 ecosystem in which those objects hold value. \citet{abrahamse2026} show that CCG
 collectors navigate financial and leisure logics simultaneously; \citet{case2009}
 observes that tracking monetary value is a normal part of collector participation. This
-study extends that observation longitudinally: financially-aware collecting was the
-dominant orientation from the first year of data, not a later intrusion. The serious
+study extends that observation longitudinally: financially-aware collecting was a substantial orientation from the first year of data
+(the second-largest category in 2016 and 2017, the largest from 2018 onward), not a
+later intrusion. The serious
 leisure framework's collector category contains sub-types, and in commodity-intensive
 hobbies the financially-aware sub-type can be numerically dominant.
 
@@ -1836,7 +1853,7 @@ their ground and grew: the collecting community did not shrink, it specialised.
 The boundary instability Kari and Hartel describe is therefore partial and
 asymmetric: one higher-things orientation (gameplay) was displaced; another
 (collecting) persisted alongside the dominant market orientation. The shift is statistically robust
-($\chi^2(6) = 776.51$, $p < 0.001$, Cram\'er's $V = 0.243$, $n = 6{,}589$) and confirmed
+($\chi^2(6) = 776.51$, $p < 0.001$, Cram\'er's $V = 0.243$, $n = 6{,}594$) and confirmed
 longitudinally through logistic regression. This study is, to our knowledge, the
 first to show Kari and Hartel's boundary instability as a measurable, decade-long
 shift in a community's expressed information needs rather than a theoretical
@@ -1856,7 +1873,7 @@ are compositionally mixed.
 The methodological contribution is a validated, replicable pipeline for studying
 information needs in online communities at scale. The pipeline has three stages.
 First, a supervised activity classifier separates information-seeking posts
-(exchange) from information-sharing posts (publish), following Hektor's (2001)
+(exchange) from information-sharing posts (publish), following Hektor's (2003)
 activity typology. The classifier uses four feature types (lexical n-grams,
 WordNet synonym expansions, part-of-speech tag n-grams, and metadata features)
 with TF-IDF weighting and MiniLM sentence embeddings combined with Logistic Regression,
@@ -1870,7 +1887,7 @@ Orientation-level aggregation yields higher reliability ($\kappa = 0.826$)
 than topic-level agreement alone ($\kappa = 0.729$).
 
 A codebook component ablation confirms that definitions are the load-bearing
-element: removing them costs $\Delta\kappa = 0.070$, while examples contribute
+element: removing them costs $\Delta\kappa = 0.072$, while examples contribute
 nothing ($\Delta\kappa = 0.001$). For researchers applying this approach in
 future work, the practical implication is direct: concentrate codebook
 development effort on writing precise, boundary-clear definitions rather than
@@ -1882,31 +1899,34 @@ tradition. The pipeline is adaptable to other online hobby communities, subreddi
 any large corpus where information needs must be classified at a scale that precludes
 full manual coding.
 
-\section{Practical Implications}
+\section{Possible Implications}
+
+The findings suggest several possible practical directions, though these should be read
+as hypotheses for future work rather than direct recommendations based on this study
+alone.
 
 \textbf{For hobby communities and their moderators.} The collapse of gameplay-oriented
-information exchange after 2020 is not only a theoretical finding; it is a signal
-about what kind of community r/PokemonTCG became. Moderators of hobby communities can
-track the balance of information-seeking orientations (asking about how to play vs.
-asking about what to buy) as an early indicator of community identity drift. When
-market-oriented exchange crowds out gameplay exchange, the community may risk alienating
-participants who joined for the hobby rather than the investment potential. Moderation
-choices, such as dedicated flair categories, megathread policies for price questions, or
-explicit community norms about financial topics, may shape what information a community
-surfaces and therefore what information needs it reinforces.
+information exchange after 2020 is a signal about what kind of community r/PokemonTCG
+became. Tracking the balance of information-seeking orientations (asking about how to
+play vs.\ asking about what to buy) could function as an early indicator of community
+identity drift. When market-oriented exchange crowds out gameplay exchange, the community
+may risk alienating participants who joined for the hobby rather than the investment
+potential. Moderation choices, such as dedicated flair categories, megathread policies
+for price questions, or explicit community norms about financial topics, might shape what
+information a community surfaces and therefore what information needs it reinforces.
 
 \textbf{For trading card game publishers and retailers.} Publishers such as The Pok\'emon
-Company and retailers who engage with fan communities face a practical tension that this
-data makes visible. Gameplay information needs
-(the questions about rules, deck building, and strategy that dominated early in the
-dataset) are the publisher's core market: players who buy cards to play. Market
-information needs (prices, grading, authentication) reflect a secondary market that
-the publisher does not control and from which it does not benefit directly. The long-run
-decline of gameplay-oriented exchange suggests that community-driven discussion has
-shifted away from the publisher's core product use case. Publishers and retailers with
-an interest in sustaining competitive gameplay communities may benefit from actively
-supporting gameplay-oriented information infrastructure, such as official rules resources,
-deck-building tools, or moderated gameplay forums.
+Company and retailers who engage with fan communities face a tension that this data
+makes visible. Gameplay information needs (the questions about rules, deck building, and
+strategy that dominated early in the dataset) are the publisher's core market: players
+who buy cards to play. Market information needs (prices, grading, authentication) reflect
+a secondary market that the publisher does not control. The long-run decline of
+gameplay-oriented exchange suggests that community-driven discussion may have shifted
+away from the publisher's core product use case. Publishers and retailers with an
+interest in sustaining competitive gameplay communities might consider supporting
+gameplay-oriented information infrastructure, such as official rules resources,
+deck-building tools, or moderated gameplay forums, though the causal relationship
+between community information patterns and participation is not established here.
 
 \textbf{For researchers studying online communities.} The finding that information-seeking
 patterns are a measurable, decade-long signal of community identity change has
@@ -1919,21 +1939,24 @@ community forum with public post archives. Researchers studying other hobby comm
 political forums, or health communities facing similar identity or composition shifts
 could apply this approach directly.
 
-\textbf{For applied programme and service design.} The present findings suggest a
-practical update to how the Serious Leisure Perspective is applied in programme and
-policy contexts. When Stebbins' framework is used to design programmes, services, or
-spaces for hobbyists, the implicit assumption has been that financial return is a minor
+\textbf{For applied programme and service design.} The findings suggest a possible
+update to how the Serious Leisure Perspective is applied in programme and policy
+contexts. When Stebbins' framework is used to design programmes, services, or spaces for
+hobbyists, the implicit assumption has often been that financial return is a minor
 concern and that the main motivations are intrinsic: skill development, community
 belonging, self-expression. In commodity-intensive hobbies (collecting in particular),
-this assumption does not hold. Applied uses of the framework, such as designing library
-services for hobbyist patrons or community programmes for collectors, should account for
-financial navigation as a genuine and substantial information need, not an edge case.
+this assumption may not hold. Applied uses of the framework, such as designing library
+services for hobbyist patrons or community programmes for collectors, could account for
+financial navigation as a genuine and substantial information need rather than treating
+it as marginal.
 
 \section{Limitations}
 
+\textbf{Single-coder validity.} All hand-coding (activity labels for training, topic labels for validation) was conducted by a single researcher without an independent second coder. This means all $\kappa$ figures reported are human-LLM agreement rather than inter-rater reliability in the traditional sense. Where possible, the LLM was used to surface disagreements, and boundary cases were resolved through repeated re-reading and comparison against the codebook. Future work should include independent human coding of a random subsample.
+
 \textbf{LLM topic classifier validity.} The topic classifier (Qwen 3.8 Flash) achieved
 $\kappa = 0.729$ against human coding on a validation sample of 333 posts (observed
-agreement 75.7\%). While this falls in the substantial agreement range
+agreement 89.2\%). While this falls in the substantial agreement range
 \citep{landis1977}, it means roughly 24\% of posts receive a different top topic from
 the human coder. When topics are grouped by the three broad orientations
 central to RQ2 and RQ3, orientation-level agreement rises to $\kappa = 0.826$ (observed
@@ -1942,10 +1965,11 @@ the classifier's 90.2\% accuracy on market orientation means the core result is 
 to be an artefact of misclassification; the limitation bears most on the finer-grained
 topic-level findings.
 
-\textbf{Thin validation for rare topics.} Topics 9 (Market Conditions, $n = 5$), 10
-(Reseller/Scalper, $n = 3$), and 12 (Card Aesthetics, $n = 18$) have small validation
-samples. Accuracy figures for topics 9 and 10 are based on so few cases that they are
-unreliable. These topics should be interpreted with caution.
+\textbf{Thin validation for rare topics.} Topics 9 (Market Conditions, $n = 5$) and 10
+(Reseller/Scalper, $n = 3$) have very small validation samples. Accuracy figures for
+topics 9 and 10 are based on so few cases that they are unreliable and should be
+interpreted with caution. Topic 12 (Card Aesthetics, $n = 18$) has a small but
+interpretable validation sample; its $\kappa$ figure should be read alongside the $n$.
 
 \textbf{Reddit $\neq$ community, and posting $\neq$ all information activity.} The
 dataset captures only posts made publicly on r/PokemonTCG. Users who consume without
@@ -2024,19 +2048,19 @@ online hobby context.
 
 RQ2 found that market was the dominant orientation of information exchange across the
 full decade (52.6\% of exchange posts in the weighted aggregate), with collecting at
-38.3\% and gameplay at 9.1\%. In 2016, gameplay (43.0\%) narrowly led market (42.5\%),
-with collecting the smallest orientation (14.5\%). The community was not a pure hobby community from the start:
+38.6\% and gameplay at 8.8\%. In 2016, gameplay (42.6\%) narrowly led market (41.6\%),
+with collecting the smallest orientation (15.7\%). The community was not a pure hobby community from the start:
 financial navigation was already the second largest category of information exchange from the first year of data. Within collecting, set knowledge questions
-dominated in 2016 (63.8\%), reflecting a community still discovering its own hobby
+dominated in 2016 (58.7\%), reflecting a community still discovering its own hobby
 landscape.
 
 RQ3 found that 2020 was a structural break with two permanent effects. Gameplay
-orientation, which had been 43.0\% of exchange in 2016 and the dominant orientation,
-fell to 10.8\% in 2020 and reached 5.5\% in 2025 (7.2\% in the partial 2026 year). Market orientation spiked to 55.6\%
-in 2020 and did not return to pre-boom levels, ranging from 48.5\% to 55.8\% across
+orientation, which had been 42.6\% of exchange in 2016 and the dominant orientation,
+fell to 11.1\% in 2020 and reached 5.3\% in 2025 (6.7\% in the partial 2026 year). Market orientation spiked to 55.6\%
+in 2020 and did not return to pre-boom levels, ranging from 49.2\% to 56.4\% across
 2022--2026. What also changed was the character of market discourse: grading questions
-surged from 0.6\% to 21.1\% in 2020 and remained at 15--23\% through the plateau, and
-reseller and scalper questions grew from 0.6\% to 3.0\% in 2025. The collecting
+surged from 0.6\% to 20.3\% in 2020 and remained at 14--17\% through the plateau, and
+reseller and scalper questions grew from 0.6\% to 4.6\% in 2025. The collecting
 orientation grew and diversified throughout, moving from a set-knowledge-dominant community
 in 2016 toward a more varied collecting practice, with aesthetics and physical care
 growing substantially post-2020.
@@ -2046,9 +2070,10 @@ growing substantially post-2020.
 This study makes several contributions. The primary theoretical contribution is
 large-scale longitudinal evidence that financial return is not a weak reward in serious
 leisure when the hobby involves commodity objects with volatile monetary value.
-Market-oriented information seeking was the dominant orientation throughout the decade
-(52.6\% weighted aggregate), not an intrusion into a pure hobby community but the
-largest single category of information exchange from the first year of data. This
+Market-oriented information seeking was the dominant orientation in weighted aggregate
+across the full decade (52.6\%), not an intrusion into a pure hobby community but
+the second-largest category of information exchange in 2016 and the largest from 2017
+onward. This
 challenges \citeauthor{stebbins2007}'s (\citeyear{stebbins2007}) characterisation
 directly. The longitudinal data further demonstrate that the boundary between higher
 and lower things in information behaviour \citep{kari2007} is empirically observable
