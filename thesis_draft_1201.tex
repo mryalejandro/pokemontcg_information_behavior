@@ -1,6 +1,6 @@
-% thesis_draft_1125.tex
+% thesis_draft_1201.tex
 % Master's Thesis — Information Behavior in the Pokémon TCG Community on Reddit
-% Draft compiled: 25 November 2026
+% Draft compiled: 2 December 2026
 % -----------------------------------------------------------------------
 % Mierzecka & Łączyński year confirmed as 2022
 % FLAG: Discussion 5.4 — grading speculation source not in Zotero, left as comment
@@ -73,7 +73,7 @@
   \large Master's Thesis in Innovation
 }
 \author{Mary-Anne Alejandro}
-\date{November 2026 (Draft)}
+\date{December 2026 (Draft)}
 
 % -----------------------------------------------------------------------
 \begin{document}
@@ -708,7 +708,7 @@ codebook, classifies the themes of that population. The study has six stages.
 \begin{enumerate}
 
 \item \textbf{Data collection.} 740,039 posts from r/PokemonTCG (January 2016 to
-the beginning of November 2026) were retrieved from the Arctic Shift API and stored
+the beginning of November 2026) were retrieved from the Arctic Shift API \citep{arcticshift2022} and stored
 in a SQLite database. Posts flagged as megathreads, moderator content, or deleted
 were excluded. The unit of analysis throughout is the individual post (title and
 body).
@@ -783,7 +783,7 @@ step answers RQ3.
 
 \section{Stage 1: Data Collection}
 
-The corpus was drawn from r/PokemonTCG using the Arctic Shift API, covering January 2016
+The corpus was drawn from r/PokemonTCG using the Arctic Shift API \citep{arcticshift2022}, covering January 2016
 to November 1, 2026. Data were collected in two pulls: an initial collection up to
 October 2026 and a supplementary pull extending coverage to November 1. The 2026 data
 represent a partial year and are treated as such throughout the longitudinal analysis.
@@ -928,7 +928,8 @@ posts by processing post text directly.
 The natural starting point for large-scale topic analysis of social media text is an
 unsupervised topic model. Latent Dirichlet Allocation (LDA) and BERTopic
 \citep{grootendorst2022} have both been applied extensively to Reddit corpora and can
-surface recurring thematic patterns from large text collections without prior labelling.
+surface recurring thematic patterns from large text collections without prior labelling
+\citep{yuce2026}.
 Neither, however, is well suited to the requirements of this study.
 
 LDA represents documents as probabilistic mixtures of latent topics, where each topic
@@ -2143,6 +2144,11 @@ Abrahamse, S., Berghman, M., \& Schaap, J. (2026).
   frictionless consumption.
 \newblock \textit{Journal of Cultural Economy, 19}(1), 135--150.
 
+\bibitem[{Arctic Shift Project}(2022)]{arcticshift2022}
+Arctic Shift Project. (2022).
+\newblock \textit{Photon Reddit download tool}.
+\newblock Retrieved November 2026, from \url{https://arctic-shift.photon-reddit.com/download-tool}
+
 \bibitem[Blei et~al.(2003)Blei, Ng, and Jordan]{blei2003}
 Blei, D.~M., Ng, A.~Y., \& Jordan, M.~I. (2003).
 \newblock Latent Dirichlet allocation.
@@ -2549,6 +2555,12 @@ Xiao, Z., Yuan, X., Liao, Q.~V., Abdelghani, R., \& Oudeyer, P.-Y. (2023).
 \newblock Supporting qualitative analysis with large language models.
 \newblock In \textit{CHI Conference on Human Factors in Computing Systems}.
 
+\bibitem[Y{\"{u}}ce et~al.(2026)Y{\"{u}}ce, Dai, Owens, and Elmas]{yuce2026}
+Y{\"{u}}ce, P., Dai, X., Owens, R., \& Elmas, T. (2026).
+\newblock ChatGPT vs teachers vs students: Large-scale analysis of generative
+  AI discourse in education communities on Reddit.
+\newblock arXiv:2605.17712v1 [cs.CY]. \textit{Preprint.}
+
 \bibitem[Zhao and Mei(2013)]{zhao2013}
 Zhao, Z., \& Mei, Q. (2013).
 \newblock Questions about questions: An empirical analysis of information needs
@@ -2571,7 +2583,7 @@ Zheng, W. (2022).
 \appendix
 
 % -----------------------------------------------------------------------
-\section{Activity Classifier Development}
+\chapter{Activity Classifier Development}
 \label{app:activity-classifier}
 
 The activity classifier separates exchange posts (information-seeking) from
@@ -2635,7 +2647,7 @@ typology of \citet{zhao2013} and extending it with contextual sentence embedding
 \citep{reimers2019, wang2020minilm}.
 
 % -----------------------------------------------------------------------
-\section{Topic Modeling Exploration}
+\chapter{Topic Modeling Exploration}
 \label{app:topic-modeling}
 
 Before constructing the 13-topic codebook, two unsupervised topic modeling
@@ -2667,7 +2679,7 @@ emerged (thematic saturation). This produced the 13-topic codebook
 described in Section~4.4.
 
 % -----------------------------------------------------------------------
-\section{Topic Classification Validation}
+\chapter{Topic Classification Validation}
 \label{app:topic-classification}
 
 Before selecting an LLM for production topic classification, a zero-shot
@@ -2710,7 +2722,7 @@ posts contributed negligible gain ($\Delta\kappa = +0.001$). The full
 codebook was retained for the production run.
 
 % -----------------------------------------------------------------------
-\section{Codebook: Sample Topic Definitions}
+\chapter{Codebook: Sample Topic Definitions}
 \label{app:codebook-sample}
 \sloppy
 
