@@ -1,7 +1,7 @@
-*.db
-*.npy
-*.log
+# LaTeX build artifacts
+*.tex
 *.aux
+*.log
 *.out
 *.toc
 *.lof
@@ -9,8 +9,18 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.bbl
+*.blg
+
+# macOS
+.DS_Store
+
+# Python
 __pycache__/
 *.pyc
-.DS_Store
+
+# Large binary files
+*.db
+*.npy
 *.joblib
 *.pkl
