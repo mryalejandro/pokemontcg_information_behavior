@@ -1,0 +1,319 @@
+post_id,year,title,hand_topic,llm_top_topic,llm_top_share,match_topic,hand_orient,llm_orient,match_orient,low_conf,1_deck_strategy,2_game_rules,3_card_set_knowledge,4_card_value,5_card_grading,6_card_authenticity,7_investment_advice,8_platform_marketplace,9_market_conditions,10_reseller_scalper,11_card_physical_care,12_card_aesthetics,13_collecting_practice
+i0ktms,2020,New to pokemon tcg,1_deck_strategy,3_card_set_knowledge,0.78,no,,collecting,,no,0.0,0.1,0.78,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.12
+1i3m733,2025,Something’s sketchy about this launch,8_platform_marketplace,8_platform_marketplace,0.42,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.42,0.38,0.18,0.0,0.0,0.0
+169023z,2023,"Getting a ""good"" deal",7_investment_advice,7_investment_advice,0.45,yes,,market,,no,0.0,0.0,0.0,0.35,0.0,0.0,0.45,0.2,0.0,0.0,0.0,0.0,0.0
+80b4ro,2018,Best way to get trainers?,1_deck_strategy,13_collecting_practice,0.4,no,,collecting,,no,0.15,0.05,0.1,0.0,0.0,0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.4
+1nbtm33,2025,Is this Lightly Played? Am I crazy?,6_card_authenticity,5_card_grading,0.45,no,,market,,no,0.0,0.0,0.0,0.2,0.45,0.05,0.05,0.1,0.0,0.0,0.05,0.0,0.05
+1s92n0k,2026,What are these?? Good hit?,3_card_set_knowledge,3_card_set_knowledge,0.5,yes,,market,,no,0.0,0.0,0.5,0.35,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.1
+1ry3q67,2026,Collecting(B-word) or Ripping open packs,13_collecting_practice,13_collecting_practice,0.75,yes,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.2,0.0,0.0,0.0,0.0,0.0,0.75
+1r39s48,2026,Is it just me or is Charicific Valley depicted IN the 151 IR and SIR?,12_card_aesthetics,12_card_aesthetics,0.75,yes,,collecting,,no,0.0,0.0,0.25,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.75,0.0
+bkok6z,2019,Charizard VS Mewtwo Theme Decks for a new player,1_deck_strategy,1_deck_strategy,0.7,yes,,gameplay,,no,0.7,0.25,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+aoslgy,2019,Charizard GX rainbow rare ...,5_card_grading,4_card_value,0.4,no,,market,,no,0.0,0.0,0.3,0.4,0.05,0.15,0.05,0.0,0.0,0.0,0.0,0.05,0.0
+qa5ppd,2021,Does anyone know what edition these are? Didn't see it on bulbapedia,3_card_set_knowledge,3_card_set_knowledge,0.95,yes,,collecting,,no,0.0,0.0,0.95,0.0,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.03
+d8daoi,2019,Good current theme deck?,1_deck_strategy,1_deck_strategy,0.75,yes,,gameplay,,no,0.75,0.1,0.05,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.05
+buz34o,2019,Thinking of getting either 7-10 UB boosters or an ETB because of the Best Buy sa,7_investment_advice,7_investment_advice,0.82,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.82,0.1,0.04,0.0,0.0,0.0,0.04
+1vpj4pt,2026,(ID) Anyone know what pack this is?,3_card_set_knowledge,3_card_set_knowledge,0.92,yes,,collecting,,no,0.0,0.0,0.92,0.02,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.01
+k7m339,2020,"I'm not sure if this is the right sub for this, but how much do these run for? T",4_card_value,4_card_value,0.85,yes,,market,,no,0.0,0.0,0.05,0.85,0.0,0.0,0.0,0.05,0.05,0.0,0.0,0.0,0.0
+7gjuiy,2017,Help! Newbie Sleeves/Binders/Storage for Collecting,13_collecting_practice,11_card_physical_care,0.9,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,0.0,0.1
+1nzk0rb,2025,"Is this how the ""trainer card block"" actually works for these pokemon?",1_deck_strategy,2_game_rules,0.8,no,,gameplay,,no,0.15,0.8,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1jjm682,2025,Do I get this headed,5_card_grading,5_card_grading,0.9,yes,,collecting,,no,0.0,0.0,0.0,0.08,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02
+1jbcube,2025,Can we get a version of Pokémon TCG Live without Itchy Pollen???,1_deck_strategy,2_game_rules,0.85,no,,gameplay,,no,0.15,0.85,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+d0qu74,2019,Thoughts on Hidden Fates booster prices,9_market_conditions,4_card_value,0.5,no,,market,,no,0.0,0.0,0.05,0.5,0.0,0.0,0.1,0.0,0.35,0.0,0.0,0.0,0.0
+1murqyu,2025,Does anyone know if this is fake or real?,6_card_authenticity,6_card_authenticity,1.0,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+alvlzs,2019,Does anyone have any recommendations for frames for the jumbo cards? My girlfrie,13_collecting_practice,11_card_physical_care,0.82,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.82,0.06,0.12
+4vxe5k,2016,Can anyone help me building my standard deck?,1_deck_strategy,1_deck_strategy,0.95,yes,,gameplay,,no,0.95,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1rjuwsd,2026,Haxorus,12_card_aesthetics,3_card_set_knowledge,0.5,no,,collecting,,no,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.45
+99y073,2018,Looking for Sites other then ebay for PSA graded cards,8_platform_marketplace,8_platform_marketplace,0.95,yes,,market,,no,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.95,0.0,0.0,0.0,0.0,0.0
+1ikdmqa,2025,Additional Fees on Cards Bought From Japan Sellers on eBay?,8_platform_marketplace,8_platform_marketplace,1.0,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+16rf4pe,2023,English vs Korean,12_card_aesthetics,12_card_aesthetics,0.58,yes,,collecting,,no,0.01,0.01,0.3,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.58,0.01
+1spa97o,2026,Doublade fam unite,1_deck_strategy,1_deck_strategy,0.92,yes,,gameplay,,no,0.92,0.03,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.02
+jrfrcl,2020,Question about Unlimited Base/Fossil/Jungle sets,7_investment_advice,3_card_set_knowledge,0.6,no,,collecting,,no,0.0,0.0,0.6,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.3
+1bec9i2,2024,"As someone that doesn’t play the TCG, is this a fun card to have in a deck?",1_deck_strategy,1_deck_strategy,0.78,yes,,gameplay,,no,0.78,0.12,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.06,0.02
+maui6d,2021,Open or nah?,7_investment_advice,7_investment_advice,0.95,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.95,0.0,0.0,0.0,0.0,0.0,0.05
+54hg9x,2016,had about 60 dollars to spend spent on this. was it worth it?,7_investment_advice,4_card_value,0.7,no,,market,,no,0.0,0.0,0.0,0.7,0.0,0.0,0.25,0.0,0.0,0.0,0.0,0.0,0.05
+npehhl,2021,How do you prefer your cards shipped?,8_platform_marketplace,8_platform_marketplace,0.88,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.88,0.0,0.0,0.1,0.0,0.02
+16u90sz,2023,Unique Pokémon TCG in Osaka?,13_collecting_practice,3_card_set_knowledge,0.45,no,,collecting,,no,0.0,0.0,0.45,0.0,0.0,0.0,0.0,0.25,0.15,0.0,0.0,0.0,0.15
+m094dj,2021,Japanese pokemon Packs,8_platform_marketplace,8_platform_marketplace,0.95,yes,,market,,no,0.0,0.0,0.03,0.0,0.0,0.0,0.02,0.95,0.0,0.0,0.0,0.0,0.0
+195nfir,2024,eBay singles for my son,8_platform_marketplace,8_platform_marketplace,0.9,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,0.0,0.0,0.0,0.0,0.1
+b2egrg,2019,Selling bulk?,7_investment_advice,8_platform_marketplace,0.45,no,,market,,no,0.0,0.0,0.0,0.2,0.0,0.0,0.15,0.45,0.05,0.0,0.02,0.0,0.13
+16g0veg,2023,Pokémon 151 questions,3_card_set_knowledge,3_card_set_knowledge,0.55,yes,,market,,no,0.0,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.0,0.0,0.0,0.1
+16dxlhk,2023,"Is this not the coolest Pokémon card? As a newer collector, I just found out abo",3_card_set_knowledge,3_card_set_knowledge,0.35,yes,,collecting,,yes,0.0,0.0,0.35,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.15
+oiv5fq,2021,"Brother was looking to see if he could sell any of his rainbows, any traders kno",4_card_value,8_platform_marketplace,0.75,no,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.75,0.05,0.0,0.0,0.0,0.05
+9mgjhj,2018,Biggest bang for my buck,13_collecting_practice,7_investment_advice,0.65,no,,market,,no,0.0,0.0,0.0,0.15,0.0,0.0,0.65,0.1,0.05,0.0,0.0,0.0,0.05
+1fa70ne,2024,Error on card?,6_card_authenticity,3_card_set_knowledge,0.95,no,,collecting,,no,0.0,0.0,0.95,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1tpxm8d,2026,Swirled up greninja,4_card_value,12_card_aesthetics,0.45,no,,collecting,,no,0.0,0.0,0.25,0.05,0.0,0.15,0.0,0.0,0.0,0.0,0.05,0.45,0.05
+6x9zw1,2017,Is this a good deal,7_investment_advice,7_investment_advice,0.55,yes,,market,,no,0.0,0.0,0.0,0.2,0.0,0.0,0.55,0.15,0.1,0.0,0.0,0.0,0.0
+6qxz5y,2017,Where can I get cheaper booster boxes,8_platform_marketplace,8_platform_marketplace,0.75,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.75,0.15,0.0,0.0,0.0,0.0
+1v0t23z,2026,"Cards featuring Sunflora, pizza or cake?",12_card_aesthetics,3_card_set_knowledge,0.65,no,,collecting,,no,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.1
+1mqcaxr,2025,Would this prevent the card from gemming?,5_card_grading,5_card_grading,0.88,yes,,collecting,,no,0.0,0.0,0.0,0.02,0.88,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.05
+uz1bqc,2022,Dont know if its the right place but should i get it for 70$?,7_investment_advice,7_investment_advice,0.75,yes,,market,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.75,0.1,0.0,0.0,0.0,0.0,0.05
+91g12r,2018,Noob question from a noob collector-,4_card_value,13_collecting_practice,0.65,no,,collecting,,no,0.0,0.15,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.05,0.65
+1w9rlja,2026,Is this card damaged?,5_card_grading,5_card_grading,0.35,yes,,collecting,,yes,0.0,0.0,0.1,0.15,0.35,0.05,0.0,0.0,0.0,0.0,0.3,0.0,0.05
+9suz8l,2018,Best place/site to buy bulk packs and boxes?,8_platform_marketplace,8_platform_marketplace,0.92,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.92,0.05,0.01,0.0,0.0,0.02
+kvscl3,2021,Darkness Ablaze ETB,3_card_set_knowledge,3_card_set_knowledge,0.45,yes,,market,,no,0.0,0.0,0.45,0.0,0.0,0.0,0.1,0.1,0.35,0.0,0.0,0.0,0.0
+b9l491,2019,"I’m new to pokemontcg, I got some cards and would like to know places to trade.",8_platform_marketplace,8_platform_marketplace,0.8,yes,,market,,no,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.8,0.05,0.0,0.0,0.0,0.1
+1nfvttc,2025,Childhood cards advice,7_investment_advice,7_investment_advice,0.78,yes,,market,,no,0.0,0.0,0.0,0.12,0.0,0.0,0.78,0.04,0.0,0.0,0.0,0.0,0.06
+jxapi8,2020,How do I know if Pokemon Center canceled my order?,8_platform_marketplace,8_platform_marketplace,1.0,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+f5xdkj,2020,How useful is this deck? (Newbie),1_deck_strategy,1_deck_strategy,0.86,yes,,gameplay,,no,0.86,0.08,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+1lnstgd,2025,Did I pull anything?,3_card_set_knowledge,4_card_value,0.45,no,,market,,no,0.05,0.05,0.15,0.45,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.05,0.2
+15yfkz4,2023,Help please,4_card_value,4_card_value,0.55,yes,,market,,no,0.0,0.0,0.05,0.55,0.0,0.0,0.0,0.3,0.0,0.0,0.0,0.0,0.1
+1iofil8,2025,Recomendations for Grading cards uk?,5_card_grading,5_card_grading,0.94,yes,,collecting,,no,0.0,0.0,0.0,0.02,0.94,0.0,0.0,0.03,0.0,0.0,0.01,0.0,0.0
+57jq1b,2016,"New to game, deck building advice?",1_deck_strategy,1_deck_strategy,0.8,yes,,gameplay,,no,0.8,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1u8zpym,2026,Zoroark cards,3_card_set_knowledge,3_card_set_knowledge,0.45,yes,,collecting,,no,0.05,0.0,0.45,0.05,0.02,0.03,0.02,0.01,0.01,0.0,0.0,0.1,0.25
+ucsyhd,2022,Uncasing PSA cards,11_card_physical_care,5_card_grading,0.78,no,,collecting,,no,0.0,0.0,0.0,0.0,0.78,0.0,0.0,0.0,0.0,0.0,0.22,0.0,0.0
+1fe95vi,2024,How is that possibile? Is it rare? ,3_card_set_knowledge,3_card_set_knowledge,0.75,yes,,collecting,,no,0.0,0.0,0.75,0.05,0.0,0.15,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+16vfyo0,2023,What are the chance TPC didn’t load up all the Van Gone inventory at once?,10_reseller_scalper,9_market_conditions,0.82,no,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.82,0.15,0.0,0.0,0.03
+6obabq,2017,Fake cards or just another magazine set card?,6_card_authenticity,6_card_authenticity,0.88,yes,,collecting,,no,0.0,0.0,0.12,0.0,0.0,0.88,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1jxb2lm,2025,Went through childhood collection,5_card_grading,5_card_grading,0.5,yes,,market,,no,0.0,0.0,0.0,0.1,0.5,0.0,0.0,0.4,0.0,0.0,0.0,0.0,0.0
+154sy5u,2023,Dark Phantasma Booster Box guarantee?,3_card_set_knowledge,3_card_set_knowledge,0.96,yes,,collecting,,no,0.0,0.0,0.96,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04
+19c829s,2024,Southeast Card Shop Recommendations,8_platform_marketplace,8_platform_marketplace,0.95,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,0.05,0.0,0.0,0.0,0.0
+uun5pc,2022,Pre Release Astral Radiance Magnetzone deck expansion ideas?,1_deck_strategy,1_deck_strategy,0.9,yes,,gameplay,,no,0.9,0.05,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+ujt2kd,2022,I have this card and I don't know if it's real or fake. I have searched the web ,6_card_authenticity,6_card_authenticity,1.0,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1vb7rpx,2026,Binder at a thrift store,7_investment_advice,4_card_value,0.42,no,,market,,no,0.0,0.0,0.08,0.42,0.02,0.03,0.22,0.05,0.02,0.0,0.06,0.0,0.1
+1vrbupm,2026,Nephew getting into Pokémon,7_investment_advice,13_collecting_practice,0.45,no,,collecting,,no,0.15,0.2,0.05,0.0,0.0,0.0,0.1,0.05,0.0,0.0,0.0,0.0,0.45
+1j1zqdg,2025,What is this? Is it real?,6_card_authenticity,6_card_authenticity,0.7,yes,,collecting,,no,0.0,0.0,0.25,0.0,0.0,0.7,0.0,0.0,0.0,0.0,0.0,0.05,0.0
+16xet2b,2023,Help deciding which to grade (if any),5_card_grading,5_card_grading,0.75,yes,,collecting,,no,0.0,0.0,0.0,0.05,0.75,0.0,0.15,0.0,0.0,0.0,0.0,0.0,0.05
+x3dy3f,2022,Best Place to Buy Pokemon TCG Singlets?,8_platform_marketplace,8_platform_marketplace,0.7,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.05,0.15,0.7,0.0,0.0,0.0,0.0,0.1
+a4sbma,2018,What are your thoughts on the new FA Stadium in Tag Bolt?,12_card_aesthetics,1_deck_strategy,0.7,no,,gameplay,,no,0.7,0.05,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.05
+1u96zo8,2026,Mewtwo 73/78 S&M Hold or Sell,7_investment_advice,7_investment_advice,0.9,yes,,market,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.9,0.0,0.0,0.0,0.0,0.0,0.0
+1mey9nz,2025,card shop re packing items?,8_platform_marketplace,6_card_authenticity,0.5,no,,market,,no,0.0,0.0,0.05,0.0,0.0,0.5,0.0,0.2,0.0,0.2,0.0,0.0,0.05
+a8wfaz,2018,What’s a good site for checking card prices?,8_platform_marketplace,8_platform_marketplace,0.7,yes,,market,,no,0.0,0.0,0.0,0.2,0.0,0.0,0.0,0.7,0.1,0.0,0.0,0.0,0.0
+14dehbk,2023,Pokeinvesting in a nutshell,7_investment_advice,9_market_conditions,0.6,no,,market,,no,0.0,0.0,0.0,0.05,0.0,0.0,0.35,0.0,0.6,0.0,0.0,0.0,0.0
+10tho2j,2023,"What’s your Pokémon TCG collection method? Do you collect by artist, Pokémon, se",13_collecting_practice,13_collecting_practice,0.9,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1,0.9
+14q1cvg,2023,"Hello, new to TCG",1_deck_strategy,1_deck_strategy,0.55,yes,,gameplay,,no,0.55,0.05,0.0,0.0,0.0,0.0,0.2,0.2,0.0,0.0,0.0,0.0,0.0
+1ue1rih,2026,Can someone educate me as to why this Emilia is in the $50s?,4_card_value,4_card_value,0.78,yes,,market,,no,0.0,0.0,0.05,0.78,0.0,0.0,0.02,0.0,0.12,0.0,0.0,0.03,0.0
+44noyy,2016,Recommendation on what to buy.,7_investment_advice,7_investment_advice,0.35,yes,,unclear,,yes,0.25,0.02,0.05,0.05,0.02,0.02,0.35,0.08,0.05,0.02,0.02,0.02,0.05
+ja8d88,2020,Is it rare and real,6_card_authenticity,6_card_authenticity,0.55,yes,,collecting,,no,0.0,0.0,0.3,0.15,0.0,0.55,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+9wvoey,2018,"So, I found 1300 of my old cards while moving my Mother. Trying to sell them, do",7_investment_advice,7_investment_advice,0.45,yes,,market,,no,0.0,0.0,0.0,0.15,0.05,0.0,0.45,0.3,0.05,0.0,0.0,0.0,0.0
+zvt6vb,2022,New to collecting with my boy. Is this a good pricing? Found on amazon,4_card_value,7_investment_advice,0.55,no,,market,,no,0.0,0.0,0.0,0.15,0.0,0.0,0.55,0.2,0.0,0.0,0.0,0.0,0.1
+1ht95rm,2025,Y’all inspired me to dig out my attempt to collect all 151,4_card_value,13_collecting_practice,0.74,no,,collecting,,no,0.0,0.0,0.08,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.74
+1c0u50z,2024,PSA issues ,5_card_grading,5_card_grading,0.35,yes,,market,,yes,0.0,0.0,0.0,0.2,0.35,0.0,0.0,0.35,0.0,0.0,0.05,0.0,0.05
+1tfa278,2026,"Am I a scalper to you, based on my actions? Looking for honest thoughts and an o",10_reseller_scalper,10_reseller_scalper,0.9,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.9,0.0,0.0,0.05
+s4fy2s,2022,Should I send this in to get graded it's a little off cent but could be a near m,5_card_grading,5_card_grading,0.95,yes,,collecting,,no,0.0,0.0,0.0,0.03,0.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02
+ko87go,2021,Anyone else display there Jumbo Cards like this?,13_collecting_practice,13_collecting_practice,0.75,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.1,0.75
+7rlwcy,2018,Where can i buy the Pokemon Center promos?,8_platform_marketplace,8_platform_marketplace,0.92,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.92,0.02,0.0,0.0,0.0,0.03
+e2jq52,2019,Are cards like this worth anything? I got a number of them like this from dollar,4_card_value,4_card_value,0.85,yes,,market,,no,0.0,0.0,0.05,0.85,0.0,0.08,0.0,0.0,0.0,0.0,0.0,0.0,0.02
+6nnqx8,2017,"New to the TCG, rarity question",3_card_set_knowledge,3_card_set_knowledge,0.7,yes,,collecting,,no,0.0,0.2,0.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1
+1je08jg,2025,newbie needs advice,7_investment_advice,7_investment_advice,0.64,yes,,market,,no,0.0,0.0,0.0,0.18,0.0,0.0,0.64,0.0,0.08,0.0,0.0,0.0,0.1
+qz6mzj,2021,Are these good cards?,3_card_set_knowledge,4_card_value,0.45,no,,market,,no,0.05,0.0,0.2,0.45,0.1,0.15,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+17z9snu,2023,Is PSA not grading the English 151 set?,5_card_grading,5_card_grading,0.55,yes,,market,,no,0.0,0.0,0.05,0.0,0.55,0.0,0.0,0.0,0.35,0.0,0.0,0.0,0.05
+10zypo7,2023,Do you think Pokémon chase cards will be unattainable in the future?,9_market_conditions,9_market_conditions,0.85,yes,,market,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.05,0.0,0.85,0.0,0.0,0.0,0.0
+t90oaj,2022,I'm sure this has been posted before but cool how they go together,12_card_aesthetics,12_card_aesthetics,0.85,yes,,collecting,,no,0.05,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.85,0.05
+4uubov,2016,Need help with looking for the value of a card.,4_card_value,4_card_value,0.9,yes,,market,,no,0.0,0.0,0.1,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1sn8gzt,2026,Any advice on where to get one of these?,8_platform_marketplace,8_platform_marketplace,0.85,yes,,market,,no,0.0,0.0,0.03,0.05,0.0,0.0,0.07,0.85,0.0,0.0,0.0,0.0,0.0
+6ywsqu,2017,GX: Noivern or Vikavolt?,1_deck_strategy,1_deck_strategy,0.72,yes,,gameplay,,no,0.72,0.08,0.12,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03,0.0
+rpp5jt,2021,Japanese suppliers,8_platform_marketplace,8_platform_marketplace,0.88,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.88,0.07,0.0,0.0,0.0,0.0
+dee6v5,2019,Theme decks arriving in mail soon - a question to you,13_collecting_practice,2_game_rules,0.3,no,,unclear,,yes,0.0,0.3,0.15,0.05,0.0,0.0,0.15,0.1,0.0,0.0,0.05,0.0,0.2
+1ikgwdk,2025,How and why?,4_card_value,4_card_value,0.62,yes,,market,,no,0.0,0.0,0.18,0.62,0.0,0.0,0.0,0.0,0.12,0.0,0.0,0.0,0.08
+jwrxm9,2020,Anime and games,13_collecting_practice,13_collecting_practice,0.9,yes,,collecting,,no,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.9
+l663zf,2021,Why is this so cheap ?,4_card_value,4_card_value,0.5,yes,,market,,no,0.0,0.0,0.05,0.5,0.0,0.05,0.05,0.05,0.25,0.0,0.0,0.0,0.05
+1s418sq,2026,Grading service,5_card_grading,5_card_grading,0.85,yes,,collecting,,no,0.0,0.0,0.03,0.07,0.85,0.02,0.02,0.0,0.0,0.0,0.0,0.0,0.01
+j3ggfn,2020,Large grading submission choice,5_card_grading,5_card_grading,0.88,yes,,collecting,,no,0.0,0.0,0.0,0.04,0.88,0.0,0.0,0.0,0.04,0.0,0.0,0.0,0.04
+12m0iuw,2023,Samurott Appreciation,12_card_aesthetics,12_card_aesthetics,0.9,yes,,collecting,,no,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,0.0
+7dp91q,2017,"What set, currently in rotation, is most profitable?",4_card_value,7_investment_advice,0.65,no,,market,,no,0.0,0.0,0.05,0.1,0.0,0.0,0.65,0.0,0.2,0.0,0.0,0.0,0.0
+79jg6o,2017,Bulk Containers,7_investment_advice,13_collecting_practice,0.6,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4,0.0,0.6
+10zudzy,2023,best place to submit bulk for new(ish) product?,8_platform_marketplace,8_platform_marketplace,0.45,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.45,0.25,0.0,0.0,0.0,0.0
+16fnf9h,2023,Card sleeves,11_card_physical_care,11_card_physical_care,0.85,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.85,0.0,0.1
+w4eq70,2022,Is this card faked or is it a misprint?,6_card_authenticity,6_card_authenticity,0.55,yes,,collecting,,no,0.0,0.0,0.45,0.0,0.0,0.55,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+pn6kuj,2021,Anyone else ever open a pack like this without the wrapper?,6_card_authenticity,6_card_authenticity,0.52,yes,,market,,no,0.0,0.0,0.08,0.0,0.0,0.52,0.0,0.12,0.05,0.18,0.05,0.0,0.0
+8rgkaz,2018,What are the best currently available packs for pulling valuable cards?,7_investment_advice,7_investment_advice,0.62,yes,,market,,no,0.0,0.0,0.18,0.07,0.0,0.0,0.62,0.05,0.08,0.0,0.0,0.0,0.0
+1h3pz0z,2024,Prismatic evolution pull rates crown zenith 2.0,3_card_set_knowledge,3_card_set_knowledge,0.88,yes,,collecting,,no,0.0,0.0,0.88,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.0,0.0,0.02
+1g3kihb,2024,Is this a good deal? $20/each,7_investment_advice,7_investment_advice,0.85,yes,,market,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.85,0.05,0.0,0.0,0.0,0.0,0.0
+67h9xb,2017,Rules question about Lillie,2_game_rules,2_game_rules,0.95,yes,,gameplay,,no,0.05,0.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+6gh1ep,2017,Repackaged or weighed packs? Bought off of Troll and Toad and not sure if the li,6_card_authenticity,10_reseller_scalper,0.6,no,,market,,no,0.0,0.0,0.0,0.05,0.0,0.25,0.0,0.1,0.0,0.6,0.0,0.0,0.0
+j8usaf,2020,Finally completed the base set holo collection after all these years man this fe,5_card_grading,13_collecting_practice,0.9,no,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.9
+153l8m8,2023,Any decently cheap Groudon cards that'll fit the aesthetic?,12_card_aesthetics,12_card_aesthetics,0.6,yes,,collecting,,no,0.05,0.0,0.05,0.05,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.6,0.15
+byf1ug,2019,What does the number mean?,3_card_set_knowledge,3_card_set_knowledge,0.7,yes,,collecting,,no,0.0,0.15,0.7,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.05
+56ayn4,2016,I'm only interested in certain cards and decks am I better off just buying the s,1_deck_strategy,7_investment_advice,0.6,no,,market,,no,0.05,0.0,0.05,0.05,0.0,0.0,0.6,0.1,0.0,0.0,0.0,0.0,0.15
+ugp8yq,2022,Checkout Issue with Pokemon Center,8_platform_marketplace,8_platform_marketplace,0.95,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,0.05,0.0,0.0,0.0,0.0
+iy06c7,2020,Shinning legends,3_card_set_knowledge,9_market_conditions,0.72,no,,market,,no,0.0,0.0,0.18,0.0,0.0,0.0,0.06,0.0,0.72,0.0,0.0,0.0,0.04
+wu337i,2022,Fake Chinese Booster Boxes (Chinese Language)?,6_card_authenticity,6_card_authenticity,0.9,yes,,collecting,,no,0.0,0.0,0.1,0.0,0.0,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+7gkjyi,2017,With all the sales...,4_card_value,9_market_conditions,0.35,no,,market,,yes,0.0,0.0,0.0,0.1,0.0,0.0,0.25,0.2,0.35,0.05,0.0,0.0,0.05
+1loe60b,2025,PSA slab,6_card_authenticity,6_card_authenticity,0.9,yes,,collecting,,no,0.0,0.0,0.02,0.0,0.06,0.9,0.0,0.0,0.0,0.02,0.0,0.0,0.0
+8gqayt,2018,"Hi guys :) I need your help, a guy is interested to buy these 4 cards for me, ca",7_investment_advice,8_platform_marketplace,0.55,no,,market,,no,0.0,0.0,0.0,0.18,0.0,0.12,0.15,0.55,0.0,0.0,0.0,0.0,0.0
+l933y9,2021,Trouble purchasing cards,8_platform_marketplace,8_platform_marketplace,0.95,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,0.05,0.0,0.0,0.0,0.0
+m0kkis,2021,Sleeves to store cards,11_card_physical_care,11_card_physical_care,0.94,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.94,0.0,0.06
+bosdi8,2019,Where do I start?,1_deck_strategy,2_game_rules,0.45,no,,unclear,,no,0.05,0.45,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.45
+vz9s1n,2022,Do cards go down in time with more of them made overtime?,7_investment_advice,9_market_conditions,0.55,no,,market,,no,0.0,0.0,0.0,0.1,0.05,0.0,0.3,0.0,0.55,0.0,0.0,0.0,0.0
+5g3rue,2016,Deck building help,1_deck_strategy,1_deck_strategy,1.0,yes,,gameplay,,no,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1hydc0w,2025,Future deck opinion,1_deck_strategy,1_deck_strategy,0.95,yes,,gameplay,,no,0.95,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1n414jy,2025,Just found my old cards!,3_card_set_knowledge,13_collecting_practice,0.4,no,,collecting,,no,0.0,0.0,0.25,0.3,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.4
+mtlqxx,2021,Any love for Prime cards? Been a collector on & off since 1999 & pulled majority,13_collecting_practice,12_card_aesthetics,0.4,no,,collecting,,no,0.0,0.0,0.15,0.05,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.4,0.35
+jbytc3,2020,European TCG players and collectors: have you bought from Collector's Cache (or ,8_platform_marketplace,8_platform_marketplace,0.9,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.9,0.05,0.0,0.0,0.0,0.0
+czdz0j,2019,need idea for best/favorite sun&moon cards,13_collecting_practice,13_collecting_practice,0.4,yes,,collecting,,no,0.1,0.0,0.15,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.4
+1gutdar,2024,Sent this for grading a while back but have questions. ,5_card_grading,5_card_grading,0.9,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.9,0.0,0.0,0.0,0.0,0.0,0.08,0.0,0.02
+1kf9p35,2025,"""Pokeball"" on cosmos holo?",4_card_value,3_card_set_knowledge,0.78,no,,collecting,,no,0.0,0.0,0.78,0.04,0.0,0.14,0.0,0.0,0.0,0.0,0.0,0.04,0.0
+1x7alyl,2026,Any Ideas to fill out this binder theme idea i had?,12_card_aesthetics,13_collecting_practice,0.75,no,,collecting,,no,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.75
+5a4oyu,2016,Magearna's Ability,2_game_rules,2_game_rules,0.65,yes,,gameplay,,no,0.05,0.65,0.25,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+m5c0vd,2021,What is the best new pack that would be good for an old collector getting back i,13_collecting_practice,13_collecting_practice,0.55,yes,,collecting,,no,0.0,0.0,0.04,0.03,0.0,0.0,0.1,0.2,0.05,0.0,0.0,0.03,0.55
+1lqmfr9,2025,Japanese promo card revealed for BB&WF international set?,3_card_set_knowledge,3_card_set_knowledge,0.95,yes,,collecting,,no,0.0,0.0,0.95,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0
+1622sw3,2023,Beginning my TCG Journey! (help?),12_card_aesthetics,13_collecting_practice,0.4,no,,collecting,,no,0.0,0.03,0.0,0.12,0.0,0.0,0.05,0.15,0.0,0.0,0.0,0.25,0.4
+vnunys,2022,Does anyone know more about these? I only know the names,3_card_set_knowledge,3_card_set_knowledge,0.8,yes,,collecting,,no,0.0,0.0,0.8,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1
+1bco1w6,2024,Every Shinji Kanda card!,12_card_aesthetics,12_card_aesthetics,0.9,yes,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,0.05
+1guc4wx,2024,Advice,1_deck_strategy,2_game_rules,0.55,no,,gameplay,,no,0.25,0.55,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.05,0.0,0.05
+9rz6zk,2018,Is this card fake?,6_card_authenticity,6_card_authenticity,1.0,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+o0nvje,2021,I've opened over 150 packs of SF and no zard to be found. Snag an impulsive box ,7_investment_advice,7_investment_advice,0.6,yes,,market,,no,0.0,0.0,0.07,0.04,0.0,0.0,0.6,0.04,0.07,0.0,0.0,0.03,0.15
+bvkbc5,2019,Question about 2019 Pokémon North America International Championships,2_game_rules,2_game_rules,0.55,yes,,gameplay,,no,0.15,0.55,0.2,0.0,0.0,0.0,0.0,0.05,0.05,0.0,0.0,0.0,0.0
+1h5705e,2024,Should I get this graded?,5_card_grading,5_card_grading,0.95,yes,,collecting,,no,0.0,0.0,0.0,0.03,0.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.02
+7qbfk6,2018,Set pull rates,3_card_set_knowledge,3_card_set_knowledge,1.0,yes,,collecting,,no,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+hgtltx,2020,Any luck finding Trainer Toolkit on Long Island?,8_platform_marketplace,9_market_conditions,0.7,no,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.7,0.0,0.0,0.0,0.05
+litglc,2021,So this is my first time preordering Pokémon and I’m curious on how it works I p,8_platform_marketplace,8_platform_marketplace,0.65,yes,,market,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.05,0.65,0.0,0.0,0.0,0.0,0.25
+1j3mamy,2025,Surging sparks set list,13_collecting_practice,3_card_set_knowledge,0.75,no,,collecting,,no,0.0,0.0,0.75,0.0,0.0,0.0,0.0,0.03,0.02,0.0,0.0,0.0,0.2
+j29p0c,2020,To open or not??,7_investment_advice,7_investment_advice,0.75,yes,,market,,no,0.0,0.0,0.05,0.15,0.0,0.0,0.75,0.0,0.05,0.0,0.0,0.0,0.0
+6a4psu,2017,Benefits of playing Pokémon TCG,2_game_rules,2_game_rules,0.75,yes,,gameplay,,no,0.1,0.75,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.1
+i4nrkd,2020,Dragapult vs Eternatus,2_game_rules,1_deck_strategy,0.88,no,,gameplay,,no,0.88,0.08,0.04,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+zxlg56,2022,Collecting cards from each set (idea),13_collecting_practice,13_collecting_practice,0.84,yes,,collecting,,no,0.0,0.0,0.07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.05,0.84
+xhncdh,2022,Anyone know where I can get a Mimikyu (or custom print) Card Binder?,13_collecting_practice,8_platform_marketplace,0.6,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.05,0.0,0.1,0.05,0.2
+1qwadcr,2026,Thoughts on sm210?,7_investment_advice,7_investment_advice,0.48,yes,,market,,no,0.0,0.0,0.01,0.08,0.33,0.0,0.48,0.0,0.02,0.0,0.03,0.01,0.04
+56tihy,2016,I have over 23 Generations Elite Trainer 20th Anniversary Box Codes. How much ar,4_card_value,4_card_value,0.9,yes,,market,,no,0.0,0.0,0.0,0.9,0.0,0.0,0.08,0.02,0.0,0.0,0.0,0.0,0.0
+nzijvo,2021,Ordering from PlazaJapan.com in the UK,8_platform_marketplace,8_platform_marketplace,0.9,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,0.05,0.0,0.0,0.0,0.05
+1t1qyls,2026,Any Pokémon nerds know if my lil bros Pokémon cards are any good?,1_deck_strategy,4_card_value,0.65,no,,market,,no,0.05,0.0,0.2,0.65,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.05
+1e6d8ix,2024,Back to play: must have list,1_deck_strategy,1_deck_strategy,0.45,yes,,gameplay,,no,0.45,0.35,0.0,0.0,0.0,0.0,0.15,0.0,0.0,0.0,0.0,0.0,0.05
+1ch39ce,2024,Sorting tool cards,2_game_rules,13_collecting_practice,1.0,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+15sfti9,2023,Getting back into the hobby and have a few questions,13_collecting_practice,7_investment_advice,0.55,no,,market,,no,0.0,0.0,0.0,0.05,0.0,0.0,0.55,0.3,0.05,0.0,0.0,0.0,0.05
+k0o9tp,2020,What happens when your roommate and you get sucked back into collecting. First c,13_collecting_practice,13_collecting_practice,0.85,yes,,collecting,,no,0.0,0.0,0.05,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.85
+van4fd,2022,PSA 10 Graded (1st editions) slabs. Could it be resealed/tempered?,6_card_authenticity,6_card_authenticity,0.75,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.2,0.75,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+twh9z1,2022,Is this a good deck? I just want to know if this is a good single strike deck.,1_deck_strategy,1_deck_strategy,0.9,yes,,gameplay,,no,0.9,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1i3ffbu,2025,Charged twice for pre-ordered ETBs,8_platform_marketplace,8_platform_marketplace,1.0,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+1wkrums,2026,How do you feel about collecting TCG now that it’s blown up?,9_market_conditions,9_market_conditions,0.55,yes,,market,,no,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.55,0.05,0.0,0.0,0.35
+vpfb5t,2022,How you all feelings on the POGO set,13_collecting_practice,3_card_set_knowledge,0.25,no,,collecting,,yes,0.05,0.0,0.25,0.05,0.0,0.0,0.05,0.05,0.15,0.0,0.0,0.15,0.25
+jki6qg,2020,Ummmmmm is it normal to have 6 foil cards????? Did I just get an error pack?,3_card_set_knowledge,3_card_set_knowledge,0.92,yes,,collecting,,no,0.0,0.0,0.92,0.0,0.0,0.06,0.0,0.0,0.02,0.0,0.0,0.0,0.0
+zfx22i,2022,Vaporeon V SWS promo error CGC 8.5,3_card_set_knowledge,3_card_set_knowledge,0.88,yes,,collecting,,no,0.0,0.0,0.88,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.02,0.0
+i1wyxj,2020,Help,8_platform_marketplace,8_platform_marketplace,0.8,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.2,0.0,0.8,0.0,0.0,0.0,0.0,0.0
+7b8h6z,2017,Booster Box For Christmas,7_investment_advice,7_investment_advice,0.35,yes,,market,,yes,0.0,0.0,0.1,0.05,0.0,0.0,0.35,0.2,0.15,0.0,0.0,0.0,0.15
+16y6cap,2023,I finally did it! .. and did you know?,12_card_aesthetics,12_card_aesthetics,0.77,yes,,collecting,,no,0.0,0.0,0.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.77,0.05
+864v3c,2018,Is it possible to weigh guardians rising packs?,10_reseller_scalper,10_reseller_scalper,0.75,yes,,market,,no,0.0,0.0,0.15,0.0,0.0,0.0,0.05,0.0,0.05,0.75,0.0,0.0,0.0
+j5gqwu,2020,Probably my most expensive card that my gf pulled from the first pack she's ever,5_card_grading,4_card_value,0.55,no,,market,,no,0.0,0.0,0.25,0.55,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.05,0.05
+1wxgvlk,2026,Is this considered damaged?,5_card_grading,5_card_grading,0.52,yes,,collecting,,no,0.0,0.0,0.0,0.18,0.52,0.0,0.0,0.0,0.0,0.0,0.18,0.0,0.12
+1b30tar,2024,What is the most interesting card interaction in standard?,1_deck_strategy,1_deck_strategy,0.65,yes,,gameplay,,no,0.65,0.3,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1df1x4o,2024,Would This Card be Considered NM,5_card_grading,5_card_grading,0.55,yes,,collecting,,no,0.0,0.0,0.0,0.05,0.55,0.0,0.0,0.25,0.0,0.0,0.1,0.0,0.05
+1vughry,2026,Need Help with Bulbasaur Art for Michi Method,13_collecting_practice,6_card_authenticity,0.5,no,,collecting,,no,0.05,0.02,0.25,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.0,0.08,0.05
+wocu0l,2022,Theme deck cards in tcg live,1_deck_strategy,2_game_rules,0.75,no,,gameplay,,no,0.05,0.75,0.1,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0
+ohffp9,2021,I want to start collecting pokemon cards,13_collecting_practice,8_platform_marketplace,0.42,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.15,0.03,0.42,0.0,0.08,0.0,0.0,0.32
+1ui4vr5,2026,Foreign cards,9_market_conditions,3_card_set_knowledge,0.35,no,,collecting,,yes,0.0,0.05,0.35,0.05,0.0,0.05,0.0,0.15,0.1,0.0,0.0,0.0,0.25
+czmhwp,2019,WTA regarding scoop up block vs recycle energy. If a Pokemon with recycle energy,2_game_rules,2_game_rules,0.85,yes,,gameplay,,no,0.05,0.85,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+7kdvp8,2017,Can someone value this card for me :),4_card_value,4_card_value,0.97,yes,,market,,no,0.0,0.0,0.0,0.97,0.0,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.01
+1kipi6g,2025,Think I should work on getting the cards I don’t have graded? I’m overwhelmed,5_card_grading,5_card_grading,0.6,yes,,collecting,,no,0.0,0.0,0.0,0.05,0.6,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.25
+1q0iq6u,2025,Here's your sign to start a binder of your favorite Pokémon,13_collecting_practice,13_collecting_practice,0.8,yes,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.8
+rxwrgz,2022,OFFICIAL Card list for Celebrations??,3_card_set_knowledge,3_card_set_knowledge,0.7,yes,,collecting,,no,0.0,0.0,0.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3
+1870agg,2023,"Factory Damage, what happened?",3_card_set_knowledge,2_game_rules,0.45,no,,gameplay,,no,0.0,0.45,0.45,0.0,0.0,0.03,0.0,0.0,0.0,0.0,0.07,0.0,0.0
+15q43on,2023,For a bit on context read the description,4_card_value,4_card_value,0.85,yes,,market,,no,0.0,0.0,0.0,0.85,0.0,0.0,0.05,0.0,0.1,0.0,0.0,0.0,0.0
+oxae9m,2021,Which do you pick?,7_investment_advice,1_deck_strategy,0.25,no,,unclear,,yes,0.25,0.05,0.1,0.05,0.0,0.0,0.1,0.05,0.05,0.0,0.0,0.15,0.2
+7yhj24,2018,How are ebay bundles so cheap vs retail?,8_platform_marketplace,9_market_conditions,0.52,no,,market,,no,0.0,0.0,0.0,0.08,0.0,0.0,0.0,0.27,0.52,0.13,0.0,0.0,0.0
+1omc94j,2025,What final card do you reckon fits this page?,12_card_aesthetics,13_collecting_practice,0.7,no,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.25,0.7
+16pavd4,2023,"Pokémon TCG: Scarlet & Violet—151 Elite Trainer Box, I’m assuming it doesn’t gua",3_card_set_knowledge,3_card_set_knowledge,0.75,yes,,collecting,,no,0.0,0.0,0.75,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.2
+1lwflb1,2025,Do you think someone would trade me a pikachu SIR from surging for my Obsidian B,7_investment_advice,7_investment_advice,0.5,yes,,market,,no,0.0,0.0,0.0,0.25,0.0,0.0,0.5,0.05,0.0,0.0,0.05,0.0,0.15
+msew32,2021,Are these cards fake? (I know they got creased cause of the package delivery and,6_card_authenticity,6_card_authenticity,0.94,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.94,0.0,0.0,0.0,0.0,0.04,0.0,0.02
+1i545p1,2025,How many languages are cards printed in?,3_card_set_knowledge,3_card_set_knowledge,0.85,yes,,collecting,,no,0.0,0.0,0.85,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15
+ndqfh9,2021,Where should I buy Pokémon cards?,8_platform_marketplace,8_platform_marketplace,0.7,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.7,0.3,0.0,0.0,0.0,0.0
+11nxe7a,2023,Am I a picky buyer or is possibly requesting a return/refund justifiable? (Read ,8_platform_marketplace,8_platform_marketplace,0.85,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.85,0.0,0.08,0.0,0.0,0.02
+64y9bd,2017,Pokemon TCG sets symbols in SVG,3_card_set_knowledge,3_card_set_knowledge,0.65,yes,,collecting,,no,0.0,0.0,0.65,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.1,0.2
+j47ia7,2020,Not exactly shiny Zard’ but I still treasure it. What do you think?,12_card_aesthetics,12_card_aesthetics,0.45,yes,,collecting,,no,0.0,0.0,0.1,0.2,0.05,0.05,0.05,0.0,0.0,0.0,0.05,0.45,0.05
+4t2x9x,2016,Trainer Kit vs Theme Deck,1_deck_strategy,1_deck_strategy,0.55,yes,,gameplay,,no,0.55,0.25,0.05,0.0,0.0,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.05
+1qsinev,2026,"Canadian collectors, what sites do you use for preorders?",8_platform_marketplace,8_platform_marketplace,0.78,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.78,0.08,0.0,0.0,0.0,0.14
+106epfp,2023,Is it a good idea to pre-order the Crown Zenith Pokémon Center trainer box ?,7_investment_advice,7_investment_advice,0.82,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.82,0.12,0.02,0.01,0.01,0.01,0.0
+1fq19w4,2024,Saw This At My Dollar General,4_card_value,7_investment_advice,0.45,no,,market,,no,0.0,0.0,0.3,0.15,0.0,0.0,0.45,0.05,0.05,0.0,0.0,0.0,0.0
+1jick64,2025,What is the worst Pokémon card art of all time? 🎨,12_card_aesthetics,12_card_aesthetics,1.0,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+1934g1c,2024,Got a bunch of cards that I thought were legit. But there are a few with darker ,6_card_authenticity,6_card_authenticity,0.75,yes,,collecting,,no,0.0,0.0,0.1,0.05,0.05,0.75,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1buav4r,2024,About to spend $50-$100 on cards. Need suggestions on what i should get. ,7_investment_advice,7_investment_advice,0.57,yes,,market,,no,0.0,0.0,0.0,0.18,0.0,0.0,0.57,0.15,0.05,0.0,0.0,0.05,0.0
+kmtmie,2020,I just realized the Poké Ball on the back of cards has its button on the wrong s,12_card_aesthetics,12_card_aesthetics,0.65,yes,,collecting,,no,0.0,0.0,0.35,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.65,0.0
+p3chgl,2021,Is this real or fake? Received in a trade.,6_card_authenticity,6_card_authenticity,0.96,yes,,collecting,,no,0.0,0.0,0.02,0.0,0.0,0.96,0.0,0.02,0.0,0.0,0.0,0.0,0.0
+1835m3o,2023,Weird Lines?,3_card_set_knowledge,6_card_authenticity,0.5,no,,collecting,,no,0.0,0.0,0.35,0.0,0.05,0.5,0.0,0.0,0.0,0.0,0.1,0.0,0.0
+1jfsmz8,2025,Thoughts on Booster Pull Rates,3_card_set_knowledge,3_card_set_knowledge,0.45,yes,,market,,no,0.0,0.0,0.45,0.0,0.0,0.0,0.0,0.0,0.45,0.0,0.0,0.0,0.1
+7qv4ct,2018,Best budget competitive decks for standers format.,1_deck_strategy,1_deck_strategy,0.9,yes,,gameplay,,no,0.9,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+cacrgi,2019,What is the purpose of this thing?,2_game_rules,2_game_rules,0.4,yes,,unclear,,no,0.08,0.4,0.25,0.03,0.01,0.02,0.02,0.02,0.0,0.0,0.05,0.05,0.07
+jtxnww,2020,Is it normal for some packs' flaps to be stuck down like this while others are l,3_card_set_knowledge,6_card_authenticity,0.55,no,,collecting,,no,0.0,0.0,0.25,0.0,0.0,0.55,0.0,0.05,0.0,0.08,0.07,0.0,0.0
+1u6400l,2026,"Would it be smarter to open my packs, sell them, or put them away for a while?",7_investment_advice,7_investment_advice,1.0,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+1cgqbl3,2024,"Is there any value to those cards still? I have a bunch of them lying around, so",4_card_value,4_card_value,0.85,yes,,market,,no,0.0,0.0,0.05,0.85,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.05
+173hyig,2023,Pokemon card pokedex,13_collecting_practice,13_collecting_practice,0.7,yes,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.1,0.15,0.0,0.0,0.0,0.0,0.7
+1glfemg,2024,Inactive during battle games,2_game_rules,2_game_rules,0.7,yes,,gameplay,,no,0.0,0.7,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3
+6jqemr,2017,Ideas for storing things in ETB box,11_card_physical_care,13_collecting_practice,0.85,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.0,0.85
+owqdc0,2021,Where to sell bulk played cards?,8_platform_marketplace,8_platform_marketplace,1.0,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+1jn56cx,2025,Which set was the last to have a holo rare as the big pull of a pack?,3_card_set_knowledge,3_card_set_knowledge,0.9,yes,,collecting,,no,0.0,0.0,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1
+lqwfyp,2021,SAME SET DIFFERENT HOLO CHARIZARD?,3_card_set_knowledge,3_card_set_knowledge,0.68,yes,,collecting,,no,0.0,0.0,0.68,0.22,0.0,0.03,0.0,0.02,0.0,0.0,0.0,0.03,0.02
+1gozcjg,2024,How did he get that icon?,3_card_set_knowledge,3_card_set_knowledge,0.5,yes,,collecting,,no,0.0,0.0,0.5,0.0,0.0,0.0,0.0,0.15,0.1,0.0,0.0,0.05,0.2
+9yc3sa,2018,I’m looking for sealed diamond and pearl series packs and sealed heart gold soul,7_investment_advice,8_platform_marketplace,0.65,no,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.65,0.15,0.0,0.0,0.0,0.15
+11mwp9p,2023,Where does everyone buy their TCG products?,8_platform_marketplace,8_platform_marketplace,0.55,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.12,0.0,0.55,0.08,0.0,0.07,0.0,0.18
+1s32494,2026,New to Collecting,13_collecting_practice,13_collecting_practice,0.88,yes,,collecting,,no,0.0,0.02,0.05,0.01,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.0,0.88
+1708x6e,2023,Pokemon Japanese 151,4_card_value,7_investment_advice,0.62,no,,market,,no,0.0,0.0,0.02,0.08,0.0,0.0,0.62,0.05,0.18,0.03,0.0,0.0,0.02
+c3o0cz,2019,Just got back into collecting and mostly buy booster packs. I’ve bought one elit,3_card_set_knowledge,13_collecting_practice,0.55,no,,collecting,,no,0.0,0.0,0.04,0.0,0.0,0.0,0.25,0.05,0.08,0.0,0.03,0.0,0.55
+18dxauv,2023,[OC] Results of a poll Pokémon did to find out the most popular Pokémon of each ,3_card_set_knowledge,12_card_aesthetics,0.55,no,,unclear,,no,0.0,0.0,0.15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.55,0.3
+ml92kw,2021,Any tips on singles?,8_platform_marketplace,8_platform_marketplace,0.85,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.85,0.0,0.0,0.0,0.0,0.15
+1tzkrs6,2026,LP OR NM??,5_card_grading,5_card_grading,0.7,yes,,collecting,,no,0.0,0.0,0.05,0.12,0.7,0.0,0.0,0.0,0.0,0.0,0.08,0.0,0.05
+i9qt5l,2020,Custom Raid Bosses,1_deck_strategy,2_game_rules,0.8,no,,gameplay,,no,0.1,0.8,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+4w6sa1,2016,List of valuable non-holos?,3_card_set_knowledge,4_card_value,0.63,no,,market,,no,0.0,0.0,0.12,0.63,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.2
+w0pkf6,2022,What will be fun to open in the future?,3_card_set_knowledge,7_investment_advice,0.45,no,,collecting,,no,0.0,0.0,0.12,0.0,0.0,0.0,0.45,0.0,0.03,0.0,0.0,0.05,0.35
+1ksu43z,2025,The Most Graded Pokémon of All Time – 2025 Edition,5_card_grading,5_card_grading,0.7,yes,,collecting,,no,0.0,0.0,0.1,0.05,0.7,0.0,0.0,0.0,0.15,0.0,0.0,0.0,0.0
+cv0ri8,2019,2v2 ruleset ideas,2_game_rules,2_game_rules,0.8,yes,,gameplay,,no,0.15,0.8,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.03
+1uey6sl,2026,I love Baxcalibur. But what do you all think of this art style for the chillyzil,12_card_aesthetics,12_card_aesthetics,0.95,yes,,collecting,,no,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,0.0
+1bay44x,2024,Where to start for a 5 year old?,1_deck_strategy,1_deck_strategy,0.55,yes,,gameplay,,no,0.55,0.3,0.05,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.05
+w4qi1i,2022,"As a new collector I have a few questions about buying retro cards, or any cards",6_card_authenticity,6_card_authenticity,0.45,yes,,collecting,,no,0.0,0.0,0.05,0.05,0.0,0.45,0.05,0.3,0.0,0.0,0.0,0.0,0.1
+w52zdh,2022,Hi there - I'm looking to get back into the TCG after a 7-year break. I have som,2_game_rules,1_deck_strategy,0.6,no,,gameplay,,no,0.6,0.35,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0
+ualop3,2022,Does anybody know of any places in Utah that can take bulk Pokémon cards and exc,8_platform_marketplace,8_platform_marketplace,0.85,yes,,market,,no,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.85,0.05,0.0,0.0,0.0,0.0
+18hwnjd,2023,Pokemon Movie Cards,4_card_value,4_card_value,0.8,yes,,market,,no,0.0,0.0,0.05,0.8,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+1w46xeg,2026,Did i get a bad deal?,7_investment_advice,7_investment_advice,0.45,yes,,market,,no,0.0,0.0,0.02,0.35,0.0,0.02,0.45,0.1,0.04,0.01,0.0,0.0,0.01
+1u1t7tu,2026,i'm trying to make a deoxys deck (from chaos rising)- any tips of how i'd make t,1_deck_strategy,1_deck_strategy,1.0,yes,,gameplay,,no,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+jcpj64,2020,"I'm new, where would I start?",13_collecting_practice,13_collecting_practice,0.35,yes,,collecting,,yes,0.0,0.0,0.0,0.1,0.15,0.0,0.3,0.03,0.0,0.0,0.07,0.0,0.35
+lir5df,2021,If anyone can help if these recent cards I purchased are legit?,6_card_authenticity,6_card_authenticity,1.0,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+i9dznu,2020,Does this card hold any value?,4_card_value,4_card_value,0.95,yes,,market,,no,0.0,0.0,0.05,0.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+12tf9rm,2023,What should I do with these (I want to buy two more good idea?),7_investment_advice,7_investment_advice,0.55,yes,,market,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.55,0.15,0.05,0.0,0.0,0.0,0.1
+5b8i3z,2016,Fake Reshiram EX Promo?,6_card_authenticity,6_card_authenticity,0.9,yes,,collecting,,no,0.0,0.0,0.1,0.0,0.0,0.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1504l64,2023,"No electricity in house from storm, it’s very humid in house",11_card_physical_care,11_card_physical_care,0.97,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.97,0.0,0.03
+cl7ytw,2019,Meta question,1_deck_strategy,1_deck_strategy,0.45,yes,,gameplay,,no,0.45,0.2,0.1,0.05,0.0,0.0,0.05,0.03,0.07,0.0,0.0,0.0,0.05
+191m8pu,2024,Anyone know who this is in the top right hand corner of Grusha??,3_card_set_knowledge,12_card_aesthetics,0.6,no,,collecting,,no,0.0,0.0,0.4,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.6,0.0
+1hglbvx,2024,"should i grade this misprint? if so, where? (it’s not upside down)",5_card_grading,5_card_grading,0.82,yes,,collecting,,no,0.0,0.0,0.1,0.0,0.82,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+1q6whkb,2026,Crack it or keep it graded?,7_investment_advice,7_investment_advice,0.6,yes,,market,,no,0.0,0.0,0.0,0.0,0.3,0.0,0.6,0.0,0.0,0.0,0.1,0.0,0.0
+1s6f7wc,2026,Prismatic SPC -trades,7_investment_advice,7_investment_advice,0.75,yes,,market,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.75,0.15,0.0,0.0,0.0,0.0,0.0
+1t0wbg1,2026,Is Card Show Etiquette A Thing?,8_platform_marketplace,8_platform_marketplace,0.75,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.75,0.05,0.0,0.0,0.0,0.2
+f4gc1f,2020,Bulk trade in places/stores,8_platform_marketplace,8_platform_marketplace,0.8,yes,,market,,no,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.8,0.1,0.0,0.0,0.0,0.05
+1ch87x0,2024,What are the best packs to pull lapras cards? ,3_card_set_knowledge,3_card_set_knowledge,0.35,yes,,collecting,,yes,0.0,0.0,0.35,0.0,0.0,0.0,0.15,0.05,0.0,0.0,0.0,0.05,0.35
+1vyw329,2026,Pokemon Switzerland,8_platform_marketplace,9_market_conditions,0.4,no,,market,,no,0.0,0.03,0.07,0.05,0.0,0.0,0.05,0.3,0.4,0.05,0.0,0.0,0.05
+1h7itvf,2024,Vending Machine dispensing single cards?,8_platform_marketplace,8_platform_marketplace,0.55,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.08,0.55,0.32,0.0,0.0,0.0,0.05
+wxcsag,2022,What Grade would be given if I submitted to Ace or CGC soon,5_card_grading,5_card_grading,0.8,yes,,collecting,,no,0.0,0.0,0.0,0.05,0.8,0.0,0.15,0.0,0.0,0.0,0.0,0.0,0.0
+x1hv94,2022,The new/returning EX cards.. pale in comparison to iconic cards like this one. C,12_card_aesthetics,12_card_aesthetics,0.75,yes,,collecting,,no,0.0,0.0,0.15,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.75,0.1
+129jn00,2023,Side loader binders,11_card_physical_care,11_card_physical_care,0.95,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.95,0.0,0.05
+1i1pjk1,2025,"Card binders, sleeves, and inner sleeves? To topload or not to topload? ",11_card_physical_care,11_card_physical_care,0.85,yes,,collecting,,no,0.0,0.0,0.03,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.85,0.0,0.12
+1htz9h8,2025,Im sorta re addicted to the cardboard but ive been away for a while,7_investment_advice,7_investment_advice,0.55,yes,,market,,no,0.0,0.0,0.25,0.15,0.0,0.0,0.55,0.0,0.0,0.0,0.0,0.05,0.0
+10rrwi3,2023,Is there any App like Collectr for the European Market?,8_platform_marketplace,13_collecting_practice,0.55,no,,collecting,,no,0.0,0.0,0.0,0.1,0.0,0.0,0.0,0.3,0.05,0.0,0.0,0.0,0.55
+1iw15cx,2025,Difference between plasma storm deck exclusives?,3_card_set_knowledge,3_card_set_knowledge,0.85,yes,,collecting,,no,0.0,0.0,0.85,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.07,0.03
+1sf2q1x,2026,Pokemon TCG Live/Pocket question,2_game_rules,8_platform_marketplace,0.62,no,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.08,0.62,0.22,0.0,0.0,0.0,0.08
+g3sv76,2020,Getting back into the TCG to play with my gf’s daughter. Bought a Cosmic Eclipse,3_card_set_knowledge,2_game_rules,0.45,no,,gameplay,,no,0.35,0.45,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.1
+727qmb,2017,Ruling on Magearna EX ability Mystic Heart,2_game_rules,2_game_rules,0.96,yes,,gameplay,,no,0.02,0.96,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1tsb4o5,2026,Does this certificate matter?,4_card_value,5_card_grading,0.6,no,,collecting,,no,0.0,0.0,0.0,0.1,0.6,0.2,0.0,0.0,0.0,0.0,0.0,0.0,0.1
+gnfbt7,2020,Square corners? Anyone else pull a card where the corners weren't rounded lol ju,3_card_set_knowledge,3_card_set_knowledge,0.82,yes,,collecting,,no,0.0,0.0,0.82,0.0,0.0,0.12,0.0,0.0,0.0,0.0,0.0,0.0,0.06
+6xn6c6,2017,What's do you guys believe is the best starter pack available now for someone lo,13_collecting_practice,1_deck_strategy,0.6,no,,gameplay,,no,0.6,0.25,0.0,0.0,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.1
+15ad3jr,2023,“Near Mint” lol,5_card_grading,8_platform_marketplace,0.57,no,,market,,no,0.0,0.0,0.0,0.12,0.08,0.0,0.15,0.57,0.0,0.03,0.0,0.0,0.05
+485srp,2016,favorite supporter/item/stadium/trainer cards,1_deck_strategy,1_deck_strategy,0.55,yes,,gameplay,,no,0.55,0.15,0,0,0,0,0,0,0,0,0,0.15,0.15
+1qp54iq,2026,Custom pocket zipfolio,8_platform_marketplace,11_card_physical_care,0.55,no,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.0,0.0,0.55,0.0,0.3
+n030f8,2021,"Quick Question: Crushing Hammer is standard legal, right?",2_game_rules,2_game_rules,0.85,yes,,gameplay,,no,0.1,0.85,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1kgjheh,2025,What ex battle deck should I buy?,1_deck_strategy,1_deck_strategy,0.7,yes,,gameplay,,no,0.7,0.3,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+ewit5h,2020,Anyone know anything about this card. The back has a World Champions 2018 logo. ,3_card_set_knowledge,3_card_set_knowledge,0.84,yes,,collecting,,no,0.0,0.0,0.84,0.04,0.01,0.06,0.0,0.0,0.0,0.0,0.0,0.02,0.03
+1d79sh9,2024,Looking for reputable vendor,8_platform_marketplace,8_platform_marketplace,0.75,yes,,market,,no,0.0,0.0,0.08,0.0,0.0,0.0,0.17,0.75,0.0,0.0,0.0,0.0,0.0
+1m4d8i9,2025,How does special energy work?,2_game_rules,2_game_rules,1.0,yes,,gameplay,,no,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mpnc55,2021,Has the shortage died down for anyone? I’ve given up on checking stores in my ar,9_market_conditions,9_market_conditions,0.95,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05,0.95,0.0,0.0,0.0,0.0
+1pmjcqp,2025,How to fix?,11_card_physical_care,11_card_physical_care,0.65,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.18,0.07,0.0,0.0,0.65,0.0,0.1
+mrl1v5,2021,Bought a psa 10 but i noticed there is white chip on the top left corner. I thou,5_card_grading,5_card_grading,0.7,yes,,collecting,,no,0.0,0.0,0.0,0.15,0.7,0.0,0.0,0.0,0.0,0.0,0.1,0.0,0.05
+f0zuyi,2020,Just found this while going through some old stuff. Is it worth anything?,4_card_value,4_card_value,0.9,yes,,market,,no,0.0,0.0,0.08,0.9,0.0,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+15fn7ge,2023,"Hey there! First time posting. But i have a ridiculous amount of bulk, roughly 2",7_investment_advice,13_collecting_practice,0.35,no,,market,,yes,0.0,0.0,0.05,0.2,0.0,0.0,0.05,0.25,0.1,0.0,0.0,0.0,0.35
+jwt1ti,2020,would these be worth grading? and how would I grade a card?(psa),5_card_grading,5_card_grading,0.84,yes,,collecting,,no,0.0,0.0,0.0,0.08,0.84,0.0,0.05,0.0,0.0,0.0,0.0,0.0,0.03
+sadyrk,2022,"Need help identifying odd Japanese cards, can’t tell if worth selling or tossing",7_investment_advice,3_card_set_knowledge,0.4,no,,market,,no,0.0,0.0,0.4,0.2,0.0,0.1,0.25,0.0,0.0,0.0,0.0,0.0,0.05
+4922ms,2016,"Haven't played since Phantom Forces, is Bronzong still good?",2_game_rules,1_deck_strategy,0.75,no,,gameplay,,no,0.75,0.15,0.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+mfz8oz,2021,Stores in sarajevo,8_platform_marketplace,8_platform_marketplace,0.92,yes,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.92,0.08,0.0,0.0,0.0,0.0
+8i07ve,2018,Cards As Damage Counters?,2_game_rules,2_game_rules,0.95,yes,,gameplay,,no,0.0,0.95,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.05
+15gj7tf,2023,Anyone else collect E reader cards? Recently got these!,13_collecting_practice,13_collecting_practice,0.55,yes,,collecting,,no,0.0,0.0,0.35,0.02,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.07,0.55
+7ku4us,2017,Tapu Lele promo card legality,2_game_rules,2_game_rules,1.0,yes,,gameplay,,no,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+qvm86t,2021,Sun bleaching cards,11_card_physical_care,11_card_physical_care,0.78,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.78,0.12,0.1
+ffep1k,2020,What are the best sleeves currently?,11_card_physical_care,11_card_physical_care,0.9,yes,,collecting,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9,0.0,0.1
+jkxc4o,2020,How much would you guys say these are worth? (Both from darkness ablaze),4_card_value,4_card_value,1.0,yes,,market,,no,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1emdcbp,2024,Follow up question,1_deck_strategy,7_investment_advice,0.55,no,,market,,no,0.15,0.02,0.03,0.02,0.0,0.0,0.55,0.08,0.0,0.0,0.0,0.0,0.15
+1hcjicu,2024,First time collecting Pokemon TCG,3_card_set_knowledge,3_card_set_knowledge,0.72,yes,,collecting,,no,0.0,0.0,0.72,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.28
+lyr0ll,2021,Bought this for $13 on eBay. You guys ever seen a pack upside down in a blister?,6_card_authenticity,6_card_authenticity,0.65,yes,,market,,no,0.0,0.0,0.2,0.0,0.0,0.65,0.0,0.05,0.0,0.1,0.0,0.0,0.0
+1vz3jvy,2026,Found in a box of yugioh cards.,3_card_set_knowledge,3_card_set_knowledge,0.6,yes,,collecting,,no,0.0,0.0,0.6,0.2,0.0,0.1,0.0,0.0,0.0,0.0,0.0,0.05,0.05
+52nnwq,2016,"Pokemon Deck, would like feedback, thanks",1_deck_strategy,1_deck_strategy,0.95,yes,,gameplay,,no,0.95,0.05,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+1i2ynz6,2025,Can I get this Mew card opening Japanese boosters of the 151 Scarlet and Violet?,3_card_set_knowledge,3_card_set_knowledge,0.82,yes,,collecting,,no,0.0,0.0,0.82,0.0,0.0,0.0,0.0,0.0,0.03,0.0,0.0,0.0,0.15
+k53qz0,2020,I just started playing Pokémon TCG online after redeeming some pack codes and...,2_game_rules,2_game_rules,0.65,yes,,gameplay,,no,0.0,0.65,0.0,0.0,0.0,0.0,0.0,0.0,0.15,0.0,0.0,0.0,0.2
+1k6l7v3,2025,Just a girl starting collecting again!🌺,8_platform_marketplace,13_collecting_practice,0.52,no,,collecting,,no,0.0,0.0,0.08,0.0,0.0,0.0,0.0,0.37,0.0,0.0,0.0,0.03,0.52
+1p98ut3,2025,Help identifying Azelf,4_card_value,4_card_value,0.7,yes,,market,,no,0.0,0.0,0.25,0.7,0.0,0.0,0.0,0.05,0.0,0.0,0.0,0.0,0.0
+1wsqr3k,2026,Ideas for page changes?,13_collecting_practice,13_collecting_practice,0.48,yes,,unclear,,no,0.02,0.02,0.04,0.02,0.02,0.01,0.01,0.03,0.01,0.01,0.05,0.28,0.48
+mdnbqa,2021,Target doing it right!,8_platform_marketplace,10_reseller_scalper,0.6,no,,market,,no,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.3,0.1,0.6,0.0,0.0,0.0
+6u5whi,2017,Minor Question: When did Reverse Holos debut?,3_card_set_knowledge,3_card_set_knowledge,0.96,yes,,collecting,,no,0.0,0.0,0.96,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.04,0.0

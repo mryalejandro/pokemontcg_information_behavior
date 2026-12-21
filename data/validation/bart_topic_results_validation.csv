@@ -1,0 +1,91 @@
+post_id,year,title,llm_top_topic,llm_top_share,llm_orient,low_conf,1_deck_strategy,2_game_rules,3_card_set_knowledge,4_card_value,5_card_grading,6_card_authenticity,7_purchase_worth,8_platform_marketplace,9_market_dynamics,10_reseller_scalper,11_card_physical_care,12_card_art,13_collecting_practice
+4zb4h3,2016,Does anyone know what set is the yellow energy from and where I can buy it?,3_card_set_knowledge,0.64,collecting,no,0.0061,0.0063,0.6384,0.2373,0.0037,0.0181,0.0205,0.0087,0.0139,0.0033,0.0101,0.026,0.0077
+4l3zbi,2016,Is this an ok deck,3_card_set_knowledge,0.68,collecting,no,0.0706,0.0169,0.6834,0.0479,0.0133,0.0326,0.0174,0.0087,0.0205,0.015,0.0156,0.0375,0.0208
+4rj8gi,2016,Is this priced correctly on ebay guys?,4_card_value,0.45,market,no,0.0141,0.0111,0.0934,0.4478,0.0059,0.0443,0.0669,0.0864,0.0899,0.074,0.0137,0.0397,0.0127
+4tbe89,2016,No longer play the TCG and am looking to sell these. Prices?,4_card_value,0.71,market,no,0.0011,0.0042,0.1417,0.711,0.0036,0.0163,0.05,0.0092,0.0281,0.0048,0.0126,0.0152,0.0021
+4g7tno,2016,Seismitoad getting old?,3_card_set_knowledge,0.63,collecting,no,0.0316,0.0605,0.6252,0.0643,0.0104,0.0352,0.0307,0.0104,0.0419,0.0168,0.0201,0.0415,0.0113
+4c55sv,2016,I know nothing about the TCG but i bought some packs recently. Got what I think ,12_card_art,0.42,collecting,no,0.0102,0.0698,0.2472,0.0234,0.005,0.0808,0.0681,0.0102,0.0386,0.0088,0.0122,0.4153,0.0104
+5bi0ec,2016,Upgrading legendary Zapdos deck help,3_card_set_knowledge,0.23,collecting,yes,0.1336,0.0925,0.2312,0.0918,0.0259,0.066,0.0633,0.0241,0.0671,0.0329,0.0632,0.0517,0.0565
+4zewtf,2016,Volcanion/Mega Gardevoir Pin Blister Packs,3_card_set_knowledge,0.48,collecting,no,0.0438,0.0221,0.4779,0.0818,0.0104,0.0488,0.0874,0.0812,0.0458,0.0138,0.0161,0.0621,0.0088
+54dihv,2016,Advantage to buying tins and trainer boxes instead of packs?,4_card_value,0.21,market,yes,0.0195,0.034,0.1826,0.2076,0.0175,0.0288,0.115,0.042,0.104,0.0245,0.1373,0.0511,0.0362
+5a90h3,2016,Evolutions codes,3_card_set_knowledge,0.23,collecting,yes,0.0541,0.1426,0.229,0.0743,0.0353,0.0709,0.049,0.0503,0.1276,0.0401,0.0488,0.049,0.029
+4cbwjw,2016,"Rules Question: Can you retreat a Pokemon, then send it out again?",2_game_rules,0.73,gameplay,no,0.031,0.732,0.0614,0.0302,0.0156,0.0143,0.0141,0.012,0.025,0.0097,0.018,0.0245,0.0123
+58215h,2016,Is the mewtwo on the right a fake or a misprint? please help,6_card_authenticity,0.81,collecting,no,0.0074,0.0069,0.0684,0.0256,0.0028,0.8134,0.0124,0.006,0.0135,0.0059,0.01,0.023,0.0047
+79wpsl,2017,Japanese cards legal?,3_card_set_knowledge,0.67,collecting,no,0.0286,0.0254,0.6701,0.029,0.0046,0.0882,0.0194,0.0085,0.0248,0.0108,0.0083,0.0688,0.0135
+6g8il6,2017,Japanese or English?,3_card_set_knowledge,0.52,collecting,no,0.0177,0.0228,0.5188,0.1493,0.0142,0.0454,0.0249,0.016,0.094,0.0247,0.0227,0.0351,0.0145
+73do0e,2017,How many cards of each do you keep?,3_card_set_knowledge,0.76,collecting,no,0.0092,0.0172,0.7636,0.0267,0.0098,0.0134,0.0366,0.009,0.021,0.009,0.0236,0.0413,0.0195
+6a8cp3,2017,Starting a collection in the uk,13_collecting_practice,0.29,market,yes,0.0061,0.0106,0.1147,0.077,0.0066,0.0589,0.0865,0.2084,0.0428,0.0812,0.0097,0.0101,0.2874
+5z1fug,2017,"Onix- Harden attack. How to ""display"" the prevention of damage?",11_card_physical_care,0.34,collecting,yes,0.0369,0.2892,0.1117,0.0276,0.0139,0.0173,0.0097,0.0087,0.0264,0.0099,0.3392,0.0822,0.0271
+5zlddm,2017,Worst cards in TCG?,3_card_set_knowledge,0.83,collecting,no,0.0465,0.0325,0.8262,0.011,0.007,0.0142,0.0151,0.0049,0.0102,0.0087,0.0087,0.0078,0.0072
+70zans,2017,How to get people to stop weighing packs?,3_card_set_knowledge,0.24,collecting,yes,0.0235,0.0257,0.2376,0.1228,0.0144,0.1172,0.0907,0.0652,0.0694,0.0375,0.0609,0.1054,0.0298
+8ruiyq,2018,We found this weird card in an auction lot of early cards. Wth is it?,3_card_set_knowledge,0.29,collecting,yes,0.0121,0.0265,0.2933,0.2261,0.0104,0.1055,0.0395,0.0262,0.0952,0.0183,0.0264,0.1101,0.0105
+9bod0q,2018,Are there any non-Mewtwo cards that feature Mewtwo besides spirit link and battl,3_card_set_knowledge,0.76,collecting,no,0.0143,0.0302,0.7604,0.0228,0.0075,0.0214,0.0167,0.0085,0.0175,0.0087,0.0145,0.0636,0.0138
+95h632,2018,What are the best forums to discuss on nowadays?,3_card_set_knowledge,0.39,collecting,yes,0.1156,0.0612,0.391,0.0348,0.0232,0.0459,0.0912,0.0304,0.0458,0.022,0.0291,0.0491,0.0609
+8gmf8o,2018,should I try to sell my rainbow rare charizard now or sit on it?,4_card_value,0.64,market,no,0.0087,0.0121,0.1067,0.6378,0.0062,0.0204,0.0533,0.0092,0.0859,0.0112,0.0141,0.0234,0.0109
+7u8zo6,2018,"I have this rare Entei shiny from when i was young, so i'm wondering if anyone c",4_card_value,0.82,market,no,0.0097,0.0053,0.0533,0.8247,0.0043,0.0195,0.0185,0.007,0.0221,0.0028,0.0116,0.0144,0.0067
+94yw4k,2018,New card type idea.,3_card_set_knowledge,0.39,collecting,yes,0.0504,0.2132,0.3865,0.0765,0.0127,0.0431,0.0223,0.0128,0.0375,0.0351,0.0288,0.0555,0.0256
+84kepr,2018,replacement/substitute for Tapu Lele-GX,3_card_set_knowledge,0.56,collecting,no,0.0369,0.0417,0.562,0.0573,0.0109,0.035,0.059,0.0214,0.0329,0.0135,0.0326,0.0731,0.0238
+a2jq2a,2018,Anyone know much about Ludkins?,5_card_grading,0.23,market,yes,0.033,0.0206,0.1827,0.0554,0.2307,0.0712,0.065,0.0551,0.0467,0.038,0.0511,0.1154,0.0351
+89umge,2018,"Cynthia full art, hold or sell?",4_card_value,0.62,market,no,0.0016,0.0059,0.0819,0.6196,0.0038,0.0099,0.0813,0.0043,0.0335,0.0057,0.0137,0.1295,0.0092
+a6lrq5,2018,Duplicate rates in packs?,3_card_set_knowledge,0.5,collecting,no,0.0177,0.0497,0.4993,0.0877,0.0099,0.1149,0.0235,0.0091,0.0954,0.0129,0.0126,0.0542,0.0132
+d46fhy,2019,Where to buy Japanese singles besides eBay?,3_card_set_knowledge,0.47,collecting,no,0.0055,0.0068,0.4705,0.2188,0.0028,0.0119,0.0488,0.1739,0.0231,0.0042,0.0098,0.0187,0.0052
+boq165,2019,High quality scans of cards,12_card_art,0.86,collecting,no,0.0044,0.0064,0.0494,0.0215,0.0031,0.0061,0.0124,0.0112,0.0157,0.0022,0.0029,0.8608,0.0039
+aouil2,2019,Best clear sleeves,3_card_set_knowledge,0.43,collecting,no,0.0183,0.0118,0.4251,0.0517,0.0082,0.0115,0.1334,0.0246,0.0225,0.0068,0.2148,0.0354,0.0358
+bazwei,2019,I’m thinking of buying a Team Up Booster box,3_card_set_knowledge,0.69,collecting,no,0.0125,0.0133,0.6858,0.1211,0.0096,0.0145,0.0533,0.0189,0.0254,0.0073,0.013,0.0123,0.013
+akz36z,2019,"Still getting back into TCG so unsure of values, but i assume getting a Charizar",4_card_value,0.71,market,no,0.0059,0.0187,0.0604,0.7104,0.0026,0.0241,0.0316,0.004,0.1138,0.0046,0.007,0.0073,0.0095
+bilyu9,2019,Dad seeking advice for six year old,13_collecting_practice,0.42,collecting,no,0.0145,0.1198,0.1963,0.0154,0.0019,0.0043,0.1057,0.0029,0.0104,0.0023,0.0994,0.0032,0.424
+cdzumo,2019,"Error Walmart ""Walfart"" packs",3_card_set_knowledge,0.37,collecting,yes,0.0108,0.0145,0.3707,0.0882,0.0084,0.2913,0.0621,0.0296,0.0332,0.0076,0.0386,0.0361,0.0091
+egss16,2019,New player with a couple of questions,2_game_rules,0.37,collecting,yes,0.0518,0.3731,0.3553,0.0223,0.0102,0.0213,0.0354,0.0083,0.0247,0.0129,0.0354,0.0313,0.0181
+js1m3c,2020,Am I able to evolve again or does this count as the evolution for my turn,3_card_set_knowledge,0.23,collecting,yes,0.0667,0.2118,0.226,0.0587,0.0335,0.0702,0.0639,0.0294,0.0652,0.0395,0.0524,0.0515,0.0312
+k6v8wc,2020,"My collection isn't anything too crazy, but it's very special to me. I decided t",12_card_art,0.33,collecting,yes,0.022,0.0262,0.2649,0.0261,0.0232,0.0342,0.0374,0.0249,0.0402,0.0244,0.0689,0.329,0.0788
+jgazjr,2020,Me and my friend can’t figure out how to translate this card. Can anyone help?,3_card_set_knowledge,0.26,collecting,yes,0.0282,0.0524,0.2614,0.0251,0.0218,0.1228,0.0445,0.0322,0.0553,0.0315,0.0765,0.2048,0.0436
+gga9b8,2020,Poll: Which Rebel Clash cards are currently underrated/undervalued?,3_card_set_knowledge,0.46,collecting,no,0.0239,0.033,0.463,0.1922,0.014,0.0365,0.0747,0.0145,0.0944,0.0113,0.0117,0.0221,0.0087
+jlg1ej,2020,Did i payed too much? 48 boosters (24 darkness ablaze and 24 sword and shield re,4_card_value,0.75,market,no,0.0045,0.0043,0.1282,0.7469,0.0019,0.0249,0.0215,0.0039,0.0291,0.0101,0.0047,0.016,0.0042
+faz6ie,2020,Pikarom expanded,3_card_set_knowledge,0.49,collecting,no,0.1221,0.0912,0.4901,0.0386,0.0124,0.0326,0.0418,0.0108,0.0366,0.0152,0.034,0.0485,0.0262
+kkvtwv,2020,Best cards over my Christmas vacation at my parents. Do any seem worthy to get g,3_card_set_knowledge,0.34,collecting,yes,0.0229,0.0277,0.3441,0.0942,0.0318,0.0526,0.0961,0.0261,0.0343,0.0258,0.041,0.0707,0.1327
+kihrrz,2020,Pretty excited. Got this bad boy from an evo etb. I was wondering how it looked ,12_card_art,0.48,collecting,no,0.0343,0.037,0.1209,0.0451,0.0485,0.0492,0.0329,0.0314,0.0334,0.0185,0.0251,0.4847,0.0392
+mouuv7,2021,How rare is a shining fates misprint like this?,6_card_authenticity,0.24,collecting,yes,0.0256,0.0358,0.1302,0.155,0.0177,0.239,0.0353,0.0221,0.0904,0.0371,0.0428,0.1414,0.0278
+oyndyy,2021,Is this pack resealed?,3_card_set_knowledge,0.31,collecting,yes,0.0127,0.0209,0.3101,0.1596,0.0102,0.1306,0.0887,0.0102,0.0539,0.0521,0.1206,0.0198,0.0107
+q4dk3z,2021,Should I open them or leave them sealed? I would like to binder them but I feel ,11_card_physical_care,0.68,collecting,no,0.0104,0.0118,0.0934,0.0275,0.0056,0.0282,0.0571,0.0087,0.0151,0.012,0.6768,0.0232,0.0303
+qy7lu1,2021,Question on Preorder for the PC Brilliant Stars ETB,3_card_set_knowledge,0.41,collecting,no,0.0315,0.0141,0.4073,0.0725,0.0159,0.0198,0.1353,0.0326,0.0251,0.0104,0.05,0.1469,0.0385
+sv4ex8,2022,Buying on Twitter,3_card_set_knowledge,0.35,market,yes,0.0097,0.0076,0.3487,0.0537,0.0073,0.0408,0.1276,0.0985,0.0249,0.2336,0.0178,0.0179,0.0118
+ryt1h1,2022,Does parasol work against Mew Vmax Max miracle?,3_card_set_knowledge,0.37,collecting,yes,0.0488,0.0969,0.3726,0.065,0.0256,0.0621,0.0364,0.0382,0.0603,0.0301,0.0554,0.0831,0.0255
+wdbx7x,2022,Thinking of downsizing,3_card_set_knowledge,0.43,collecting,no,0.0129,0.0275,0.4327,0.1379,0.0226,0.0902,0.0763,0.0182,0.036,0.0208,0.0547,0.044,0.0261
+utfaj2,2022,So I made a case for my Charizard VSTAR Rainbow. Do you think I should add somet,12_card_art,0.32,collecting,yes,0.069,0.0438,0.1829,0.0778,0.0267,0.0376,0.0275,0.0326,0.0641,0.025,0.0534,0.3196,0.0399
+x03plp,2022,How much should I offer? Signed Mitsuhiro Arita Pikachu for $400,4_card_value,0.8,market,no,0.0077,0.0079,0.0334,0.8011,0.0035,0.0083,0.0272,0.0081,0.0274,0.0039,0.0079,0.055,0.0085
+wtjy0r,2022,Would this ability work off of Dark Marowak or Alolan Marowak?,3_card_set_knowledge,0.55,collecting,no,0.0305,0.0602,0.5515,0.068,0.0074,0.0592,0.0299,0.0203,0.0429,0.0173,0.0243,0.0585,0.0299
+yvmzkr,2022,I was feeling lucky so I grabbed this on a whim!,3_card_set_knowledge,0.39,collecting,yes,0.0176,0.04,0.3888,0.0812,0.0166,0.0676,0.0905,0.0322,0.0488,0.0253,0.0414,0.0813,0.0687
+1693gto,2023,Fossil Gengar - Error Card or Damaged?,6_card_authenticity,0.55,collecting,no,0.0081,0.0237,0.1522,0.0322,0.0085,0.5465,0.0226,0.009,0.0129,0.0057,0.013,0.1605,0.0052
+13duew0,2023,Online auto deck builder and card catalogue,3_card_set_knowledge,0.59,collecting,no,0.0149,0.0106,0.5902,0.0229,0.0076,0.0187,0.0136,0.0106,0.0119,0.0064,0.0088,0.0384,0.2454
+14q8ff7,2023,Are the single booster packs any good?,3_card_set_knowledge,0.5,collecting,no,0.0157,0.0136,0.5037,0.1804,0.0146,0.0289,0.0919,0.0244,0.03,0.0133,0.0279,0.0345,0.0211
+18r6zhp,2023,Help me figure out who graded this,6_card_authenticity,0.52,collecting,no,0.0211,0.0157,0.1462,0.0448,0.0289,0.5237,0.0256,0.0291,0.042,0.0282,0.0262,0.0495,0.0191
+18loxmq,2023,How should I best organize my bulk?,3_card_set_knowledge,0.3,collecting,yes,0.0171,0.0163,0.3034,0.092,0.0079,0.0241,0.1552,0.015,0.0226,0.0089,0.0311,0.0235,0.2829
+14j5425,2023,What’s your favorite card era and why? Here’s a few highlights from my favorite ,12_card_art,0.43,collecting,no,0.0192,0.0121,0.414,0.0145,0.0084,0.0142,0.0271,0.0104,0.02,0.009,0.0122,0.4299,0.009
+166itx4,2023,IS THAT SWIRL?,6_card_authenticity,0.26,collecting,yes,0.0171,0.0208,0.2189,0.0572,0.0185,0.2599,0.0322,0.0221,0.0441,0.0633,0.0506,0.1836,0.0118
+10xyt9c,2023,Favorite Sword and Shield era set?,3_card_set_knowledge,0.57,collecting,no,0.0245,0.0208,0.5676,0.0407,0.0202,0.0426,0.032,0.0204,0.0416,0.0227,0.0314,0.1184,0.017
+1eqz5mc,2024,Why are SV special illustration rares so damn cheap?,12_card_art,0.48,collecting,no,0.0019,0.0019,0.1377,0.3292,0.0021,0.0066,0.0115,0.0026,0.015,0.0034,0.0026,0.4841,0.0014
+1fjaj3m,2024,Which sets are the best to open for high hit rate? (and worst),3_card_set_knowledge,0.7,collecting,no,0.015,0.0193,0.6975,0.089,0.017,0.0225,0.0256,0.0126,0.0263,0.0094,0.017,0.0322,0.0168
+1hngulz,2024,Collectr,4_card_value,0.63,market,no,0.0045,0.0072,0.1034,0.6316,0.0062,0.0093,0.0917,0.0412,0.0215,0.0206,0.0094,0.0108,0.0426
+1dknaip,2024,Will burying my cards in baking soda…destroy them?,3_card_set_knowledge,0.3,collecting,yes,0.0211,0.0259,0.2993,0.0623,0.0161,0.0344,0.0704,0.0173,0.0385,0.0205,0.2991,0.0603,0.0349
+1h9dau0,2024,Opened a simplified Chinese pack,4_card_value,0.64,market,no,0.0036,0.0036,0.0809,0.641,0.0037,0.1018,0.0144,0.0081,0.0141,0.0091,0.0101,0.1041,0.0054
+1cujkf8,2024,Grip or Rip?,11_card_physical_care,0.19,collecting,yes,0.0362,0.0676,0.1317,0.0634,0.0192,0.1673,0.0818,0.0231,0.0825,0.0439,0.1855,0.0731,0.0248
+1euxie6,2024,CALLING ALL MEWTWO COLLECTORS,3_card_set_knowledge,0.73,collecting,no,0.0093,0.0105,0.7291,0.0197,0.0053,0.0537,0.0795,0.0089,0.0175,0.0067,0.0125,0.0196,0.0277
+1hofpy1,2024,should i send to psa?,3_card_set_knowledge,0.56,collecting,no,0.0202,0.0286,0.5568,0.0352,0.0701,0.0307,0.0678,0.0141,0.0299,0.0148,0.0317,0.0777,0.0224
+1emi2z0,2024,SHROUDED FABLE ERROR!,3_card_set_knowledge,0.49,collecting,no,0.0083,0.0131,0.4897,0.0397,0.0082,0.186,0.0209,0.01,0.0256,0.0073,0.0132,0.1699,0.0081
+1iy9i7n,2025,"I’ve never seen this one before, anyone have any info on it? I can’t find it any",3_card_set_knowledge,0.38,collecting,yes,0.041,0.0298,0.3802,0.0572,0.0452,0.0695,0.0701,0.0478,0.0424,0.0387,0.0374,0.1103,0.0303
+1pm0b8x,2025,Is this one rare?,3_card_set_knowledge,0.45,collecting,no,0.0203,0.0219,0.4478,0.1273,0.0133,0.1213,0.0288,0.0142,0.0702,0.021,0.0201,0.0811,0.0128
+1lzd11y,2025,Holo error?,12_card_art,0.69,collecting,no,0.0056,0.0102,0.0592,0.0145,0.0041,0.1551,0.0195,0.0098,0.0138,0.0073,0.0086,0.6885,0.0038
+1j8z2ma,2025,What should I buy?,4_card_value,0.46,market,no,0.0047,0.0096,0.2162,0.4613,0.0045,0.0034,0.1031,0.0032,0.0157,0.0022,0.0553,0.0062,0.1147
+1l58d3f,2025,How much is this card worth in euros,4_card_value,0.91,market,no,0.0027,0.0069,0.0173,0.9146,0.0013,0.0043,0.0154,0.0032,0.0075,0.002,0.0035,0.0187,0.0025
+1ja2ewz,2025,Is this worth anything?,6_card_authenticity,0.2,collecting,yes,0.0268,0.0449,0.1471,0.15,0.0352,0.1968,0.0726,0.0251,0.0868,0.0437,0.0282,0.1202,0.0226
+1ksroph,2025,Separate folder for 1999-2000 cards?,3_card_set_knowledge,0.65,collecting,no,0.0108,0.0497,0.6525,0.0451,0.003,0.0087,0.0274,0.0049,0.0861,0.0048,0.0235,0.0316,0.052
+1hs7fms,2025,"What do I do now any tips, grade- sell or sit- new to pokemon opening ",7_purchase_worth,0.22,market,yes,0.0463,0.1446,0.1048,0.0756,0.0178,0.0251,0.2159,0.0815,0.0883,0.0313,0.0285,0.0358,0.1045
+1k7pt9q,2025,Struggling to make lasting connections at locals — am I expecting too much?,3_card_set_knowledge,0.2,collecting,yes,0.0867,0.0733,0.1959,0.1016,0.0183,0.0849,0.0879,0.0333,0.0952,0.0342,0.0646,0.0646,0.0595
+1qz06gw,2026,What's your underrated AR,3_card_set_knowledge,0.26,collecting,yes,0.02,0.0215,0.2599,0.1755,0.0248,0.0502,0.0366,0.0312,0.0315,0.0273,0.0459,0.2314,0.0441
+1raetn2,2026,What makes this an error? Just picked it up for 12 dollars,12_card_art,0.32,collecting,yes,0.0261,0.0296,0.099,0.1268,0.0108,0.2072,0.0241,0.0243,0.0661,0.0173,0.0267,0.3226,0.0194
+1q1fpoy,2026,Beginning Pokemon Collection,9_market_dynamics,0.4,market,yes,0.0031,0.0333,0.11,0.2322,0.002,0.0116,0.0479,0.0032,0.3985,0.012,0.028,0.0082,0.1098
+1qn5dd8,2026,New to Pokemon and could use some help with suggestions for first complete set,3_card_set_knowledge,0.45,collecting,no,0.0204,0.088,0.447,0.0143,0.005,0.0123,0.0445,0.0129,0.0308,0.005,0.0196,0.0186,0.2815
+1smluan,2026,Is this a swirl on the Pikachu?,4_card_value,0.6,market,no,0.004,0.0105,0.038,0.6027,0.0027,0.0306,0.0103,0.0049,0.0758,0.0051,0.0062,0.2039,0.0053
+1rp8gdb,2026,My son got this and wants the value? He says it is rare? He is 7 and very excite,4_card_value,0.45,market,no,0.0137,0.014,0.2255,0.4493,0.0096,0.0673,0.0344,0.0119,0.0613,0.0285,0.0188,0.0513,0.0143
+1qyaj1y,2026,Is this site legit to buy?,3_card_set_knowledge,0.3,market,yes,0.0234,0.014,0.3024,0.0642,0.014,0.0852,0.1673,0.1958,0.0378,0.023,0.0246,0.0228,0.0254
+1scq40c,2026,My mom bought these for me from a card shop in Kyoto - Ai told me they were boot,6_card_authenticity,0.52,collecting,no,0.0113,0.0153,0.2005,0.0379,0.0063,0.5156,0.0249,0.0179,0.0296,0.022,0.0172,0.0936,0.0078
