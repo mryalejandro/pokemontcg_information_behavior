@@ -6,3 +6,5 @@ numpy
 scipy
 nltk
 joblib
+openpyxl
+transformers

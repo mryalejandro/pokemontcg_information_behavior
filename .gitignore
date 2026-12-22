@@ -73,7 +73,6 @@ coding/export_production_input.py
 coding/extend_sample.py
 coding/fixup_validation_matches.py
 coding/llm_activity.py
-coding/llm_topic_batch.py
 coding/llm_topic_batch_2026extra.py
 coding/llm_topic_test.py
 coding/llm_topic_together.py
