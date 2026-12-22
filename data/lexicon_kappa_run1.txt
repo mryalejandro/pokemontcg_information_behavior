@@ -1,0 +1,25 @@
+Cohen's kappa: Run 1 lexicon vs. hand-coded (n=648)
+========================================================================
+Category                         Kappa   Human+   Lex+    TP    FP    FN
+------------------------------------------------------------------------
+C01_care_repair                  0.120       36     26     5    21    31
+C02_availability                 0.165       35     40     8    32    27
+C03_provenance                   0.011       84      4     1     3    83
+C04_value_pricing                0.091      105    110    26    84    79
+C05_authenticity                 0.116       43     13     4     9    39
+C07_hobby_history                0.107       32     54     7    47    25
+C08_display_organisation         0.086       29      9     2     7    27
+C09_marketplace                  0.084       57     13     4     9    53
+C10_networking                   0.042       10     22     1    21     9
+C11_peer_interests               0.028       49     15     2    13    47
+C12_objects_peer                -0.012        5     15     0    15     5
+P01_rules                        0.070        4     21     1    20     3
+P02_card_interactions            0.000       15      0     0     0    15
+P03_staying_current             -0.006        6      3     0     3     6
+P04_deck_construction            0.586       27     39    20    19     7
+P06_expansion_set                0.000        1      0     0     0     1
+------------------------------------------------------------------------
+Overall mean kappa                       0.093
+
+Kappa benchmarks (Landis & Koch 1977):
+  <0.20 Slight  0.21-0.40 Fair  0.41-0.60 Moderate  0.61-0.80 Substantial  >0.80 Almost perfect

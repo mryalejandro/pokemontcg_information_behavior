@@ -1,0 +1,18 @@
+LLM Lexicon Production — Co-occurrence by Year
+Stratified sample: 50 posts
+Metric: Jaccard similarity (co-occ / union)
+================================================================================
+
+2016 (n=50)
+  Category A                       Category B                        Co-occ  Jaccard
+  ----------------------------------------------------------------------------------
+  P01_rules                        P04_deck_construction                  4    0.250
+  C02_availability                 C11_peer_interests                     3    0.158
+  C04_value_pricing                C11_peer_interests                     3    0.100
+  C11_peer_interests               P04_deck_construction                  3    0.111
+  P01_rules                        P03_staying_current                    2    0.182
+  C02_availability                 C04_value_pricing                      2    0.118
+  C11_peer_interests               P03_staying_current                    2    0.095
+  C04_value_pricing                P03_staying_current                    2    0.111
+  C05_authenticity                 C13_condition_grading                  1    0.333
+  C04_value_pricing                C08_display_organisation               1    0.062

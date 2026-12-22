@@ -1,0 +1,34 @@
+Cohen's kappa: Run 3 lexicon vs. hand-coded (n=664)
+Run 3 changes: C04 removed buy/sell/common; C03/C04/C05 phrase terms added
+================================================================================
+Category                           Kappa   Human+   Lex+     TP    FP    FN
+--------------------------------------------------------------------------------
+C01_care_repair                    0.459       36     53     22    31    14
+C02_availability                   0.166       35     40      8    32    27
+C03_provenance                     0.090       86     13      6     7    80
+C04_value_pricing                  0.453      105    138     67    71    38
+C05_authenticity                   0.521       43     37     22    15    21
+C07_hobby_history                  0.104       32     56      7    49    25
+C08_display_organisation           0.242       29     55     12    43    17
+C09_marketplace                    0.144       57     20      7    13    50
+C10_networking                     0.040       10     23      1    22     9
+C11_peer_interests                 0.023       49     17      2    15    47
+C12_objects_peer                  -0.012        5     16      0    16     5
+P01_rules                          0.071        4     21      1    20     3
+P02_card_interactions              0.000       15      0      0     0    15
+P03_staying_current               -0.007        6      4      0     4     6
+P04_deck_construction              0.576       27     40     20    20     7
+P06_expansion_set                  0.000        1      0      0     0     1
+C13_condition_grading              0.663       76    113     67    46     9
+--------------------------------------------------------------------------------
+Overall mean kappa                         0.208
+
+Kappa benchmarks (Landis & Koch 1977):
+  <0.20 Slight  0.21-0.40 Fair  0.41-0.60 Moderate  0.61-0.80 Substantial  >0.80 Almost perfect
+
+Categories at Moderate or above:
+  C13_condition_grading            0.663  Substantial
+  P04_deck_construction            0.576  Moderate
+  C05_authenticity                 0.521  Moderate
+  C01_care_repair                  0.459  Moderate
+  C04_value_pricing                0.453  Moderate

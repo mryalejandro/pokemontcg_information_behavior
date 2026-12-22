@@ -1,0 +1,29 @@
+LLM Annotator vs. Researcher and vs. Run 2 Lexicon — Cohen's kappa
+Model: Qwen/Qwen3.8-Flash  |  n = 648
+=====================================================================================
+Category                              LLM vs Human   LLM vs Lexicon
+-------------------------------------------------------------------------------------
+C01_care_repair                           0.753          0.371
+C02_availability                          0.573          0.141
+C03_provenance                            0.540          0.119
+C04_value_pricing                         0.636          0.392
+C05_authenticity                          0.860          0.543
+C07_hobby_history                         0.101          0.023
+C08_display_organisation                  0.608          0.513
+C09_marketplace                           0.277          0.305
+C10_networking                            0.425         -0.026
+C11_peer_interests                        0.285          0.041
+C12_objects_peer                          0.922         -0.023
+C13_condition_grading                     0.776          0.709
+P01_rules                                 0.594          0.162
+P02_card_interactions                     0.309          0.000
+P03_staying_current                       0.115         -0.007
+P04_deck_construction                     0.729          0.522
+P06_expansion_set                         0.660          0.000
+-------------------------------------------------------------------------------------
+Overall mean (reported categories)           0.539             0.223
+
+For comparison — Run 2 lexicon vs. researcher hand-coding: κ = 0.226
+
+Kappa benchmarks (Landis & Koch 1977):
+  <0.20 Slight  0.21-0.40 Fair  0.41-0.60 Moderate  0.61-0.80 Substantial  >0.80 Almost perfect

@@ -19,8 +19,131 @@
 __pycache__/
 *.pyc
 
-# Large binary files
+# Presentation PDFs
+Full Text Catching Knowledge Thesis Defense.pdf
+Short_Catching Knowledge Thesis Defense.pdf
+
+# Databases (too large for git)
 *.db
+
+# Large binary files
 *.npy
+*.pptx
 *.joblib
 *.pkl
+
+# BERTopic models and outputs (abandoned method)
+bertopic_model*/
+bertopic_model_mcs20_reduced_k40
+bertopic_model_mcs20_reduced_k40_v2
+bertopic_model_mcs20_reduced_k40_v3
+bertopic_*.csv
+bertopic_embeddings*.npy
+
+# LDA outputs (abandoned method)
+lda_*.csv
+lda_*.png
+lda_representative_posts*.csv
+lda_topics_*.csv
+
+# Old draft folders
+drafts/dec0*/
+drafts/dec10/
+drafts/nov*/
+drafts/dec14/1214/
+drafts/dec14/1215/
+drafts/dec14/1217/
+drafts/dec14/1221/test_examples.pdf
+trial_merge/
+
+# Abandoned root-level scripts
+assign_image_topics.py
+embed_extended.py
+embed_link_posts.py
+export_examples.py
+plot_lda_temporal.py
+probe_volume.py
+reduce_outliers_bertopic.py
+reduce_topics_ro.py
+run_lda.py
+run_minilm_classify.py
+classify_post_type.py
+word_freq_by_flair.py
+build_catching_knowledge_v2.py
+build_methods_pptx.py
+build_thesis_pptx.py
+build_thesis_slides.py
+run_svm_pipeline.sh
+bertopic_by_year.py
+discourse_shift.py
+discourse_shift*.csv
+
+# Intermediate classifier outputs (superseded)
+data/results/classifier_activity_fullcorpus_*.csv
+data/results/classifier_activity_2026extra.csv
+data/results/llm_lexicon_reconciled_probs.csv
+data/results/llm_lexicon_production_jev_probs.csv
+data/results/llm_lexicon_production_jev.csv
+data/results/llm_lexicon_reconcile_new.csv
+data/results/llm_lexicon_reconcile_new_probs.csv
+data/results/production_7887_input.csv
+data/results/production_sample_5947.csv
+data/results/production_sample_6564_svm.csv
+data/results/production_sample_6594_minilm.csv
+data/results/production_sample_6601.csv
+data/results/qwen3_8-flash_production_sample_*.csv
+data/results/qwen_minilm_*.csv
+
+# Old topic modelling results (abandoned method)
+data/results/haiku_topic_results*.csv
+data/results/topic_sample_*.csv
+data/results/topic_augment_boom.csv
+data/results/rq2_topic_*.csv
+data/results/rq2_topic_*.png
+data/results/rq3_*.csv
+data/results/rq3_*.txt
+data/results/rq3_*.png
+data/results/collecting_topics_over_time.png
+data/results/bart_topic_results.csv
+data/results/bootstrap_topic_cis.csv
+data/results/llm_test_posts.csv
+data/results/llm_test_results.csv
+data/results/llm_activity_results.csv
+data/results/circular_91_input.csv
+data/results/market_engagement_granular_1124.csv
+data/results/production_engagement_1124.csv
+data/results/orientation_by_year_1123.csv
+data/results/blur_zone_by_year_1123.csv
+data/results/topic_shares_by_year_1123.csv
+data/results/within_orientation_by_year_1123.csv
+data/results/top10_exchange_by_year_1124.csv
+data/results/svm_extended_run.log
+data/results/classifier_activity_validation_svm.csv
+
+# Misc intermediate files
+classifier_noflair_predictions*.csv
+classifier_test_results.csv
+word_freq_*.csv
+image_flair_frequency_year.csv
+bibliography_summary.csv
+codebook_sources.csv
+validation_svm_363.csv
+svm_extended_results_pending.md
+results_registry_svm.md
+
+# Lexicon intermediate files (superseded by data/results/)
+data/lexicon_cooccurrence.txt
+data/lexicon_null_analysis.txt
+data/lexicon_null_wordfreq.txt
+data/lexicon_preliminary_findings.txt
+data/lexicon_production_results.csv
+data/lexicon_production_summary.txt
+data/lexicon_run1_results.txt
+data/lexicon_run2_results.txt
+data/lexicon_run3_changes.md
+data/lexicon_methodology_steps.txt
+data/lexicon_yearly_trends.txt
+data/riloff_candidates.txt
+data/llm_lexicon_annotations.csv
+data/llm_lexicon_annotations_jev_probs.csv
+data/llm_lexicon_annotations_jev_tuned.csv

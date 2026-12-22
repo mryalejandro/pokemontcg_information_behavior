@@ -1,0 +1,59 @@
+Cohen's kappa: Run 2 lexicon vs. hand-coded (n=500)
+========================================================================
+Run 2 changes from Run 1:
+  - Corpus expansion (Riloff & Shepherd 1996): added community vocabulary to 6 categories
+      C01: sleeve, sleeves, top loader, toploader, clean
+      C03: identify, identifying
+      C04: worth, price, prices, expensive, market
+      C05: fake, scam
+      C08: binder, binders, storage, organizing, organising
+      C09: shipping
+  - Inductive category addition (Hsieh & Shannon 2005; Case 2010):
+      C13_condition_grading added: grading, graded, grade, grades, psa, cgc, bgs,
+      condition, centering, misprint, miscut, mint, near mint, submission, submit
+      Justified by: null post gap analysis + Case (2010) on condition/grading
+      as collector information need
+
+Category                         Kappa   Human+   Lex+    TP    FP    FN
+------------------------------------------------------------------------
+C01_care_repair                  0.527       36     42    22    20    14
+C02_availability                 0.175       35     34     8    26    27
+C03_provenance                   0.095       84     10     6     4    78
+C04_value_pricing                0.449      105    154    76    78    29
+C05_authenticity                 0.563       43     31    22     9    21
+C07_hobby_history                0.126       32     42     7    35    25
+C08_display_organisation         0.273       29     45    12    33    17
+C09_marketplace                  0.154       57     15     7     8    50
+C10_networking                   0.047       10     18     1    17     9
+C11_peer_interests               0.036       49     10     2     8    47
+C12_objects_peer                -0.014        5     12     0    12     5
+P01_rules                        0.079        4     18     1    17     3
+P02_card_interactions            0.000       15      0     0     0    15
+P03_staying_current             -0.008        6      3     0     3     6
+P04_deck_construction            0.634       27     34    20    14     7
+P06_expansion_set                0.000        1      0     0     0     1
+C13_condition_grading            0.701       74     99    65    34     9
+------------------------------------------------------------------------
+Overall mean kappa                       0.226
+
+Run 1 baseline (literature only, 16 categories): overall mean kappa = 0.093
+Run 2 (corpus expanded, 17 categories):          overall mean kappa = 0.226
+
+Kappa benchmarks (Landis & Koch 1977):
+  <0.20 Slight  0.21-0.40 Fair  0.41-0.60 Moderate  0.61-0.80 Substantial  >0.80 Almost perfect
+
+Categories at Moderate or above (Run 2):
+  C13_condition_grading    0.701  Substantial
+  P04_deck_construction    0.634  Substantial
+  C05_authenticity         0.563  Moderate
+  C01_care_repair          0.527  Moderate
+  C04_value_pricing        0.449  Moderate
+
+Literature backing:
+  - Category derivation:    Lee & Trace (2009, p.634-635); Walker (2013, pp.79-88)
+  - Directed content analysis (deductive categories, corpus operationalization):
+                            Hsieh & Shannon (2005)
+  - Corpus expansion method: Riloff & Shepherd (1996)
+  - C13 justification:      Case (2010); inductive from null post gap analysis
+  - Inter-rater agreement:  Cohen (1960); Landis & Koch (1977)
+  - Null post gap analysis: Shen & Rudzicz (2017); Graves et al. (2022)

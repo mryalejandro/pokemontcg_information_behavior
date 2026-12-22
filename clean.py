@@ -103,34 +103,36 @@ def add_column_if_missing(con: sqlite3.Connection, table: str,
         log.info("  Added column %s.%s", table, column)
 
 
-def ensure_flag_columns(con: sqlite3.Connection) -> None:
+def ensure_flag_columns(con: sqlite3.Connection,
+                         posts_table: str = "posts",
+                         comments_table: str = "comments") -> None:
     """Add all flag columns if they don't already exist. Safe to re-run."""
     log.info("Ensuring flag columns exist …")
 
-    # Posts
-    add_column_if_missing(con, "posts", "is_bot",              "INTEGER", "0")
-    add_column_if_missing(con, "posts", "is_deleted_content",  "INTEGER", "0")
-    add_column_if_missing(con, "posts", "is_megathread",       "INTEGER", "0")
-    add_column_if_missing(con, "posts", "is_clean",            "INTEGER", "1")
+    add_column_if_missing(con, posts_table,    "is_bot",              "INTEGER", "0")
+    add_column_if_missing(con, posts_table,    "is_deleted_content",  "INTEGER", "0")
+    add_column_if_missing(con, posts_table,    "is_megathread",       "INTEGER", "0")
+    add_column_if_missing(con, posts_table,    "is_clean",            "INTEGER", "1")
 
-    # Comments
-    add_column_if_missing(con, "comments", "is_bot",             "INTEGER", "0")
-    add_column_if_missing(con, "comments", "is_deleted_content", "INTEGER", "0")
-    add_column_if_missing(con, "comments", "is_empty_body",      "INTEGER", "0")
-    add_column_if_missing(con, "comments", "is_clean",           "INTEGER", "1")
+    add_column_if_missing(con, comments_table, "is_bot",              "INTEGER", "0")
+    add_column_if_missing(con, comments_table, "is_deleted_content",  "INTEGER", "0")
+    add_column_if_missing(con, comments_table, "is_empty_body",       "INTEGER", "0")
+    add_column_if_missing(con, comments_table, "is_clean",            "INTEGER", "1")
 
     con.commit()
 
 
 # ── Step 1: Known bot accounts ────────────────────────────────────────────────
 
-def flag_bot_accounts(con: sqlite3.Connection, dry_run: bool) -> dict:
+def flag_bot_accounts(con: sqlite3.Connection, dry_run: bool,
+                       posts_table: str = "posts",
+                       comments_table: str = "comments") -> dict:
     """Flag posts and comments authored by explicitly known bot accounts."""
     placeholders = ",".join("?" * len(BOT_ACCOUNTS))
     params = list(BOT_ACCOUNTS)
     counts = {}
 
-    for table in ("posts", "comments"):
+    for table in (posts_table, comments_table):
         condition = f"author IN ({placeholders})"
         if dry_run:
             counts[table] = con.execute(
@@ -144,28 +146,27 @@ def flag_bot_accounts(con: sqlite3.Connection, dry_run: bool) -> dict:
 
     if not dry_run:
         con.commit()
+    # normalise keys so callers can use posts_table / comments_table
     return counts
 
 
 # ── Step 2: Deleted / removed content ────────────────────────────────────────
 
-def flag_deleted_content(con: sqlite3.Connection, dry_run: bool) -> dict:
+def flag_deleted_content(con: sqlite3.Connection, dry_run: bool,
+                          posts_table: str = "posts",
+                          comments_table: str = "comments") -> dict:
     counts = {}
 
-    post_condition = (
-        "selftext IN ('[deleted]', '[removed]') OR author = '[deleted]'"
-    )
-    comment_condition = (
-        "body IN ('[deleted]', '[removed]') OR author = '[deleted]'"
-    )
+    post_condition    = "selftext IN ('[deleted]', '[removed]') OR author = '[deleted]'"
+    comment_condition = "body IN ('[deleted]', '[removed]') OR author = '[deleted]'"
 
     if dry_run:
-        counts["posts"]    = con.execute(f"SELECT COUNT(*) FROM posts    WHERE {post_condition}").fetchone()[0]
-        counts["comments"] = con.execute(f"SELECT COUNT(*) FROM comments WHERE {comment_condition}").fetchone()[0]
+        counts["posts"]    = con.execute(f"SELECT COUNT(*) FROM {posts_table}    WHERE {post_condition}").fetchone()[0]
+        counts["comments"] = con.execute(f"SELECT COUNT(*) FROM {comments_table} WHERE {comment_condition}").fetchone()[0]
     else:
-        cur = con.execute(f"UPDATE posts    SET is_deleted_content=1, is_clean=0 WHERE {post_condition}")
+        cur = con.execute(f"UPDATE {posts_table}    SET is_deleted_content=1, is_clean=0 WHERE {post_condition}")
         counts["posts"] = cur.rowcount
-        cur = con.execute(f"UPDATE comments SET is_deleted_content=1, is_clean=0 WHERE {comment_condition}")
+        cur = con.execute(f"UPDATE {comments_table} SET is_deleted_content=1, is_clean=0 WHERE {comment_condition}")
         counts["comments"] = cur.rowcount
         con.commit()
 
@@ -174,18 +175,19 @@ def flag_deleted_content(con: sqlite3.Connection, dry_run: bool) -> dict:
 
 # ── Step 3: Megathread flagging ───────────────────────────────────────────────
 
-def flag_megathreads(con: sqlite3.Connection, dry_run: bool) -> dict:
+def flag_megathreads(con: sqlite3.Connection, dry_run: bool,
+                      posts_table: str = "posts") -> dict:
     conditions = " OR ".join(["LOWER(title) LIKE ?"] * len(MEGATHREAD_KEYWORDS))
     params = [f"%{kw}%" for kw in MEGATHREAD_KEYWORDS]
     full_condition = f"(stickied = 1 OR author = 'AutoModerator') AND ({conditions})"
 
     if dry_run:
         count = con.execute(
-            f"SELECT COUNT(*) FROM posts WHERE {full_condition}", params
+            f"SELECT COUNT(*) FROM {posts_table} WHERE {full_condition}", params
         ).fetchone()[0]
     else:
         cur = con.execute(
-            f"UPDATE posts SET is_megathread=1 WHERE {full_condition}", params
+            f"UPDATE {posts_table} SET is_megathread=1 WHERE {full_condition}", params
         )
         count = cur.rowcount
         con.commit()
@@ -195,14 +197,15 @@ def flag_megathreads(con: sqlite3.Connection, dry_run: bool) -> dict:
 
 # ── Step 4: Empty comment bodies ─────────────────────────────────────────────
 
-def flag_empty_comments(con: sqlite3.Connection, dry_run: bool) -> dict:
+def flag_empty_comments(con: sqlite3.Connection, dry_run: bool,
+                         comments_table: str = "comments") -> dict:
     condition = "TRIM(body) = '' OR body IS NULL"
 
     if dry_run:
-        count = con.execute(f"SELECT COUNT(*) FROM comments WHERE {condition}").fetchone()[0]
+        count = con.execute(f"SELECT COUNT(*) FROM {comments_table} WHERE {condition}").fetchone()[0]
     else:
         cur = con.execute(
-            f"UPDATE comments SET is_empty_body=1, is_clean=0 WHERE {condition}"
+            f"UPDATE {comments_table} SET is_empty_body=1, is_clean=0 WHERE {condition}"
         )
         count = cur.rowcount
         con.commit()
@@ -212,22 +215,24 @@ def flag_empty_comments(con: sqlite3.Connection, dry_run: bool) -> dict:
 
 # ── Summary report ────────────────────────────────────────────────────────────
 
-def print_summary(con: sqlite3.Connection, dry_run: bool) -> None:
+def print_summary(con: sqlite3.Connection, dry_run: bool,
+                   posts_table: str = "posts",
+                   comments_table: str = "comments") -> None:
     prefix = "[DRY RUN] " if dry_run else ""
 
-    total_posts    = con.execute("SELECT COUNT(*) FROM posts").fetchone()[0]
-    total_comments = con.execute("SELECT COUNT(*) FROM comments").fetchone()[0]
+    total_posts    = con.execute(f"SELECT COUNT(*) FROM {posts_table}").fetchone()[0]
+    total_comments = con.execute(f"SELECT COUNT(*) FROM {comments_table}").fetchone()[0]
 
     log.info("")
     log.info("%s%s", prefix, "=" * 55)
-    log.info("%sCLEANING SUMMARY", prefix)
+    log.info("%sCLEANING SUMMARY  [%s / %s]", prefix, posts_table, comments_table)
     log.info("%s%s", prefix, "=" * 55)
 
     if not dry_run:
         def pct(n, total): return f"{100*n/total:.1f}%" if total else "n/a"
 
-        for label, table, total in [("POSTS", "posts", total_posts),
-                                     ("COMMENTS", "comments", total_comments)]:
+        for label, table, total in [("POSTS", posts_table, total_posts),
+                                     ("COMMENTS", comments_table, total_comments)]:
             log.info("%s%s  (total: %d)", prefix, label, total)
 
             n_bot = con.execute(f"SELECT COUNT(*) FROM {table} WHERE is_bot=1").fetchone()[0]
@@ -236,12 +241,12 @@ def print_summary(con: sqlite3.Connection, dry_run: bool) -> None:
             n_del = con.execute(f"SELECT COUNT(*) FROM {table} WHERE is_deleted_content=1").fetchone()[0]
             log.info("%s  deleted/removed      : %6d  (%s)", prefix, n_del, pct(n_del, total))
 
-            if table == "posts":
-                n_mega = con.execute("SELECT COUNT(*) FROM posts WHERE is_megathread=1").fetchone()[0]
+            if table == posts_table:
+                n_mega = con.execute(f"SELECT COUNT(*) FROM {posts_table} WHERE is_megathread=1").fetchone()[0]
                 log.info("%s  megathread           : %6d  (%s)", prefix, n_mega, pct(n_mega, total))
 
-            if table == "comments":
-                n_empty = con.execute("SELECT COUNT(*) FROM comments WHERE is_empty_body=1").fetchone()[0]
+            if table == comments_table:
+                n_empty = con.execute(f"SELECT COUNT(*) FROM {comments_table} WHERE is_empty_body=1").fetchone()[0]
                 log.info("%s  empty body           : %6d  (%s)", prefix, n_empty, pct(n_empty, total))
 
             n_clean = con.execute(f"SELECT COUNT(*) FROM {table} WHERE is_clean=1").fetchone()[0]
@@ -258,35 +263,42 @@ def main():
     parser.add_argument("--db",      required=True, help="Path to SQLite database")
     parser.add_argument("--dry-run", action="store_true",
                         help="Show what would be flagged without writing anything")
+    parser.add_argument("--suffix",  default="",
+                        help="Table suffix to clean (e.g. '_extended' targets "
+                             "posts_extended and comments_extended). Default: '' (original tables)")
     args = parser.parse_args()
 
+    posts_table    = f"posts{args.suffix}"
+    comments_table = f"comments{args.suffix}"
+
     mode = "DRY RUN" if args.dry_run else "LIVE"
-    log.info("Starting cleaning  [%s]  db=%s", mode, args.db)
+    log.info("Starting cleaning  [%s]  db=%s  tables=%s/%s",
+             mode, args.db, posts_table, comments_table)
 
     con = get_db(args.db)
 
     if not args.dry_run:
-        ensure_flag_columns(con)
+        ensure_flag_columns(con, posts_table, comments_table)
 
     log.info("── Step 1: Known bot accounts ──")
-    bot_counts = flag_bot_accounts(con, args.dry_run)
+    bot_counts = flag_bot_accounts(con, args.dry_run, posts_table, comments_table)
     log.info("  Posts flagged: %d  |  Comments flagged: %d",
-             bot_counts["posts"], bot_counts["comments"])
+             bot_counts[posts_table], bot_counts[comments_table])
 
     log.info("── Step 2: Deleted / removed content ──")
-    del_counts = flag_deleted_content(con, args.dry_run)
+    del_counts = flag_deleted_content(con, args.dry_run, posts_table, comments_table)
     log.info("  Posts flagged: %d  |  Comments flagged: %d",
              del_counts["posts"], del_counts["comments"])
 
     log.info("── Step 3: Megathread posts ──")
-    mega_counts = flag_megathreads(con, args.dry_run)
+    mega_counts = flag_megathreads(con, args.dry_run, posts_table)
     log.info("  Posts flagged as megathread: %d", mega_counts["posts"])
 
     log.info("── Step 4: Empty comment bodies ──")
-    empty_counts = flag_empty_comments(con, args.dry_run)
+    empty_counts = flag_empty_comments(con, args.dry_run, comments_table)
     log.info("  Comments flagged: %d", empty_counts["comments"])
 
-    print_summary(con, args.dry_run)
+    print_summary(con, args.dry_run, posts_table, comments_table)
     con.close()
     log.info("Done.")
 

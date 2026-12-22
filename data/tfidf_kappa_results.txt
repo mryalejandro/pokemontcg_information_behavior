@@ -1,0 +1,35 @@
+TF-IDF + LogReg vs Lexicon vs LLM — Cohen's kappa
+Cross-validation: 5-fold stratified (n=648)
+==========================================================================================
+Category                          TF-IDF (CV)   Lexicon       LLM  Positives
+------------------------------------------------------------------------------------------
+C01_care_repair                         0.474     0.527     0.803         36
+C02_availability                        0.189     0.175     0.436         35
+C03_provenance                          0.284     0.095     0.537         84
+C04_value_pricing                       0.408     0.449     0.605        105
+C05_authenticity                        0.563     0.563     0.860         43
+C07_hobby_history                      -0.009     0.126     0.157         32
+C08_display_organisation                0.112     0.273     0.266         29
+C09_marketplace                         0.183     0.154     0.452         57
+C10_networking                          0.000     0.047     0.353         10
+C11_peer_interests                      0.061     0.036     0.274         49
+C12_objects_peer                        0.000    -0.014     0.663          5
+C13_condition_grading                   0.531     0.701     0.705         74
+P01_rules                                 n/a     0.079     0.198          4
+P02_card_interactions                   0.000     0.000     0.446         15
+P03_staying_current                     0.000    -0.008     0.136          6
+P04_deck_construction                   0.558     0.634     0.813         27
+P06_expansion_set                         n/a     0.000    -0.003          1
+------------------------------------------------------------------------------------------
+Overall mean (reported)                 0.224     0.251     0.500
+
+Kappa benchmarks (Landis & Koch 1977):
+  <0.20 Slight  0.21-0.40 Fair  0.41-0.60 Moderate  0.61-0.80 Substantial  >0.80 Almost perfect
+
+Categories where TF-IDF beats lexicon:
+  C02_availability                 0.189  (lexicon: 0.175, +0.014)
+  C03_provenance                   0.284  (lexicon: 0.095, +0.189)
+  C09_marketplace                  0.183  (lexicon: 0.154, +0.029)
+  C11_peer_interests               0.061  (lexicon: 0.036, +0.025)
+  C12_objects_peer                 0.000  (lexicon: -0.014, +0.014)
+  P03_staying_current              0.000  (lexicon: -0.008, +0.008)

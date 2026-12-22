@@ -1,0 +1,168 @@
+Null post vocabulary analysis
+Null posts: 151,231 | Category-matched: 103,871 | Null rate: 59.3%
+Filters: min_freq=10, min_ratio=2.0, top=100
+================================================================================
+
+These words appear disproportionately in posts that matched NO category.
+They are candidates for:
+  (a) expanding an existing category — assign to best-fit category
+  (b) creating a new category — if they form a coherent new information need
+
+Word                       Null freq  Matched freq    Ratio
+------------------------------------------------------------
+worth                         15,631        10,686      2.5x
+psa                           10,100         7,351      2.3x
+grading                        8,377         4,779      3.0x
+graded                         8,271         6,291      2.2x
+pulled                         7,594         5,891      2.2x
+real                           7,422         4,269      3.0x
+fake                           7,189         4,135      3.0x
+grade                          6,744         3,788      3.0x
+else                           6,733         5,561      2.1x
+tell                           5,011         3,928      2.2x
+error                          4,835         2,391      3.4x
+looks                          4,312         3,394      2.2x
+legit                          2,941         2,302      2.2x
+send                           2,845         2,131      2.3x
+centering                      2,361           745      5.4x
+misprint                       2,163           902      4.1x
+poll                           2,057         1,011      3.5x
+anybody                        1,990         1,487      2.3x
+bottom                         1,948         1,477      2.2x
+weird                          1,588         1,322      2.0x
+slab                           1,570         1,283      2.1x
+cgc                            1,551         1,034      2.6x
+considered                     1,426         1,159      2.1x
+sending                        1,356           792      2.9x
+yall                           1,248           853      2.5x
+view                           1,155           848      2.3x
+corner                         1,121           861      2.2x
+texture                        1,114           644      2.9x
+swirl                            980           297      5.6x
+resealed                         976           802      2.1x
+miscut                           909           238      6.5x
+shadowless                       864           726      2.0x
+border                           840           549      2.6x
+clean                            814           678      2.0x
+bgs                              793           514      2.6x
+beckett                          788           429      3.1x
+pattern                          786           599      2.2x
+email                            779           603      2.2x
+identify                         756           399      3.2x
+whitening                        752           505      2.5x
+pic                              748           629      2.0x
+color                            738           626      2.0x
+scratches                        725           545      2.3x
+corners                          712           430      2.8x
+label                            706           557      2.2x
+pokeball                         688           568      2.1x
+edges                            634           496      2.2x
+symbol                           607           391      2.6x
+fix                              603           509      2.0x
+jumbo                            597           443      2.3x
+crack                            579           391      2.5x
+mark                             578           475      2.1x
+odds                             574           487      2.0x
+dot                              573           270      3.6x
+grades                           569           411      2.4x
+ink                              565           280      3.4x
+affect                           533           308      2.9x
+submission                       529           300      3.0x
+trick                            504           425      2.0x
+identifying                      497           327      2.6x
+confirm                          494           416      2.0x
+underrated                       451           148      5.2x
+imo                              437           356      2.1x
+beauty                           435           191      3.9x
+centered                         423           258      2.8x
+swirls                           412           168      4.2x
+bent                             411           310      2.3x
+masterball                       403           267      2.6x
+car                              399           336      2.0x
+crease                           395           270      2.5x
+slight                           391           288      2.3x
+queue                            386           269      2.4x
+surface                          377           307      2.1x
+centre                           373           298      2.1x
+bleed                            370           169      3.7x
+payment                          367           274      2.3x
+bend                             365           284      2.2x
+borders                          364           215      2.9x
+signed                           361           267      2.3x
+marks                            355           276      2.2x
+tiny                             353           281      2.1x
+submitted                        352           198      3.0x
+submit                           342           259      2.2x
+walgreens                        337           270      2.1x
+dots                             330           189      3.0x
+vaultx                           326           277      2.0x
+fedex                            325           200      2.8x
+textured                         320           198      2.7x
+charged                          296           166      3.0x
+signature                        295           188      2.7x
+worthy                           295           225      2.2x
+dent                             293           190      2.6x
+defect                           276           144      3.3x
+gorgeous                         275           153      3.1x
+confirmation                     272           204      2.3x
+wtf                              263           186      2.4x
+nah                              259           121      3.6x
+cracked                          257           185      2.4x
+pika                             254           160      2.7x
+shine                            249           167      2.5x
+
+
+--- TOP 50 RAW NULL FREQUENCIES (no ratio filter) ---
+(Words most common in null posts regardless of discrimination)
+Word                       Null freq  Matched freq
+--------------------------------------------------
+any                           28,162        39,123
+set                           20,052        28,029
+packs                         15,954        28,377
+worth                         15,631        10,686
+find                          11,425        16,606
+pack                          10,846        12,639
+anything                      10,372        10,581
+box                           10,243        16,005
+psa                           10,100         7,351
+binder                        10,058        11,540
+collection                     9,419        15,065
+booster                        9,301        15,853
+guys                           9,265         9,360
+first                          8,558        13,730
+found                          8,463         8,692
+grading                        8,377         4,779
+graded                         8,271         6,291
+wondering                      8,170         9,431
+holo                           8,168         9,145
+thanks                         8,145        12,288
+pulled                         7,594         5,891
+real                           7,422         4,269
+bought                         7,396         9,832
+fake                           7,189         4,135
+look                           7,090         8,181
+getting                        7,062        11,965
+tcg                            7,005        16,811
+japanese                       6,935         8,820
+art                            6,786         7,930
+grade                          6,744         3,788
+else                           6,733         5,561
+boxes                          6,689        11,653
+sure                           6,630         8,814
+best                           6,623        14,534
+something                      6,446         9,724
+sets                           6,255        12,966
+seen                           6,206         5,861
+value                          6,010         8,111
+someone                        5,981         6,914
+open                           5,887         7,014
+question                       5,844         8,862
+old                            5,716         7,925
+love                           5,561         8,530
+etb                            5,554         6,828
+never                          5,436         7,605
+keep                           5,429         7,482
+sealed                         5,423         6,110
+trying                         5,419         9,036
+charizard                      5,368         6,680
+pull                           5,316         5,658

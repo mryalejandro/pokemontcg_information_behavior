@@ -1,0 +1,80 @@
+test,item_id,expected,predicted,correct
+I_label_compliance,C01,C01,"[""C01""]",yes
+I_label_compliance,C02,C02,"[""C02""]",yes
+I_label_compliance,C03,C03,"[""C03""]",yes
+I_label_compliance,C04,C04,"[""C04""]",yes
+I_label_compliance,C05,C05,"[""C05""]",yes
+I_label_compliance,C07,C07,"[""C07""]",yes
+I_label_compliance,C08,C08,"[""C08""]",yes
+I_label_compliance,C09,C09,"[""C09""]",yes
+I_label_compliance,C10,C10,"[""C10""]",yes
+I_label_compliance,C11,C11,"[""C11"", ""C13""]",yes
+I_label_compliance,C12,C12,"[""C12""]",yes
+I_label_compliance,C13,C13,"[""C13""]",yes
+I_label_compliance,P01,P01,"[""P01""]",yes
+I_label_compliance,P02,P02,"[""P02""]",yes
+I_label_compliance,P03,P03,"[""P03""]",yes
+I_label_compliance,P04,P04,"[""P04""]",yes
+I_label_compliance,P06,P06,"[""P06""]",yes
+II_definition_recall,C01,C01,C01,yes
+II_definition_recall,C02,C02,C02,yes
+II_definition_recall,C03,C03,C03,yes
+II_definition_recall,C04,C04,C04,yes
+II_definition_recall,C05,C05,C05,yes
+II_definition_recall,C07,C07,C07,yes
+II_definition_recall,C08,C08,C08,yes
+II_definition_recall,C09,C09,C09,yes
+II_definition_recall,C10,C10,C10,yes
+II_definition_recall,C11,C11,C11,yes
+II_definition_recall,C12,C12,C12,yes
+II_definition_recall,C13,C13,C13,yes
+II_definition_recall,P01,P01,P01,yes
+II_definition_recall,P02,P02,P02,yes
+II_definition_recall,P03,P03,P03,yes
+II_definition_recall,P04,P04,P04,yes
+II_definition_recall,P06,P06,P06,yes
+III_example_recall,ex_1,"[""C04"", ""C13""]","[""C04"", ""C13""]",yes
+III_example_recall,ex_2,"[""P04""]","[""P04""]",yes
+III_example_recall,ex_3,"[""C03"", ""C05""]","[""C03"", ""C05""]",yes
+III_example_recall,ex_4,"[""C07""]","[""C07""]",yes
+III_example_recall,ex_5,"[""C11""]","[""C11""]",yes
+III_example_recall,ex_6,"[""P06""]","[""P06""]",yes
+III_example_recall,ex_7,"[""C02""]","[""C02""]",yes
+III_example_recall,ex_8,"[""C10""]","[""C10""]",yes
+III_example_recall,ex_9,[],[],yes
+IV_order_A_original,C01,C01,"[""C01""]",yes
+IV_order_A_original,C04,C04,"[""C04""]",yes
+IV_order_A_original,C05,C05,"[""C05""]",yes
+IV_order_A_original,C08,C08,"[""C08""]",yes
+IV_order_A_original,C13,C13,"[""C13""]",yes
+IV_order_A_original,P01,P01,"[""P01""]",yes
+IV_order_A_original,P04,P04,"[""P04""]",yes
+IV_order_A_original,C07,C07,"[""C07""]",yes
+IV_order_A_original,C11,C11,"[""C11"", ""C13""]",yes
+IV_order_B_reversed,C01,C01,"[""C01""]",yes
+IV_order_B_reversed,C04,C04,"[""C04""]",yes
+IV_order_B_reversed,C05,C05,"[""C05""]",yes
+IV_order_B_reversed,C08,C08,"[""C08""]",yes
+IV_order_B_reversed,C13,C13,"[""C13""]",yes
+IV_order_B_reversed,P01,P01,"[""P01""]",yes
+IV_order_B_reversed,P04,P04,"[""P04""]",yes
+IV_order_B_reversed,C07,C07,"[""C07""]",yes
+IV_order_B_reversed,C11,C11,"[""C11"", ""C13""]",yes
+IV_order_C_shuffled,C01,C01,"[""C01""]",yes
+IV_order_C_shuffled,C04,C04,"[""C04""]",yes
+IV_order_C_shuffled,C05,C05,"[""C05""]",yes
+IV_order_C_shuffled,C08,C08,"[""C08""]",yes
+IV_order_C_shuffled,C13,C13,"[""C13""]",yes
+IV_order_C_shuffled,P01,P01,"[""P01""]",yes
+IV_order_C_shuffled,P04,P04,"[""P04""]",yes
+IV_order_C_shuffled,C07,C07,"[""C07""]",yes
+IV_order_C_shuffled,C11,C11,"[""C11"", ""C13""]",yes
+IV_stability,C01,C01,"[['C01'], ['C01'], ['C01']]",yes
+IV_stability,C04,C04,"[['C04'], ['C04'], ['C04']]",yes
+IV_stability,C05,C05,"[['C05'], ['C05'], ['C05']]",yes
+IV_stability,C08,C08,"[['C08'], ['C08'], ['C08']]",yes
+IV_stability,C13,C13,"[['C13'], ['C13'], ['C13']]",yes
+IV_stability,P01,P01,"[['P01'], ['P01'], ['P01']]",yes
+IV_stability,P04,P04,"[['P04'], ['P04'], ['P04']]",yes
+IV_stability,C07,C07,"[['C07'], ['C07'], ['C07']]",yes
+IV_stability,C11,C11,"[['C11', 'C13'], ['C11', 'C13'], ['C11', 'C13']]",yes
