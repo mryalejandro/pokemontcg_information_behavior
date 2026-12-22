@@ -56,6 +56,42 @@ drafts/dec14/1217/
 drafts/dec14/1221/test_examples.pdf
 trial_merge/
 
+# Abandoned coding/ scripts (old pipeline)
+coding/activity_classifier.py
+coding/activity_classifier_2026extra.py
+coding/activity_classifier_svm.py
+coding/activity_classifier_svm_extended.py
+coding/all_topic_regressions_svm.py
+coding/bart_topic_classifier.py
+coding/bootstrap_topic_cis.py
+coding/build_codebook.py
+coding/build_second_coder_extra.py
+coding/build_second_coder_sheet.py
+coding/build_validation_sample_svm.py
+coding/compute_kappa_svm.py
+coding/export_production_input.py
+coding/extend_sample.py
+coding/fixup_validation_matches.py
+coding/llm_activity.py
+coding/llm_topic_batch.py
+coding/llm_topic_batch_2026extra.py
+coding/llm_topic_test.py
+coding/llm_topic_together.py
+coding/merge_2026extra.py
+coding/open_coding_sample.xlsx
+coding/rebuild_sheet.py
+coding/rq2_analysis.py
+coding/rq2_rq3_extended.py
+coding/rq3_analysis.py
+coding/rq3_topic_regressions.py
+coding/sample_2026extra.py
+coding/sample_boom_augment.py
+coding/sample_for_topics.py
+coding/sample_posts.py
+coding/word_freq_trends.py
+coding/zero_shot_activity.py
+coding/zero_shot_topic.py
+
 # Abandoned root-level scripts
 assign_image_topics.py
 embed_extended.py
