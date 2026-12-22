@@ -7,26 +7,26 @@ Master's thesis — Innovation, 2026
 
 ## Overview
 
-This repository contains the full analysis pipeline and data outputs for a computational study of information behaviour in the Pokémon TCG community on Reddit. The study examines 740,039 posts from r/PokemonTCG spanning January 2016 to November 2026, using the Serious Leisure Perspective (Stebbins) and Hektor's information activity typology as theoretical frameworks.
+This repository contains the full analysis pipeline and data outputs for a computational study of information behaviour in the Pokémon TCG community on Reddit. The study examines 740,039 posts from r/PokemonTCG spanning January 2016 to November 2026, using the Serious Leisure Perspective (Stebbins), Hektor's information activity typology, and Kari & Hartel (2007) as theoretical frameworks.
 
 **Three research questions:**
-- RQ1: What forms of information activity dominate r/PokemonTCG? (exchange vs. publish)
-- RQ2: What topics and orientations characterise information exchange?
-- RQ3: How did information exchange shift longitudinally, 2016–2026?
+- RQ1: What is the balance of seeking and sharing posts in r/PokemonTCG across 2016–2026?
+- RQ2: What information needs characterise seeking posts in r/PokemonTCG?
+- RQ3: How did that distribution shift longitudinally between 2016 and 2026?
 
 ---
 
 ## Repository structure
 
 ```
-coding/          Pipeline scripts (data collection → classification → analysis)
+coding/          Final pipeline scripts (see Pipeline summary below)
 data/
-  codebook/      13-topic codebook (Excel)
-  hand_coding/   Hand-coded validation sample (333 posts)
-  results/       Final classifier and topic classification outputs
-  validation/    Behavioural tests, ablation study, validation results
-thesis_draft_1201.tex   Full thesis source (LaTeX)
-thesis_draft_1201.pdf   Compiled thesis
+  codebook/      Category codebook (Excel)
+  hand_coding/   Hand-coded samples (activity labels + validation labels)
+  results/       Final production outputs (Jev classification, thesis numbers)
+  validation/    Behavioural tests and validation results
+drafts/
+  dec14/1221/    thesis_draft_1221.pdf — final compiled thesis
 ```
 
 ---
@@ -36,26 +36,27 @@ thesis_draft_1201.pdf   Compiled thesis
 | Stage | Script | Output |
 |---|---|---|
 | 1 | — | Raw corpus via Arctic Shift API (not redistributed) |
-| 2 | — | Hand-coded sample (`data/hand_coding/`) |
-| 3 | `coding/activity_classifier_svm_extended.py` | `data/results/classifier_activity_fullcorpus_minilm_logreg4.csv` |
-| 4 | `coding/llm_topic_batch.py` | Codebook (`data/codebook/topic_codebook.xlsx`) |
-| 5 | `coding/llm_topic_together.py` | `data/results/qwen_minilm_6594_results.csv` |
-| 6 | `coding/rq3_analysis.py` | `data/results/rq3_regression_results.txt` |
+| 2 | — | Hand-coded activity labels (`data/hand_coding/`) |
+| 3 | `coding/tfidf_category_classifier.py` | Activity classifier (κ = 0.868); `data/classifier_activity_merged.csv` |
+| 4 | `coding/lexicon_production_run.py` + `coding/null_post_analysis.py` | Lexicon validation; C13 inductive addition |
+| 5 | `coding/llm_lexicon_production_jev.py` + `coding/reconcile_jev.py` | `data/results/llm_lexicon_reconciled.csv` |
+| 6 | `coding/generate_thesis_numbers.py` | `data/results/thesis_numbers_jev_reconciled.txt` |
 
 ---
 
 ## Key results
 
-- **38.1%** of posts are exchange (information-seeking); **61.9%** are publish (information-sharing)
-- Market orientation dominates (48.8%), followed by collecting (34.4%) and gameplay (16.8%)
-- Market orientation grew significantly across the decade: χ²(6) = 776.51, p < .001, Cramér's V = 0.243
-- Gameplay was the dominant orientation in 2016 (43.0%) and had collapsed to 5.5% by 2025
+- **38.1%** of posts are seeking (information exchange); **61.9%** are sharing (publish)
+- **60.0%** of seeking posts carry collector information needs; **13.3%** carry player needs
+- C04 (value & pricing) is the dominant collector category every year (25.7–46.8%)
+- C13 (condition & grading) grew from 6.8% of collector posts in 2016 to 28.3% in 2025
+- Player-type seeking fell from 36.8% (2016) to 10.0% (2026) of all seeking posts
 
 ---
 
 ## Data
 
-Raw Reddit data is not redistributed in this repository. The corpus was collected via the [Arctic Shift API](https://arctic-shift.photon-reddit.com) and stored in a local SQLite database. The files in `data/` contain only post IDs, titles, body text, and classifier/hand-coding labels — no usernames.
+Raw Reddit data is not redistributed in this repository. The corpus was collected via the [Arctic Shift API](https://arctic-shift.photon-reddit.com) and stored in a local SQLite database. Files in `data/` contain only post IDs, titles, body text, and classifier/hand-coding labels — no usernames.
 
 ---
 
@@ -65,10 +66,10 @@ Raw Reddit data is not redistributed in this repository. The corpus was collecte
 pip install -r requirements.txt
 ```
 
-Models accessed via Together.ai API (`TOGETHER_API_KEY` environment variable required for LLM classification steps).
+LLM classification steps use the Together.ai API (`TOGETHER_API_KEY` environment variable required). Jev production uses the Noul API.
 
 ---
 
 ## Citation
 
-Alejandro, M.-A. (2026). *What a hobby community asks: Information behaviour in r/PokemonTCG, 2016–2026* [Master's thesis]. 
+Alejandro, M.-A. (2026). *Catching knowledge: Information needs in r/PokemonTCG, 2016–2026* [Master's thesis].
